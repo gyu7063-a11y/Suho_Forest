@@ -71,7 +71,42 @@
   .ttab.on { background: linear-gradient(180deg, #f6c445, #e09a1a); color: #3a2400; border-color: #ffe08a; }
   .tpage { display: none; width: 100%; max-width: 720px; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .tpage.on { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  #tp-play.on { justify-content: center; }
+  #tp-play.on { gap: 11px; } #tp-play > :first-child { margin-top: auto; } #tp-play > :last-child { margin-bottom: auto; }
+  #tp-play .ttab { font-size: 13px !important; padding: 7px 10px; }
+  .modes { display: flex; flex-direction: column; gap: 9px; width: 100%; max-width: 420px; }
+  .mode { font-family: inherit; color: #fff; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 18px; text-align: left; cursor: pointer; border: 2px solid #ffffff2a; box-shadow: 0 4px 0 #0008; }
+  .mode:active { transform: translateY(3px); box-shadow: 0 1px 0 #0008; }
+  .mode .mi { font-size: 34px; line-height: 1; } .mode .mt { flex: 1; display: flex; flex-direction: column; gap: 2px; } .mode b { font-size: 19px; font-weight: 400; } .mode small { font-size: 12.5px; opacity: .78; }
+  .mode .mx { font-size: 13px; text-align: right; white-space: nowrap; color: #ffe08a; }
+  .m-adv { background: linear-gradient(135deg, #3b6a3a, #1d3a22); border-color: #8fd07a; }
+  .m-day { background: linear-gradient(135deg, #6a4a1a, #3a2410); border-color: #ffc45a; }
+  .m-inf { background: linear-gradient(135deg, #2a3a6a, #141c3a); border-color: #8aa8ff; }
+  .m-tree { background: linear-gradient(135deg, #1f5a4a, #0e2a24); border-color: #6ae0b8; }
+  .mcont { font-family: inherit; font-size: 18px; color: #3a2400; padding: 11px 18px; border-radius: 16px; border: 2px solid #ffe08a; background: linear-gradient(180deg, #f6c445, #e09a1a); box-shadow: 0 4px 0 #6a4400; cursor: pointer; }
+  .mcont small { display: block; font-size: 12px; opacity: .75; } .mcont.hide { display: none; }
+  .devs.sm .dev { width: 86px; padding: 8px 4px 7px; font-size: 14px; border-radius: 14px; } .devs.sm .dev .di { font-size: 26px; }
+  .sov { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(5,10,6,.78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom)); }
+  .sov.hide { display: none; }
+  .sbox { width: 100%; max-width: 520px; height: 100%; display: flex; flex-direction: column; gap: 8px; }
+  .shead { display: flex; align-items: center; gap: 10px; font-size: 21px; color: #ffe08a; } .shead b { font-weight: 400; flex: 1; } .sstar { font-size: 15px; color: #fff; }
+  .sbody { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+  .tnote { font-size: 13px; opacity: .8; line-height: 1.45; }
+  .region { border-radius: 18px; padding: 12px; border: 1px solid #ffffff22; }
+  .region h4 { margin: 0 0 10px; font-weight: 400; font-size: 17px; display: flex; justify-content: space-between; }
+  .region.r0 { background: linear-gradient(160deg, #2f5a2c, #17301a); } .region.r1 { background: linear-gradient(160deg, #7a5a2a, #3a2812); } .region.r2 { background: linear-gradient(160deg, #4a627e, #1e2c40); } .region.r3 { background: linear-gradient(160deg, #6a2a2a, #2a0f18); }
+  .nodes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .node { font-family: inherit; color: #fff; border-radius: 14px; padding: 9px 4px 7px; border: 2px solid #ffffff44; background: #00000040; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13.5px; }
+  .node .nn { font-size: 22px; line-height: 1; color: #ffe08a; } .node .ns { font-size: 13px; letter-spacing: 1px; } .node .nw { font-size: 11px; opacity: .7; }
+  .node.lock { opacity: .45; } .node.next { border-color: #ffd75e; box-shadow: 0 0 14px #ffd75e88; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 4px #ffd75e44; } }
+  .stcard { max-width: 380px; width: 100%; padding: 22px 20px; }
+  .stcard .mods { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; text-align: left; }
+  .stcard .mod { font-size: 14px; padding: 7px 10px; border-radius: 10px; background: #00000040; }
+  .stcard .row2 { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .stars3 { font-size: 34px; letter-spacing: 4px; margin: 6px 0; } .stars3 .off { opacity: .2; filter: grayscale(1); }
+  .upg { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #ffffff10; border: 1px solid #ffffff22; }
+  .upg .ui { font-size: 28px; } .upg .ut { flex: 1; font-size: 13px; line-height: 1.4; } .upg .ut b { font-size: 16px; font-weight: 400; } .upg .pips { color: #6ae0b8; letter-spacing: 2px; }
+  .upg button { font-family: inherit; min-width: 74px; }
   .curmap { font-size: 15px; padding: 6px 14px; border-radius: 12px; background: #00000040; border: 1px solid #ffffff22; }
   #tp-guide.on { display: block; text-align: left; padding: 0 2px 30px; }
   .gsec { margin: 14px 0 6px; font-size: 20px; color: #ffe08a; }
@@ -352,9 +387,15 @@
   <div class="sub">3D 타워 디펜스</div>
   <div class="ttabs"><button class="ttab on" data-tab="play">🎮 플레이</button><button class="ttab" data-tab="guide">📖 설명서</button><button class="ttab" data-tab="maps">🗺️ 맵</button></div>
   <div class="tpage on" id="tp-play">
-    <div class="curmap" id="curMap"></div>
-    <div class="q">플레이할 기기를 골라 주세요</div>
-    <div class="devs">
+    <button class="mcont hide" id="contBtn">▶ 하던 게임 계속하기 <small id="contInfo"></small></button>
+    <div class="modes">
+      <button class="mode m-adv" id="mAdv"><span class="mi">🗺️</span><span class="mt"><b>원정</b><small id="mAdvS">12개 스테이지 · 짧고 굵게</small></span><span class="mx" id="mAdvX"></span></button>
+      <button class="mode m-day" id="mDay"><span class="mi">📅</span><span class="mt"><b>오늘의 도전</b><small id="mDayS"></small></span><span class="mx" id="mDayX"></span></button>
+      <button class="mode m-inf" id="mInf"><span class="mi">♾️</span><span class="mt"><b>무한 수호</b><small id="mInfS">웨이브 80 최종 보스 · 익스트림</small></span><span class="mx" id="mInfX"></span></button>
+      <button class="mode m-tree" id="mTree"><span class="mi">🌳</span><span class="mt"><b>수호의 나무</b><small>영구 강화 · 모든 모드에 적용</small></span><span class="mx" id="mTreeX"></span></button>
+    </div>
+    <div class="q" style="font-size:14px;margin-top:2px">기기 선택</div>
+    <div class="devs sm">
       <button class="dev" data-dev="pc"><span class="di">💻</span>PC</button>
       <button class="dev" data-dev="iphone"><span class="di">📱</span>아이폰</button>
       <button class="dev" data-dev="ipad"><span class="di">📲</span>아이패드</button>
@@ -368,6 +409,17 @@
   <div class="tpage" id="tp-guide"></div>
   <div class="tpage" id="tp-maps"></div>
 </div>
+<div id="advOv" class="sov hide"><div class="sbox">
+  <div class="shead"><button class="hbtn" id="advBack">← 뒤로</button><b>🗺️ 원정</b><span class="sstar" id="advStars"></span></div>
+  <div id="advBody" class="sbody"></div>
+</div></div>
+<div id="treeOv" class="sov hide"><div class="sbox">
+  <div class="shead"><button class="hbtn" id="treeBack">← 뒤로</button><b>🌳 수호의 나무</b><span class="sstar" id="treeEss"></span></div>
+  <div class="tnote">원정 · 오늘의 도전 · 무한 수호를 하면 <b>🌿 숲의 정수</b>를 얻어요. 정수로 영원히 남는 강화를 배워요.</div>
+  <div id="treeBody" class="sbody"></div>
+</div></div>
+<div id="stInfo" class="sov hide"><div class="card stcard" id="stCard"></div></div>
+<div id="runRes" class="sov hide"><div class="card stcard" id="runCard"></div></div>
 <div id="editor" class="hide">
   <div class="edtop"><button class="hbtn" id="edBack">← 메뉴</button><input id="edName" maxlength="14" placeholder="맵 이름"></div>
   <div class="edtools"><button class="edp on" data-p="0">🟨 길 1 · 필수</button><button class="edp" data-p="1">🟧 길 2 · 웨이브10</button><button class="edp" data-p="2">🟪 길 3 · 웨이브20</button></div>
@@ -444,6 +496,11 @@
     kingslime: { hp: 170, speed: .8, gold: 10, armor: 2, h: .42, color: 0x3fbf5a, name: '왕슬라임', info: '죽으면 작은 슬라임 3마리로 갈라짐' },
     ghost: { hp: 70,  speed: 1.25, gold: 9, armor: 0, h: .72, color: 0xd8ecff, name: '유령', info: '주기적으로 사라져 공격을 받지 않음' },
     shaman:{ hp: 80,  speed: .9,  gold: 11, armor: 1, h: .42, color: 0x6aa84a, name: '고블린 주술사', info: '주변 몬스터를 치유함' },
+    scorpion: { hp: 140, speed: 1.05, gold: 11, armor: 6, h: .3, color: 0xc8842e, name: '사막 전갈', info: '체력이 절반 아래로 떨어지면 3초 동안 껍질을 닫아 피해 70% 감소' },
+    worm:  { hp: 110, speed: 1.15, gold: 10, armor: 2, h: .28, color: 0xc9a66b, name: '모래 벌레', info: '땅속으로 파고들어 잠시 공격받지 않음' },
+    yeti:  { hp: 320, speed: .62, gold: 18, armor: 3, h: .6, color: 0xeef4ff, name: '설인', info: '얼지 않고 감속 절반 · 체력 절반에서 포효해 주변 몬스터 가속' },
+    imp:   { hp: 60,  speed: 1.5, gold: 9,  armor: 0, h: .9, color: 0xff7a2a, fly: true, name: '불 정령', info: '공중 · 죽을 때 폭발해 주변 타워를 1.5초 기절시킴' },
+    skel:  { hp: 150, speed: .85, gold: 13, armor: 5, h: .45, color: 0xe8e0c8, name: '해골 기사', info: '한 번 쓰러져도 1.5초 뒤 체력 절반으로 다시 일어남' },
   };
   const TRANS_WAVE = 50, LIMIT_WAVE = 70, FINAL_WAVE = 80;
   const maxLv = t => (typeof G !== 'undefined' && (G.wave >= TRANS_WAVE || G.transOpen)) ? 7 : 6;
@@ -458,6 +515,7 @@
     const R = (typeof G !== 'undefined' && G.res) || {};
     if (typeof G !== 'undefined' && G.buff) { if (G.buff.rage > 0) s.dmg *= 1.7; if (G.buff.haste > 0) s.rate *= .6; }
     s.dmg *= 1 + .08 * (R.dmg || 0); s.range *= 1 + .04 * (R.range || 0); s.rate /= 1 + .05 * (R.spd || 0);
+    s.dmg *= 1 + .04 * UL('dmg'); if (HAS('fog')) s.range *= .88; if (t.syn) synStat(t, s);
     const RL = (typeof G !== 'undefined' && G.rel) || {};
     if (RL['t_' + t.type]) s.dmg *= 1 + .35 * RL['t_' + t.type]; if (RL.eye) s.range *= 1 + .1 * RL.eye;
     return s;
@@ -475,7 +533,7 @@
     e.hexBy = curT; e.debT = 3; e.shred = Math.max(e.debT > 0 ? e.shred || 0 : 0, fx.shred); e.vuln = Math.max(e.vuln || 0, fx.vuln); if (fx.strip) e.strip = 3;
   }
   const upCost = t => Math.round(TT[t.type].cost * [.75, 1.25, 2.2, 3.2, 8, 16][t.lv - 1] * (typeof G !== 'undefined' && G.rel && G.rel.discount ? .85 : 1));
-  const sellValue = t => Math.round(t.spent * .7);
+  const sellValue = t => Math.round(t.spent * (.7 + .05 * UL('sell')));
 
   // ================== PATH ==================
   // ---- maps (default + user-made)
@@ -509,6 +567,68 @@
     }
     return routes;
   }
+  // ================== ADVENTURE (원정) STAGES · DAILY · META ==================
+  const expand = cs => { const out = [cs[0].slice()]; for (let i = 1; i < cs.length; i++) { let [x, y] = cs[i - 1]; const [x2, y2] = cs[i], dx = Math.sign(x2 - x), dy = Math.sign(y2 - y); while (x !== x2 || y !== y2) { x += dx; y += dy; out.push([x, y]); } } return out; };
+  const MODS = {
+    swift:   { icon: '💨', name: '질주',     desc: '몬스터 이동 속도 +20%' },
+    armored: { icon: '🛡️', name: '강철 갑옷', desc: '몬스터 방어력 +4' },
+    air:     { icon: '🦇', name: '하늘 습격', desc: '박쥐가 3배 더 자주 나와요' },
+    fog:     { icon: '🌫️', name: '짙은 안개', desc: '타워 사거리 -12%' },
+    rich:    { icon: '💰', name: '풍요',     desc: '처치 골드 +25% (좋은 규칙)' },
+    poor:    { icon: '🪙', name: '흉년',     desc: '처치 골드 -25%' },
+    regen:   { icon: '💚', name: '재생',     desc: '몬스터가 초당 최대 체력 1.2% 회복' },
+    horde:   { icon: '👥', name: '대군',     desc: '몬스터 수 +40% · 대신 체력 -15%' },
+    elite:   { icon: '💀', name: '정예 부대', desc: '정예 몬스터 확률 +20%p (웨이브 15부터)' },
+    glass:   { icon: '🪟', name: '유리 성문', desc: '생명 8 · 대신 시작 골드 +40%' },
+    titan:   { icon: '🗿', name: '거인의 행진', desc: '5웨이브마다 마왕 등장' },
+    burst:   { icon: '⚡', name: '돌격',     desc: '몬스터가 한꺼번에 몰려와요 (등장 간격 -40%)' },
+  };
+  // region themes: 0 숲 1 가을 2 사막 3 설원 4 화산 5 밤 · XT 심연
+  const STAGES = [
+    { id: 's1', reg: 0, name: '숲 입구', theme: 0, w0: 1, w1: 10, mods: [], paths: [[[5, 0], [5, 3], [1, 3], [1, 7], [9, 7], [9, 11], [1, 11], [1, 14], [5, 14], [5, 17]]], open: [0] },
+    { id: 's2', reg: 0, name: '버섯 갈림길', theme: 0, w0: 6, w1: 15, mods: ['rich'], paths: [[[2, 0], [2, 5], [8, 5], [8, 10], [5, 10], [5, 17]], [[10, 13], [7, 13], [7, 10]]], open: [0, 3] },
+    { id: 's3', reg: 0, name: '쌍둥이 차원문', theme: 1, w0: 11, w1: 20, mods: ['swift'], paths: [[[1, 0], [1, 8], [5, 8], [5, 17]], [[9, 0], [9, 8], [5, 8]]], open: [0, 0] },
+    { id: 's4', reg: 1, name: '모래 미로', theme: 2, w0: 16, w1: 25, mods: ['air'], paths: [[[0, 1], [9, 1], [9, 4], [1, 4], [1, 7], [9, 7], [9, 10], [1, 10], [1, 13], [5, 13], [5, 17]]], open: [0] },
+    { id: 's5', reg: 1, name: '오아시스', theme: 2, w0: 21, w1: 30, mods: ['horde'], paths: [[[5, 0], [5, 4], [2, 4], [2, 9], [8, 9], [8, 14], [5, 14], [5, 17]], [[10, 2], [8, 2], [8, 9]]], open: [0, 4] },
+    { id: 's6', reg: 1, name: '모래폭풍 협곡', theme: 2, w0: 26, w1: 35, mods: ['armored', 'rich'], paths: [[[9, 0], [9, 3], [2, 3], [2, 14], [5, 14], [5, 17]], [[10, 8], [4, 8], [4, 14]], [[0, 15], [3, 15], [3, 14]]], open: [0, 2, 6] },
+    { id: 's7', reg: 2, name: '얼음 강', theme: 3, w0: 31, w1: 40, mods: ['regen'], paths: [[[1, 0], [1, 5], [9, 5], [9, 9], [1, 9], [1, 13], [9, 13], [9, 16], [5, 16], [5, 17]]], open: [0] },
+    { id: 's8', reg: 2, name: '눈보라 협곡', theme: 3, w0: 36, w1: 45, mods: ['fog'], paths: [[[5, 0], [5, 6], [2, 6], [2, 12], [5, 12], [5, 17]], [[10, 4], [8, 4], [8, 12], [5, 12]], [[0, 9], [2, 9]]], open: [0, 2, 5] },
+    { id: 's9', reg: 2, name: '빙하 회랑', theme: 3, w0: 41, w1: 50, mods: ['horde', 'swift'], paths: [[[10, 1], [1, 1], [1, 4], [9, 4], [9, 7], [1, 7], [1, 10], [9, 10], [9, 13], [1, 13], [1, 16], [5, 16], [5, 17]]], open: [0] },
+    { id: 's10', reg: 3, name: '용암 갈래', theme: 4, w0: 46, w1: 60, mods: ['armored', 'elite'], paths: [[[2, 0], [2, 10], [5, 10], [5, 17]], [[8, 0], [8, 10], [5, 10]], [[10, 14], [5, 14]]], open: [0, 0, 6] },
+    { id: 's11', reg: 3, name: '달빛 숲', theme: 5, w0: 56, w1: 70, mods: ['fog', 'regen'], paths: [[[0, 4], [4, 4], [4, 1], [8, 1], [8, 8], [3, 8], [3, 13], [7, 13], [7, 15], [5, 15], [5, 17]], [[10, 11], [3, 11]]], open: [0, 4] },
+    { id: 's12', reg: 3, name: '심연의 문', theme: 6, w0: 66, w1: 80, mods: ['elite', 'swift'], paths: [[[5, 0], [5, 3], [1, 3], [1, 9], [5, 9], [5, 17]], [[10, 6], [7, 6], [7, 9], [5, 9]], [[0, 13], [3, 13], [3, 15], [5, 15]]], open: [0, 0, 5] },
+  ];
+  const REGIONS = [{ name: '초록 숲', icon: '🌲' }, { name: '황혼의 사막', icon: '🏜️' }, { name: '얼어붙은 설원', icon: '❄️' }, { name: '불타는 심연', icon: '🌋' }];
+  const CUM = (() => { const a = [0]; let c = 0; for (let w = 1; w <= 90; w++) { const n = 6 + Math.floor(w * 1.7) + (w > 25 ? Math.floor((w - 25) * .8) : 0), avg = w < 5 ? 4.5 : w < 12 ? 6 : w < 24 ? 7.5 : 8.5, el = w >= 30 ? Math.min(.55, (w - 25) * .02) : 0; c += n * (avg + Math.floor(w / 10)) * (1 + el) + (w % 10 ? 0 : (70 + w / 10) * (1 + Math.floor(w / 30))) + 15 + 2 * w; a.push(c); } return a; })();
+  const stageGold = w0 => w0 <= 1 ? 150 : Math.round((150 + CUM[w0 - 1] * .8) / 10) * 10;
+  // ---- meta progression ----
+  const META_KEY = 'forestTD.meta', RUN_KEY = 'forestTD.run';
+  const META = (() => { let m = {}; try { m = JSON.parse(localStorage.getItem(META_KEY) || '{}') || {}; } catch (e) {} return Object.assign({ ess: 0, stars: {}, up: {}, daily: {}, runs: 0 }, m); })();
+  const saveMeta = () => { try { localStorage.setItem(META_KEY, JSON.stringify(META)); } catch (e) {} };
+  const UPG = [
+    { k: 'gold', icon: '💰', name: '든든한 금고', max: 5, cost: l => 20 + l * 25, desc: l => `시작 골드 +${8 * l}%` },
+    { k: 'lives', icon: '❤️', name: '튼튼한 성문', max: 5, cost: l => 20 + l * 25, desc: l => `시작 생명 +${2 * l}` },
+    { k: 'dmg', icon: '⚔️', name: '숲의 가호', max: 8, cost: l => 30 + l * 30, desc: l => `모든 타워 공격력 +${4 * l}%` },
+    { k: 'loot', icon: '🪙', name: '전리품 감각', max: 5, cost: l => 25 + l * 30, desc: l => `처치 골드 +${4 * l}%` },
+    { k: 'sell', icon: '♻️', name: '알뜰한 장인', max: 4, cost: l => 15 + l * 20, desc: l => `판매 환급 ${70 + 5 * l}%` },
+    { k: 'spell', icon: '🔮', name: '마력의 샘', max: 4, cost: l => 25 + l * 30, desc: l => `주문 쿨타임 -${8 * l}%` },
+    { k: 'syn', icon: '🔗', name: '조화의 뿌리', max: 4, cost: l => 40 + l * 40, desc: l => `타워 시너지 효과 +${15 * l}%` },
+    { k: 'relic', icon: '🎒', name: '출정 유물', max: 1, cost: () => 150, desc: l => l ? '모든 게임 시작 때 유물 1개 선택' : '게임 시작 때 유물 1개를 고르고 시작' },
+  ];
+  const UL = k => META.up[k] || 0;
+  // ---- today's challenge (same for everyone on the same date) ----
+  const todayKey = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
+  function dailyRun() {
+    let h = 7; for (const c of todayKey) h = (h * 31 + c.charCodeAt(0)) % 1000003;
+    const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
+    const st = STAGES[Math.floor(rnd() * 9)], keys = Object.keys(MODS).filter(k => k !== 'rich'), mods = [];
+    while (mods.length < 3) { const k = keys[Math.floor(rnd() * keys.length)]; if (!mods.includes(k)) mods.push(k); }
+    const w0 = 5 + Math.floor(rnd() * 6) * 5;
+    return { mode: 'daily', id: 'd' + todayKey, name: '오늘의 도전 · ' + st.name, theme: [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], w0, w1: w0 + 14, mods, paths: st.paths, open: st.paths.map(() => 0) };
+  }
+  let RUN = null; try { RUN = JSON.parse(localStorage.getItem(RUN_KEY) || 'null'); } catch (e) {}
+  if (RUN && !(RUN.paths && RUN.w1)) RUN = null;
+  const HAS = k => !!(RUN && RUN.mods && RUN.mods.includes(k));
   let PATHDEFS = [WP, [[11,6],[7,6],[7,9],[9,9],[9,12],[2,12],[2,15],[5,15],[5,18]], [[-1,12],[2,12],[2,15],[5,15],[5,18]]];
   let PORTALDEFS = [[9.5, .05, 0], [10.95, 6.5, Math.PI / 2], [.05, 12.5, Math.PI / 2]];
   let MAP_NAME = '기본 맵', MAP_SEL = 'default';
@@ -521,7 +641,14 @@
       PORTALDEFS = routes.map(r => { const [x, y] = r[0], v = vStart(r[0]); return v[1] === -1 ? [x + .5, .05, 0] : v[0] === -1 ? [.05, y + .5, Math.PI / 2] : [COLS - .05, y + .5, Math.PI / 2]; });
     } else MAP_SEL = 'default';
   }
-  const OPEN_AT = [1, 10, 20].slice(0, PATHDEFS.length);
+  if (RUN) {
+    const routes = mapRoutes(RUN.paths.map(expand));
+    if (typeof routes !== 'string') {
+      MAP_NAME = RUN.name; PATHDEFS = routes.map(r => [vStart(r[0])].concat(r));
+      PORTALDEFS = routes.map(r => { const [x, y] = r[0], v = vStart(r[0]); return v[1] === -1 ? [x + .5, .05, 0] : v[0] === -1 ? [.05, y + .5, Math.PI / 2] : [COLS - .05, y + .5, Math.PI / 2]; });
+    } else RUN = null;
+  }
+  const OPEN_AT = RUN ? PATHDEFS.map((_, i) => RUN.w0 + (RUN.open[i] || 0)) : [1, 10, 20].slice(0, PATHDEFS.length);
   const PATHS = PATHDEFS.map(wp => {
     const pts = wp.map(([c, r]) => ({ x: c + .5, y: r + .5 })), seg = []; let len = 0;
     for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], l = Math.hypot(b.x - a.x, b.y - a.y); seg.push({ a, b, len: l, start: len }); len += l; }
@@ -658,13 +785,22 @@
   pickPlane.rotation.x = -Math.PI / 2; pickPlane.position.y = .001; scene.add(pickPlane);
 
   // ---------- scenery ----------
-  const HX = COLS / 2, HZ = ROWS / 2;
+  const HX = COLS / 2, HZ = ROWS / 2; const STH = RUN ? RUN.theme : -1;
   const LAKE = { x: -HX - 7.5, z: 2 }, MILL = { x: HX + 6.5, z: -4 };
   const anim = { blades: null, clouds: [], flies: [], fx: null };
   (() => {
     let seed = 99; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const FY = -1.25;
     const fs = c => mat(c, { flatShading: true });
+    if (STH === 2) { // pyramids on the horizon
+      for (const [x, z, sc] of [[-14, -22, 6], [-6, -26, 4.2], [12, -24, 5]]) { const py = mesh(geo('pyr', () => new THREE.ConeGeometry(1, 1, 4)), fs(0xd8b070), x, FY + sc * .5, z, false); py.scale.set(sc, sc, sc); py.rotation.y = Math.PI / 4; scene.add(py); }
+    } else if (STH === 3) { // ice spikes
+      for (let k = 0; k < 14; k++) { const x = (r() - .5) * 46, z = -14 - r() * 14; const ic = mesh(geo('ispk', () => new THREE.ConeGeometry(.5, 1, 5)), mat(0xbfe8ff, { roughness: .2, metalness: .1, transparent: true, opacity: .85, flatShading: true }), x, FY + 1, z, false); ic.scale.set(1, 2 + r() * 3, 1); scene.add(ic); }
+    } else if (STH === 4 || STH === 6) { // smoking volcano
+      const vc = mesh(new THREE.CylinderGeometry(2.5, 9, 9, 10, 1, true), fs(STH === 6 ? 0x2a1430 : 0x3a2420), 4, FY + 4.5, -28, false); scene.add(vc);
+      const lava = mesh(new THREE.CircleGeometry(2.5, 10), basic(STH === 6 ? 0xc040ff : 0xff6a1a), 4, FY + 9.01, -28, false); lava.rotation.x = -Math.PI / 2; scene.add(lava);
+      const vg = glow(STH === 6 ? 0xc040ff : 0xff6a1a, 9, .55); vg.position.set(4, FY + 10, -28); scene.add(vg);
+    }
     const okSpot = (x, z, pad = 0) => !(Math.abs(x) < HX + 1.5 + pad && Math.abs(z) < HZ + 1.5 + pad) && !(z > HZ - 1 && Math.abs(x) < HX + 3) && !(Math.hypot(x - LAKE.x, z - LAKE.z) < 5.2) && !(Math.hypot(x - MILL.x, z - MILL.z) < 3.5);
     for (let k = 0; k < 20; k++) {
       const x = (r() - .5) * 50, z = (r() - .5) * 56; if (!okSpot(x, z, -1)) continue;
@@ -701,11 +837,19 @@
       const x = (r() - .5) * 46, z = (r() - .5) * 52;
       if (!okSpot(x, z)) continue;
       const t = new THREE.Group(), kind = r(), s = .75 + r() * .8, near = Math.abs(x) < HX + 4 && Math.abs(z) < HZ + 4;
-      if (kind < .35) {
+      if (STH === 2 && kind < .7) { // desert: cactus & dry palms
+        if (kind < .45) { const cm = fs(0x5a8a3a); t.add(mesh(cyl(.16, .18, 1.3, 7), cm, 0, .65, 0, near)); t.add(mesh(sph(.16, 7, 5), cm, 0, 1.3, 0, near));
+          for (const sx of [-1, 1]) { if (r() < .3) continue; const h = .45 + r() * .4; t.add(mesh(cyl(.09, .09, .35, 6), cm, sx * .22, h, 0, near)); const up = mesh(cyl(.09, .09, .4, 6), cm, sx * .34, h + .2, 0, near); t.add(up); t.add(mesh(box(.14, .08, .08), cm, sx * .28, h, 0, near)); } }
+        else { const tr = mesh(cyl(.07, .11, 1.8, 6), fs(0x8a6a3a), 0, .9, 0, near); tr.rotation.z = .15; t.add(tr); for (let k = 0; k < 6; k++) { const lf = mesh(box(.9, .03, .2), fs(0x7a9a3a), Math.cos(k) * .35 + .14, 1.78, Math.sin(k) * .35); lf.rotation.y = -k; lf.rotation.z = -.35; t.add(lf); } }
+      } else if (STH === 4 || STH === 6) { // volcano: dead trees & glowing rocks
+        if (kind < .5) { const dm = fs(STH === 6 ? 0x2a1426 : 0x2a1a14); t.add(mesh(cyl(.06, .12, 1.4, 5), dm, 0, .7, 0, near)); for (const a of [-.7, .6, 1.9]) { const br = mesh(cyl(.03, .05, .6, 4), dm, Math.cos(a) * .18, 1.05 + a * .08, Math.sin(a) * .18); br.rotation.z = .9 * Math.sign(Math.cos(a) || 1); br.rotation.y = a; t.add(br); } }
+        else { const rk = mesh(geo('vrock', () => new THREE.DodecahedronGeometry(.4)), fs(0x2a1e1a), 0, .25, 0, near); rk.scale.set(1, .7, 1); t.add(rk); const lv = mesh(geo('vlava', () => new THREE.OctahedronGeometry(.16)), mat(STH === 6 ? 0xd040ff : 0xff6a1a, { emissive: STH === 6 ? 0xa020ff : 0xff4a00, emissiveIntensity: 1.2 }), .12, .45, .1, false); t.add(lv); }
+      } else if (kind < .35 || (STH === 3 && kind < .85)) {
         t.add(mesh(cyl(.12, .16, .7, 6), TM.trunk, 0, .35, 0, near));
         const L = TM.leaves[Math.floor(r() * 3)];
         t.add(mesh(geo('cone1', () => new THREE.ConeGeometry(.75, 1.2, 7)), L, 0, 1.15, 0, near));
         t.add(mesh(geo('cone2', () => new THREE.ConeGeometry(.55, 1, 7)), L, 0, 1.75, 0, near));
+        if (STH === 3) { const sn = fs(0xf4f8ff); t.add(mesh(geo('snowcap', () => new THREE.ConeGeometry(.36, .5, 7)), sn, 0, 2.05, 0, near)); t.add(mesh(geo('snowring', () => new THREE.ConeGeometry(.62, .35, 7)), sn, 0, 1.55, 0, near)); }
       } else {
         t.add(mesh(cyl(.1, .14, 1, 6), kind > .9 ? fs(0xece6dc) : TM.trunk, 0, .5, 0, near));
         const pal = kind < .6 ? TM.leaves : kind < .78 ? TM.warm : kind < .9 ? TM.pink : TM.leaves;
@@ -717,7 +861,7 @@
       t.position.set(x, FY, z); t.scale.setScalar(s); t.rotation.y = r() * 6; scene.add(t); n++;
     }
     const capM = fs(0xd8322b), stemM = fs(0xf3ead8), dotM = basic(0xffffff);
-    for (let k = 0; k < 16; k++) {
+    for (let k = 0; k < (STH >= 2 && STH !== 5 ? 0 : 16); k++) {
       const x = (r() - .5) * 30, z = (r() - .5) * 34; if (!okSpot(x, z, -.5)) continue;
       const m = new THREE.Group(); m.position.set(x, FY, z); m.scale.setScalar(.5 + r() * .7);
       m.add(mesh(cyl(.07, .09, .3, 6), stemM, 0, .15, 0, false));
@@ -815,7 +959,7 @@
   // build hints + range / selection helpers
   const hintMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .18, depthWrite: false });
   const hoverMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .35, depthWrite: false });
-  const hints = {};
+  const hints = {}; const hintSynMat = new THREE.MeshBasicMaterial({ color: 0xffd75e, transparent: true, opacity: .45, depthWrite: false });
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     if (isPath.has(x + ',' + y) || blocked.has(x + ',' + y)) continue;
     const m = new THREE.Mesh(geo('hint', () => new THREE.PlaneGeometry(.86, .86)), hintMat); m.rotation.x = -Math.PI / 2;
@@ -1628,6 +1772,61 @@
       const orb = mesh(sph(.06), basic(0x7cff7c), 0, .35, .05, false); arms[1].add(orb);
       const og = glow(0x7cff7c, .4, .8); og.position.set(0, .35, .05); arms[1].add(og);
       U.arms = arms;
+    } else if (type === 'scorpion') {
+      const dk = mat(0x7a4a1a, { flatShading: true });
+      body.add(mesh(box(.3, .12, .22), bodyM, 0, .14, .1)); body.add(mesh(box(.26, .1, .2), bodyM, 0, .13, -.1));
+      body.add(mesh(box(.16, .1, .14), bodyM, 0, .2, .26));
+      for (const sx of [-.04, .04]) body.add(mesh(sph(.025, 6, 4), basic(0x111111), sx, .26, .33, false));
+      const legs = [];
+      for (const side of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(side * .15, .16, 0); for (const z of [.14, 0, -.14]) { const l = mesh(box(.15, .03, .03), dk, side * .06, -.06, z); l.rotation.z = side * -.35; l.rotation.y = z * 2.5 * side; piv.add(l); } body.add(piv); legs.push(piv); }
+      U.arms = legs;
+      for (const side of [-1, 1]) { const cl = new THREE.Group(); cl.position.set(side * .14, .2, .3); cl.add(mesh(box(.05, .05, .14), dk, 0, 0, .06)); cl.add(mesh(box(.1, .06, .08), bodyM, side * .02, 0, .15)); cl.rotation.y = side * -.4; body.add(cl); }
+      const tail = new THREE.Group(); tail.position.set(0, .2, -.2); body.add(tail); U.tail = tail;
+      let px = 0, py = 0, pz = 0; for (let k = 0; k < 5; k++) { const a = k * .55; py += Math.sin(a) * .09 + .02; pz -= Math.cos(a) * .07; tail.add(mesh(sph(.055 - k * .004, 8, 6), bodyM, px, py, pz)); }
+      const sting = mesh(geo('sting', () => new THREE.ConeGeometry(.035, .12, 6)), mat(0x2a1a0a), 0, py + .02, pz + .07); sting.rotation.x = 2.2; tail.add(sting);
+      const shell = mesh(sph(.34, 14, 10), new THREE.MeshBasicMaterial({ color: 0xffc45a, transparent: true, opacity: .3, depthWrite: false }), 0, .22, 0, false); shell.scale.y = .6; shell.visible = false; body.add(shell); U.shell = shell;
+    } else if (type === 'worm') {
+      const segs = [];
+      for (let k = 0; k < 5; k++) { const sg = mesh(sph(.13 - k * .012, 12, 10), bodyM, 0, .14, .22 - k * .13); segs.push(sg); body.add(sg); }
+      U.segs = segs;
+      const mouth = mesh(cyl(.09, .11, .05, 10), mat(0x5a2a1a), 0, .16, .33); mouth.rotation.x = Math.PI / 2; body.add(mouth);
+      for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; const th = mesh(geo('tooth', () => new THREE.ConeGeometry(.018, .06, 4)), basic(0xfff4dd), Math.cos(a) * .07, .16 + Math.sin(a) * .07, .36, false); th.rotation.x = Math.PI / 2; body.add(th); }
+      const mound = mesh(geo('mound', () => new THREE.SphereGeometry(.26, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2)), mat(0xc8a46a, { flatShading: true }), 0, 0, 0); mound.scale.set(1, .45, 1.5); mound.visible = false; g.add(mound); U.mound = mound;
+    } else if (type === 'imp') {
+      const core = mesh(sph(.16, 14, 10), new THREE.MeshStandardMaterial({ color: 0xffa040, emissive: 0xff5a00, emissiveIntensity: 1.1, roughness: .5 }), 0, 0, 0); body.add(core);
+      for (const sx of [-.06, .06]) body.add(mesh(sph(.03, 6, 4), basic(0xfff6c0), sx, .03, .14, false));
+      for (const sx of [-1, 1]) { const h = mesh(geo('ihorn', () => new THREE.ConeGeometry(.03, .1, 5)), mat(0x3a1a0a), sx * .08, .15, 0); h.rotation.z = -sx * .4; body.add(h); }
+      const fl = mesh(geo('iflame', () => new THREE.ConeGeometry(.12, .3, 8)), basic(0xffd060, { transparent: true, opacity: .8 }), 0, .2, -.04, false); body.add(fl); U.flame = fl;
+      const gg = glow(0xff7a2a, 1.1, .7); body.add(gg);
+      const wm = mat(0x7a1a0a, { side: THREE.DoubleSide }); U.wings = [];
+      for (const sx of [-1, 1]) { const piv = new THREE.Group(); piv.position.x = sx * .12; piv.add(mesh(box(.22, .02, .16), wm, sx * .11, 0, -.03)); body.add(piv); U.wings.push(piv); }
+    } else if (type === 'yeti') {
+      const fur = mat(0xeef4ff, { flatShading: true, roughness: 1 }); U.bodyM = bodyM;
+      const tor = mesh(geo('ytor', () => new THREE.IcosahedronGeometry(.3, 0)), bodyM, 0, .5, 0); tor.scale.set(1.05, 1.15, .9); body.add(tor);
+      const head = mesh(geo('yhead', () => new THREE.IcosahedronGeometry(.17, 0)), bodyM, 0, .86, .06); body.add(head);
+      body.add(mesh(box(.16, .09, .04), mat(0x7a8aa8), 0, .84, .2, false));
+      for (const sx of [-.05, .05]) body.add(mesh(sph(.025, 6, 4), basic(0x2a4aff), sx, .9, .2, false));
+      for (const sx of [-1, 1]) { const h = mesh(geo('yhorn', () => new THREE.ConeGeometry(.04, .16, 5)), mat(0x9aa8b8), sx * .12, 1.0, .02); h.rotation.z = -sx * .5; body.add(h); }
+      const arms = [];
+      for (const sx of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(sx * .3, .66, 0); const a = mesh(geo('yarm', () => new THREE.IcosahedronGeometry(.11, 0)), bodyM, 0, -.2, 0); a.scale.set(.9, 2.1, .9); piv.add(a); body.add(piv); arms.push(piv); }
+      U.arms = arms;
+      for (const sx of [-.13, .13]) body.add(mesh(box(.15, .2, .17), bodyM, sx, .1, 0));
+    } else if (type === 'skel') {
+      const bone = bodyM, dk = basic(0x161616);
+      body.add(mesh(box(.06, .3, .06), bone, 0, .4, 0));
+      for (let k = 0; k < 3; k++) body.add(mesh(box(.26 - k * .03, .03, .14), bone, 0, .5 - k * .07, 0));
+      body.add(mesh(box(.22, .06, .12), bone, 0, .24, 0));
+      const skull = mesh(box(.2, .19, .2), bone, 0, .72, .02); body.add(skull);
+      for (const sx of [-.05, .05]) body.add(mesh(box(.05, .05, .02), dk, sx, .74, .125, false));
+      body.add(mesh(box(.12, .04, .02), dk, 0, .66, .125, false));
+      const glowE = glow(0x6affd0, .3, .9); glowE.position.set(0, .74, .14); body.add(glowE);
+      const helm = mesh(geo('shelm', () => new THREE.ConeGeometry(.14, .14, 6)), mat(0x5a5a62, { metalness: .5 }), 0, .87, .02); body.add(helm);
+      for (const sx of [-.06, .06]) body.add(mesh(box(.05, .24, .05), bone, sx, .1, 0));
+      const arms = [];
+      for (const sx of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(sx * .17, .55, 0); piv.add(mesh(box(.045, .26, .045), bone, 0, -.12, 0)); body.add(piv); arms.push(piv); }
+      arms[0].add(mesh(box(.03, .34, .05), mat(0x9aa0a8, { metalness: .7, roughness: .3 }), 0, -.3, .06));
+      arms[1].add(mesh(cyl(.13, .13, .03, 10), mat(0x5a3a1f), 0, -.2, .1)); arms[1].children[1].rotation.x = Math.PI / 2;
+      U.arms = arms;
     } else {
       const s = type === 'boss' ? 1.55 : type === 'abyss' ? 2.4 : 1;
       body.add(mesh(box(.5 * s, .44 * s, .36 * s), bodyM, 0, .34 * s, 0));
@@ -1645,7 +1844,7 @@
       }
     }
     const iceS = { slime: [.7, .62, .7, .3], goldslime: [.7, .62, .7, .3], bat: [.5, .45, .5, .95], golem: [.8, 1.0, .65, .5], boss: [1.25, 1.6, 1.0, .8], abyss: [1.9, 2.4, 1.5, 1.2], wolf: [.45, .5, .75, .28], knight: [.65, .95, .55, .45], kingslime: [1.0, .9, 1.0, .42], ghost: [.55, .65, .55, .75], shaman: [.5, .7, .5, .35] }[type];
-    const ice = mesh(box(iceS[0], iceS[1], iceS[2]), ICE, 0, iceS[3], 0, false); ice.visible = false; g.add(ice); U.ice = ice;
+    const iceB = iceS || [.6, .8, .6, .4]; const ice = mesh(box(iceB[0], iceB[1], iceB[2]), ICE, 0, iceB[3], 0, false); ice.visible = false; g.add(ice); U.ice = ice;
     // slow ring
     const sr = mesh(geo('slowr', () => new THREE.TorusGeometry(.32, .03, 6, 24)), basic(0x9ff0ff, { transparent: true, opacity: .85 }), 0, .03, 0, false); sr.rotation.x = Math.PI / 2; sr.visible = false; g.add(sr); U.slow = sr;
     const hr = mesh(geo('hexr', () => new THREE.TorusGeometry(.26, .035, 6, 20)), basic(0xa060ff, { transparent: true, opacity: .9 }), 0, .09, 0, false); hr.rotation.x = Math.PI / 2; hr.visible = false; g.add(hr); U.hexR = hr; if (type === 'boss') hr.scale.setScalar(1.6);
@@ -1657,7 +1856,7 @@
     const fg = new THREE.Mesh(geo('hpfg', () => { const p = new THREE.PlaneGeometry(.58, .055); p.translate(.29, 0, 0); return p; }), fgM); fg.position.x = -.29; fg.position.z = .001;
     bg.renderOrder = 10; fg.renderOrder = 11;
     bar.add(bg, fg); bar.visible = false; g.add(bar); U.bar = bar; U.fg = fg; U.fgM = fgM;
-    bar.position.y = { slime: .65, goldslime: .65, bat: .45, golem: 1.05, boss: 1.65, abyss: 2.6, wolf: .65, knight: 1.05, kingslime: .98, ghost: 1.15, shaman: .9 }[type];
+    bar.position.y = { slime: .65, goldslime: .65, bat: .45, golem: 1.05, boss: 1.65, abyss: 2.6, wolf: .65, knight: 1.05, kingslime: .98, ghost: 1.15, shaman: .9, scorpion: .6, worm: .55, yeti: 1.25, imp: 1.3, skel: 1.15 }[type];
     if (type === 'boss') bar.scale.setScalar(1.6); if (type === 'abyss') bar.scale.setScalar(2.6);
     g.userData.U = U;
     return g;
@@ -1676,18 +1875,30 @@
     if (G.parts) G.parts.forEach(q => scene.remove(q.obj));
     portals.forEach((P, i) => setPortal(i, i === 0)); applyTheme(0);
     Object.assign(G, { won: false, soldRec: [], meterReset: false, kills: 0, earned: 0, nextQ: null, nextQW: 0, autoT: 0, cd: { rage: 0, haste: 0 }, buff: { rage: 0, haste: 0 }, casting: null, stage: 0, res: { dmg: 0, range: 0, spd: 0, cdr: 0, gold: 0, heal: 0 }, spawnIdx: 0, gold: 150, lives: 20, wave: 0, towers: [], enemies: [], projs: [], fx: [], parts: [], queue: [], spawnT: 0, waveActive: false, speed: 1, paused: false, over: false, placing: null, selTower: null, hover: null, time: 0 });
-    resetHero();
+    G.run = RUN; G.relicPend = 0; G.leaked = 0; G.pickedStart = false; G.relicStart = false;
+    if (RUN) {
+      G.wave = RUN.w0 - 1; G.gold = stageGold(RUN.w0); G.lives = 20; G.stage = -1;
+      if (HAS('glass')) { G.lives = 8; G.gold = Math.round(G.gold * 1.4); }
+      portals.forEach((P, i) => setPortal(i, OPEN_AT[i] <= RUN.w0)); applyTheme(RUN.theme);
+      G.relicPend = Math.min(3, Math.floor(RUN.w0 / 12));
+    }
+    G.gold = Math.round(G.gold * (1 + .08 * UL('gold'))); G.lives += 2 * UL('lives'); G.lives0 = G.lives;
+    if (UL('relic')) G.relicPend++;
+    resetHero(); if (typeof computeSyn === 'function') computeSyn();
     $('floaters').innerHTML = ''; floaters.length = 0;
     $('over').classList.remove('show');
     ui(); renderFooter(); if (typeof renderLab === 'function') renderLab();
   }
 
   // ================== WAVES ==================
-  const INTRO = { 7: 'wolf', 12: 'knight', 15: 'kingslime', 18: 'ghost', 24: 'shaman' };
+  const INTRO = { 7: 'wolf', 12: 'knight', 15: 'kingslime', 18: 'ghost', 24: 'shaman', 28: 'scorpion', 33: 'worm', 38: 'yeti', 43: 'imp', 48: 'skel' };
+  const REGION_MOB = { 2: ['scorpion', 'worm'], 3: ['yeti'], 4: ['imp'], 5: ['skel'], 6: ['imp', 'skel'] };
+  const mobOn = (k, w) => w >= +Object.keys(INTRO).find(x => INTRO[x] === k) || (RUN && (REGION_MOB[RUN.theme] || []).includes(k) && w >= 12);
   function makeWave(w) {
-    const list = [], n = 6 + Math.floor(w * 1.7) + (w > 25 ? Math.floor((w - 25) * .8) : 0), batWave = w % 4 === 0;
-    const pool = [['slime', 10], ['bat', w >= 3 ? (batWave ? 12 : 4) : 0], ['golem', w >= 5 ? 3 + w / 10 : 0], ['wolf', w >= 7 ? 4 : 0],
-      ['knight', w >= 12 ? 2 + w / 15 : 0], ['kingslime', w >= 15 ? 2 : 0], ['ghost', w >= 18 ? 3 : 0], ['shaman', w >= 24 ? 1.5 : 0]];
+    const list = [], n = Math.round((6 + Math.floor(w * 1.7) + (w > 25 ? Math.floor((w - 25) * .8) : 0)) * (HAS('horde') ? 1.4 : 1)), batWave = w % 4 === 0;
+    const pool = [['slime', 10], ['bat', (w >= 3 || HAS('air')) ? (batWave ? 12 : 4) * (HAS('air') ? 3 : 1) : 0], ['golem', w >= 5 ? 3 + w / 10 : 0], ['wolf', w >= 7 ? 4 : 0],
+      ['knight', w >= 12 ? 2 + w / 15 : 0], ['kingslime', w >= 15 ? 2 : 0], ['ghost', w >= 18 ? 3 : 0], ['shaman', w >= 24 ? 1.5 : 0],
+      ['scorpion', mobOn('scorpion', w) ? 2.2 : 0], ['worm', mobOn('worm', w) ? 2 : 0], ['yeti', mobOn('yeti', w) ? 1.3 : 0], ['imp', mobOn('imp', w) ? 2.2 : 0], ['skel', mobOn('skel', w) ? 1.6 : 0]];
     const tot = pool.reduce((a, [, v]) => a + v, 0);
     for (let i = 0; i < n; i++) {
       let r = Math.random() * tot, type = 'slime';
@@ -1695,7 +1906,8 @@
       list.push(type);
     }
     if (INTRO[w]) for (let k = 0; k < 3; k++) list.splice(2 + k * 3, 0, INTRO[w]);
-    if (w % 10 === 0) for (let k = 0; k < 1 + Math.floor(w / 30); k++) list.push('boss');
+    if (w % 10 === 0 || (HAS('titan') && w % 5 === 0)) for (let k = 0; k < 1 + Math.floor(w / 30); k++) list.push('boss');
+    if (RUN && w === RUN.w1 && !list.includes('boss') && !list.includes('abyss')) for (let k = 0; k < 1 + Math.floor(w / 25); k++) list.push('boss');
     if (w === FINAL_WAVE || (w > FINAL_WAVE && w % 10 === 0)) list.push('abyss');
     if (w > 30) for (let k = 0; k < Math.floor((w - 30) / 3); k++) list.push(k % 3 === 2 ? 'golem' : k % 3 ? 'bat' : 'slime');
     return list;
@@ -1709,14 +1921,15 @@
     G.queue = peekNext().slice(); G.wave++;
     if (G.wave >= 3 && G.wave !== FINAL_WAVE && Math.random() < .3) G.queue.splice(2 + Math.floor(Math.random() * Math.max(1, G.queue.length - 2)), 0, 'goldslime'); G.nextQ = null; G.spawnT = 0; G.waveActive = true;
     const st = Math.floor((G.wave - 1) / 5), stageUp = st !== G.stage;
-    if (stageUp) { G.stage = st; applyTheme(G.extreme ? XT : st % (THEMES.length - 1)); }
+    if (stageUp && !G.run) { G.stage = st; applyTheme(G.extreme ? XT : st % (THEMES.length - 1)); }
     const ni = OPEN_AT.indexOf(G.wave);
     if (ni > 0) { setPortal(ni, true); const pp = PATHS[ni].pts[1]; burst(pp.x, pp.y, .8, 0xb080ff, 24); G.gold += 120; banner(`⚠️ 새 차원문이 열렸다! +120💰`); sfx('leak'); }
     else if (G.wave === LIMIT_WAVE) { banner('💥 한계 돌파! 능력 강화 최대 단계 증가 (공격력 50 · 공속 25 · 사거리 15)'); sfx('clear'); renderLab(); }
     else if (G.wave === FINAL_WAVE) { banner('👿 최종 보스 · 심연의 군주 출현!'); sfx('leak'); }
     else if (G.extreme && G.wave % 10 === 0) { banner(`🔥 익스트림 웨이브 ${G.wave} — 심연의 군주 재림!`); sfx('leak'); }
     else if (G.wave === TRANS_WAVE) { banner('🌈 초월(7단계) 해금! 각성 타워를 한 번 더 강화할 수 있어요'); sfx('clear'); renderFooter(); }
-    else if (stageUp) banner(`🌄 스테이지 ${st + 1} · ${theme.name}`);
+    else if (stageUp && !G.run) banner(`🌄 스테이지 ${st + 1} · ${theme.name}`);
+    else if (G.run && G.wave === G.run.w1) { banner(`👑 마지막 웨이브! 성문을 지켜내세요`); sfx('leak'); }
     else if (INTRO[G.wave]) { const m = ET[INTRO[G.wave]]; banner(`👾 새 몬스터: ${m.name} — ${m.info}`); }
     else banner(G.wave % 10 === 0 ? `웨이브 ${G.wave} — 마왕 출현!` : `웨이브 ${G.wave}`);
     ui();
@@ -1725,11 +1938,12 @@
     const b = ET[type], hp = b.hp * hpScale(G.wave) * (at ? 1.4 : 1);
     const open = OPEN_AT.filter(w => G.wave >= w).length;
     const pid = at ? at.pid : (type === 'boss' || type === 'abyss') ? 0 : (G.spawnIdx++) % open;
-    const elite = !at && G.wave >= 30 && !ET[type].treasure && type !== 'boss' && type !== 'abyss' && Math.random() < (G.extreme ? .7 : Math.min(.55, (G.wave - 25) * .02));
+    const elite = !at && (G.wave >= 30 || (HAS('elite') && G.wave >= 15)) && !ET[type].treasure && type !== 'boss' && type !== 'abyss' && Math.random() < (G.extreme ? .7 : Math.max(0, Math.min(.55, (G.wave - 25) * .02)) + (HAS('elite') ? .2 : 0));
     const ehp = (elite ? hp * 2.3 : hp) * (type === 'abyss' ? 12 : 1);
     const e = { type, pid, elite, frozenT: 0, hp: ehp, maxHp: ehp, speed: b.speed * (1 + Math.min(.35, G.wave * .01)), d: 0, x: PATHS[pid].pts[0].x, y: PATHS[pid].pts[0].y, slowT: 0, slowAmt: 0, hitT: 0, phase: Math.random() * 6, alive: true, gT: Math.random() * 4, healT: 2 };
     if (at) { e.d = Math.max(0, at.d + (Math.random() - .5) * .6); const q = posAt(e.d, pid); e.x = q.x; e.y = q.y; }
     if (G.extreme) { e.hp *= xMul(); e.maxHp = e.hp; e.speed *= 1.12; }
+    if (HAS('horde')) { e.hp *= .85; e.maxHp = e.hp; } if (HAS('swift')) e.speed *= 1.2;
     if (type === 'goldslime') { e.hp = e.maxHp = ET.goldslime.hp * hpScale(G.wave) * 1.5; banner('✨ 황금 슬라임 등장! 도망가기 전에 잡아요'); sfx('clear'); }
     e.obj = buildEnemy(type); e.obj.position.copy(W(e.x, e.y)); if (elite) e.obj.scale.setScalar(1.25); scene.add(e.obj);
     G.enemies.push(e);
@@ -1738,28 +1952,32 @@
   // ================== COMBAT ==================
   function damage(e, dmg, magic) {
     if (!e.alive || e.vanish) return 0;
-    const RL = G.rel || {};
+    const RL = G.rel || {}; const dmgIn = dmg; dmg = synPre(e, dmg);
     if (RL.crit && Math.random() < .12 * RL.crit) dmg *= 2.5;
     if (RL.giant && (e.elite || e.type === 'boss' || e.type === 'abyss')) dmg *= 1 + .35 * RL.giant;
     const deb = e.debT > 0;
     if (magic && ET[e.type].mres && !(e.strip > 0)) dmg *= 1 - ET[e.type].mres;
     if (deb) dmg *= 1 + e.vuln;
-    const armor = Math.max(0, ET[e.type].armor + Math.floor(G.wave / 10) * 2 + (e.elite ? 4 : 0) + (G.extreme ? 6 : 0) - (deb ? e.shred : 0));
+    const armor = Math.max(0, ET[e.type].armor + Math.floor(G.wave / 10) * 2 + (e.elite ? 4 : 0) + (G.extreme ? 6 : 0) + (HAS('armored') ? 4 : 0) - (deb ? e.shred : 0));
     const real = magic ? dmg : Math.max(dmg * .15, dmg - armor), dealt = Math.min(real, Math.max(0, e.hp));
     if (deb && e.hexBy && e.hexBy !== curT) {
       const d0 = dmg / (1 + e.vuln), a0 = armor + e.shred, r0 = magic ? d0 : Math.max(d0 * .15, d0 - a0);
       const bonus = Math.max(0, dealt - Math.min(r0, Math.max(0, e.hp)));
       e.hexBy.asS = (e.hexBy.asS || 0) + bonus; e.hexBy.asT = (e.hexBy.asT || 0) + bonus;
     }
-    e.hp -= real; e.hitT = .1;
+    e.hp -= real * (e.type === 'scorpion' && e.shellT > 0 ? .3 : 1); e.hitT = .1;
+    if (e.type === 'scorpion' && !e.shelled && e.hp > 0 && e.hp < e.maxHp * .5) { e.shelled = true; e.shellT = 3; addBlast(e.x, e.y, .5, 0xffc45a, false); }
+    if (e.type === 'yeti' && !e.roared && e.hp > 0 && e.hp < e.maxHp * .5) { e.roared = true; for (const o of G.enemies) if (o.alive && Math.hypot(o.x - e.x, o.y - e.y) < 2.2) o.rushT = 3; addBlast(e.x, e.y, 2.2, 0xdff4ff, false); floatText(e.x, e.y, 1.2, '포효!'); }
+    if (e.type === 'skel' && !e.revived && e.hp <= 0) { e.revived = true; e.hp = e.maxHp * .5; e.downT = 1.5; burst(e.x, e.y, .3, 0xe8e0c8, 10); floatText(e.x, e.y, 1, '💀 부활!'); } if (curT && curT.syn && !synGuard) synPost(e, dmgIn);
     if (RL.exec && e.hp > 0 && e.type !== 'boss' && e.type !== 'abyss' && e.hp < e.maxHp * .1) e.hp = 0;
     if (curT) { curT.dmgS = (curT.dmgS || 0) + dealt; curT.dmgT = (curT.dmgT || 0) + dealt; }
     if (e.hp <= 0) {
       e.alive = false;
-      const g = Math.round((ET[e.type].gold + Math.floor(G.wave / 10)) * (e.elite ? 2 : 1) * (1 + .1 * (G.res.gold || 0)) * (1 + .25 * (RL.golden || 0)));
+      const g = Math.round((ET[e.type].gold + Math.floor(G.wave / 10)) * (e.elite ? 2 : 1) * (1 + .1 * (G.res.gold || 0)) * (1 + .25 * (RL.golden || 0)) * (1 + .04 * UL('loot')) * (HAS('rich') ? 1.25 : 1) * (HAS('poor') ? .75 : 1));
       G.gold += g; G.kills++; G.earned += g; floatText(e.x, e.y, ET[e.type].h + .4, '+' + g);
       burst(e.x, e.y, ET[e.type].h, ET[e.type].color, (e.type === 'boss' || e.type === 'abyss') ? 30 : 12); sfx('pop'); ui();
       if (e.type === 'kingslime') for (let k = 0; k < 3; k++) spawn('slime', e);
+      if (e.type === 'imp') { let n = 0; for (const t of G.towers) if (Math.hypot(t.x - e.x, t.y - e.y) < 1.4) { t.stun = 1.5; n++; } addBlast(e.x, e.y, 1.4, 0xff7a2a, true); if (n) floatText(e.x, e.y, 1.2, '💫 기절'); }
       onKill(e);
     }
     return dealt;
@@ -1773,6 +1991,61 @@
     }
     return best;
   }
+  // ================== TOWER SYNERGY (인접 조합) ==================
+  const SYN = {
+    'arrow+frost':  { icon: '🏹❄️', name: '서리 화살',  col: 0x9ff0ff, desc: '궁수 화살이 맞힌 적을 20% 느리게 (1초)' },
+    'arrow+hex':    { icon: '🏹🧪', name: '독화살',     col: 0x9aff6a, desc: '궁수가 저주받은 적에게 피해 +30%' },
+    'arrow+bolt':   { icon: '🏹⚡', name: '번개 화살',  col: 0xc9a2ff, desc: '궁수 공격 20% 확률로 근처 적에게 번개가 튐 (60%)' },
+    'arrow+cannon': { icon: '🏹💣', name: '집중 포화',  col: 0xffb35a, desc: '궁수·대포 공격 속도 +12%' },
+    'cannon+frost': { icon: '💣❄️', name: '빙결 파쇄',  col: 0x7ad8ff, desc: '대포가 느려지거나 언 적에게 피해 +50%' },
+    'cannon+hex':   { icon: '💣🧪', name: '산성 포탄',  col: 0xb6ff4a, desc: '대포 폭발이 방어력을 3 깎음 (3초)' },
+    'bolt+cannon':  { icon: '💣⚡', name: '전격 포탄',  col: 0xffe14a, desc: '대포 폭발 범위 +30%' },
+    'bolt+frost':   { icon: '❄️⚡', name: '초전도',     col: 0x8ab8ff, desc: '토르 번개가 2번 더 튐' },
+    'bolt+hex':     { icon: '🧪⚡', name: '저주 번개',  col: 0xd06aff, desc: '토르가 저주받은 적에게 피해 +35%' },
+    'frost+hex':    { icon: '❄️🧪', name: '한기 저주',  col: 0x6affd0, desc: '얼음 감속 +10%p · 저주술사 사거리 +0.4' },
+  };
+  const synKey = (a, b) => [a, b].sort().join('+');
+  const synM = () => 1 + .15 * UL('syn');
+  const adjTowers = (cx, cy, list) => list.filter(o => o.cx !== undefined && Math.max(Math.abs(o.cx - cx), Math.abs(o.cy - cy)) === 1);
+  const synLinks = new THREE.Group(); scene.add(synLinks);
+  function computeSyn() {
+    for (const t of G.towers) { t.syn = {}; t.kin = 0; }
+    while (synLinks.children.length) { const c = synLinks.children.pop(); if (c.material) c.material.dispose(); }
+    const seen = new Set();
+    for (const t of G.towers) for (const o of adjTowers(t.cx, t.cy, G.towers)) {
+      if (o.type === t.type) { t.kin++; continue; }
+      const k = synKey(t.type, o.type); t.syn[k] = (t.syn[k] || 0) + 1;
+      const pk = [t.cx, t.cy, o.cx, o.cy].join(); if (seen.has(pk) || seen.has([o.cx, o.cy, t.cx, t.cy].join())) continue; seen.add(pk);
+      const a = W(t.x, t.y, .1), b = W(o.x, o.y, .1), L = a.distanceTo(b);
+      const m = new THREE.Mesh(geo('synbar', () => new THREE.BoxGeometry(1, .05, .09)), new THREE.MeshBasicMaterial({ color: SYN[k].col, transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false }));
+      m.position.copy(a).lerp(b, .5); m.scale.x = L * .62; m.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x); m.userData.ph = Math.random() * 6; synLinks.add(m);
+    }
+    for (const t of G.towers) if (!Object.keys(t.syn).length) t.syn = t.kin ? t.syn : null;
+  }
+  function synStat(t, s) {
+    const M = synM(), S = t.syn || {};
+    if (t.kin) s.dmg *= 1 + .06 * Math.min(3, t.kin) * M;
+    if (S['arrow+cannon'] && (t.type === 'arrow' || t.type === 'cannon')) s.rate /= 1 + .12 * M;
+    if (S['frost+hex']) { if (t.type === 'frost') s.slow = Math.min(.85, s.slow + .1 * M); if (t.type === 'hex') s.range += .4 * M; }
+  }
+  let synGuard = false;
+  function synPre(e, dmg) {
+    const t = curT; if (!t || !t.syn || synGuard) return dmg; const S = t.syn, M = synM();
+    if (t.type === 'arrow' && S['arrow+hex'] && e.debT > 0) dmg *= 1 + .3 * M;
+    if (t.type === 'cannon' && S['cannon+frost'] && (e.slowT > 0 || e.frozenT > 0)) dmg *= 1 + .5 * M;
+    if (t.type === 'bolt' && S['bolt+hex'] && e.debT > 0) dmg *= 1 + .35 * M;
+    return dmg;
+  }
+  function synPost(e, dmg) {
+    const t = curT; if (!t || !t.syn || synGuard) return; const S = t.syn, M = synM();
+    if (t.type === 'arrow' && S['arrow+frost'] && e.alive) { e.slowT = Math.max(e.slowT, 1); e.slowAmt = Math.max(e.slowAmt, Math.min(.5, .2 * M)); }
+    if (t.type === 'cannon' && S['cannon+hex'] && e.alive) { e.debT = Math.max(e.debT || 0, 3); e.shred = Math.max(e.shred || 0, Math.round(3 * M)); e.vuln = e.vuln || 0; }
+    if (t.type === 'arrow' && S['arrow+bolt'] && Math.random() < .2) {
+      let nx = null, nd = 1.7; for (const o of G.enemies) { if (!o.alive || o === e || o.vanish) continue; const d = Math.hypot(o.x - e.x, o.y - e.y); if (d < nd) { nd = d; nx = o; } }
+      if (nx) { synGuard = true; damage(nx, dmg * Math.min(1, .6 * M), true); synGuard = false; addBolt([W(e.x, e.y, ET[e.type].h), W(nx.x, nx.y, ET[nx.type].h)]); }
+    }
+  }
+  function synAt(type, cx, cy) { const out = []; for (const o of adjTowers(cx, cy, G.towers)) if (o.type !== type) { const k = synKey(type, o.type); if (!out.includes(k)) out.push(k); } return out; }
   let REAL_DT = .016;
   const _hp = new THREE.Vector3();
   function heroPoint(t, kind) {
@@ -1834,7 +2107,7 @@
       const hit = [e]; let last = e, dmg = st.dmg;
       const pts = [heroPoint(t, 'bolt'), W(e.x, e.y, ET[e.type].h)];
       damage(e, dmg, true);
-      const chains = b.chain + Math.min(2, t.lv - 1) + (t.br === 'A' ? (t.lv === 5 ? 6 : 3) : 0), jump = t.br === 'A' ? 2.4 : 1.7;
+      const chains = b.chain + Math.min(2, t.lv - 1) + (t.br === 'A' ? (t.lv === 5 ? 6 : 3) : 0) + (t.syn && t.syn['bolt+frost'] ? Math.round(2 * synM()) : 0), jump = t.br === 'A' ? 2.4 : 1.7;
       for (let k = 1; k < chains; k++) {
         let nx = null, nd = jump;
         for (const o of G.enemies) { if (!o.alive || hit.includes(o)) continue; const d = Math.hypot(o.x - last.x, o.y - last.y); if (d < nd) { nd = d; nx = o; } }
@@ -1867,6 +2140,7 @@
     if (t.type === 'frost' && t.br === 'A') p.freeze = t.lv === 5 ? .45 : .3;
     if (t.type === 'cannon') {
       if (t.br === 'A') { p.speed = 10; p.splash = b.splash * (t.lv === 5 ? 1.7 : 1.45); p.arc = .45; }
+      if (t.syn && t.syn['bolt+cannon']) p.splash *= 1 + .3 * synM();
       const lead = Math.hypot(e.x - t.x, e.y - t.y) / p.speed;
       const fp = posAt(e.d + ET[e.type].speed * lead * .9, e.pid); p.tx = fp.x; p.ty = fp.y; p.th = .1; p.target = null;
       sfx('boom'); if (t.br === 'A') shakeT = Math.max(shakeT, .1);
@@ -2038,18 +2312,24 @@
     G.time += dt; for (const k of ['rage', 'haste']) { G.cd[k] = Math.max(0, G.cd[k] - dt); G.buff[k] = Math.max(0, G.buff[k] - dt); }
     if (G.queue.length) {
       G.spawnT -= dt;
-      if (G.spawnT <= 0) { const type = G.queue.shift(); spawn(type); G.spawnT = (type === 'boss' || type === 'abyss') ? 1.2 : Math.max(.38, .95 - G.wave * .02) * (type === 'golem' ? 1.3 : 1); }
+      if (G.spawnT <= 0) { const type = G.queue.shift(); spawn(type); G.spawnT = ((type === 'boss' || type === 'abyss') ? 1.2 : Math.max(.38, .95 - G.wave * .02) * (type === 'golem' ? 1.3 : 1)) * (HAS('burst') ? .6 : 1); }
     }
     for (const e of G.enemies) {
       if (!e.alive) continue;
       e.slowT -= dt; e.hitT -= dt; if (e.slowT <= 0) e.slowAmt = 0;
       if (e.debT > 0) { e.debT -= dt; if (e.debT <= 0) { e.shred = 0; e.vuln = 0; } } if (e.strip > 0) e.strip -= dt;
       if (e.type === 'ghost') { e.gT += dt; e.vanish = (e.gT % 4) > 2.7; }
+      if (e.type === 'worm') { e.gT += dt; e.vanish = (e.gT % 5) > 3; }
+      if (e.type === 'scorpion' && e.shellT > 0) e.shellT -= dt;
+      if (e.type === 'yeti') e.frozenT = Math.min(e.frozenT, .2);
+      if (e.rushT > 0) e.rushT -= dt;
+      if (e.downT > 0) { e.downT -= dt; e.vanish = e.downT > 0; if (e.downT <= 0) e.vanish = false; continue; }
       if (e.type === 'shaman') { e.healT -= dt; if (e.healT <= 0) { e.healT = 2.2; for (const o of G.enemies) if (o.alive && o !== e && Math.hypot(o.x - e.x, o.y - e.y) < 1.6) o.hp = Math.min(o.maxHp, o.hp + o.maxHp * .08); addBlast(e.x, e.y, 1.5, 0x7cff7c, false); } }
+      if (HAS('regen') && e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * .012 * dt);
       if (e.frozenT > 0) e.frozenT -= dt;
-      else e.d += e.speed * (e.slowT > 0 ? 1 - e.slowAmt : 1) * dt;
+      else e.d += e.speed * (e.slowT > 0 ? 1 - e.slowAmt * (e.type === 'yeti' ? .5 : 1) : 1) * (e.rushT > 0 ? 1.4 : 1) * (e.shellT > 0 ? .7 : 1) * dt;
       if (e.d >= PATHS[e.pid].len) {
-        e.alive = false; if (ET[e.type].treasure) { banner('💨 황금 슬라임이 도망쳤어요…'); continue; } if (!(G.test && G.god)) G.lives -= ET[e.type].lives || 1; sfx('leak'); shakeT = .3;
+        e.alive = false; if (ET[e.type].treasure) { banner('💨 황금 슬라임이 도망쳤어요…'); continue; } if (!(G.test && G.god)) { G.lives -= ET[e.type].lives || 1; G.leaked++; } sfx('leak'); shakeT = .3;
         if (G.lives <= 0) { G.lives = 0; gameOver(); }
         ui(); continue;
       }
@@ -2057,6 +2337,7 @@
     }
     for (const t of G.towers) {
       const st = stat(t);
+      if (t.stun > 0) { t.stun -= dt; t.obj.rotation.z = Math.sin(G.time * 30) * .05 * Math.min(1, t.stun * 3); if (t.stun <= 0) t.obj.rotation.z = 0; continue; }
       t.cd -= dt; t.hold -= dt; if (t.hold <= 0) t.recoil = Math.max(0, t.recoil - dt * (t.type === 'bolt' ? 3 : 5));
       const tg = pickTarget(t, st);
       if (tg) {
@@ -2088,19 +2369,22 @@
     if (G.waveActive && !G.queue.length && !G.enemies.length && !G.over) {
       G.waveActive = false;
       G.autoT = 3;
+      if (G.run && G.wave >= G.run.w1 && !G.won) { G.won = true; G.autoT = 0; setTimeout(stageClear, 700); ui(); return; }
       if (G.wave === FINAL_WAVE && !G.won) { G.won = true; G.autoT = 0; setTimeout(showVictory, 600); }
       if (G.wave % 5 === 0) for (const t of G.towers.concat(G.soldRec || [])) { t.dmgS = 0; t.asS = 0; }
       const bonus = 15 + G.wave * 2; G.gold += bonus; banner(`웨이브 ${G.wave} 클리어! +${bonus}💰`); sfx('clear');
-      if (!G.test && G.wave > BEST) { BEST = G.wave; try { localStorage.setItem('forestTD.best', BEST); } catch (e) {} }
+      if (!G.test && !G.run && G.wave > BEST) { BEST = G.wave; try { localStorage.setItem('forestTD.best', BEST); } catch (e) {} }
       onWaveClear();
       ui(); renderFooter();
     }
   }
   function gameOver() {
     G.over = true;
+    if (G.run) { setTimeout(() => runResult(false), 700); return; }
+    if (!G.test) { const gain = Math.floor(Math.max(0, G.wave - 1) / 2); if (gain > 0) { META.ess += gain; META.runs++; saveMeta(); G.essGain = gain; } }
     const reached = Math.max(0, G.wave - 1);
     if (!G.test && reached > BEST) { BEST = reached; try { localStorage.setItem('forestTD.best', BEST); } catch (e) {} }
-    $('overMsg').innerHTML = `웨이브 ${G.wave}에서 막혔어요<br>최고 기록: 웨이브 ${BEST} 클리어`;
+    $('overMsg').innerHTML = `웨이브 ${G.wave}에서 막혔어요<br>최고 기록: 웨이브 ${BEST} 클리어${G.essGain ? `<br><b style="color:#9fe0ff">🌿 숲의 정수 +${G.essGain}</b>` : ''}`;
     setTimeout(() => $('over').classList.add('show'), 700);
   }
 
@@ -2151,8 +2435,12 @@
       if (e.type === 'ghost') { U.bodyM.opacity = e.vanish ? .12 : .78; U.body.position.y = Math.sin(e.phase * .4) * .06; }
       if (e.type === 'slime' || e.type === 'kingslime' || e.type === 'goldslime') { const sq = Math.sin(e.phase); U.body.scale.set(1 + sq * .1, 1 - sq * .12, 1 + sq * .1); U.body.position.y = Math.max(0, sq) * .08; }
       else if (e.type === 'bat') { U.body.position.y = b.h + Math.sin(e.phase * .3) * .08; const f = Math.sin(e.phase) * .7; U.wings[0].rotation.z = f; U.wings[1].rotation.z = -f; }
+      else if (e.type === 'scorpion') { U.arms[0].rotation.x = Math.sin(e.phase * 2) * .35; U.arms[1].rotation.x = -Math.sin(e.phase * 2) * .35; U.tail.rotation.x = Math.sin(e.phase * .6) * .15; U.shell.visible = e.shellT > 0; }
+      else if (e.type === 'worm') { U.body.visible = !e.vanish; U.mound.visible = !!e.vanish; U.segs.forEach((sg, k) => { sg.position.y = .14 + Math.max(0, Math.sin(e.phase * .8 - k * .9)) * .08; sg.position.x = Math.sin(e.phase * .5 - k * .7) * .03; }); }
+      else if (e.type === 'imp') { U.body.position.y = b.h + Math.sin(e.phase * .25) * .1; const f = Math.sin(e.phase) * .6; U.wings[0].rotation.z = f; U.wings[1].rotation.z = -f; U.flame.scale.set(1, 1 + Math.sin(e.phase * 1.7) * .25, 1); }
       else if (e.type === 'wolf') { U.arms[0].rotation.x = Math.sin(e.phase * 1.4) * .7; U.arms[1].rotation.x = -Math.sin(e.phase * 1.4) * .7; U.body.position.y = Math.abs(Math.sin(e.phase * 1.4)) * .05; }
       else { U.body.rotation.z = Math.sin(e.phase * .5) * .06; U.body.position.y = Math.abs(Math.sin(e.phase * .5)) * .04; U.arms[0].rotation.x = Math.sin(e.phase * .5) * .5; U.arms[1].rotation.x = -Math.sin(e.phase * .5) * .5; }
+      if (e.type === 'skel') { U.body.rotation.x = e.downT > 0 ? -1.35 : 0; U.body.position.y = e.downT > 0 ? .08 : U.body.position.y; }
       U.bodyM.emissive.setHex(e.hitT > 0 ? 0x888888 : (e.slowT > 0 ? 0x1a4a66 : (e.elite ? 0x5a0a0a : 0x000000)));
       U.slow.visible = e.slowT > 0; U.ice.visible = e.frozenT > 0; U.hexR.visible = e.debT > 0; if (e.debT > 0) U.hexR.rotation.z += dt * 3;
       if (e.hp < e.maxHp) {
@@ -2184,7 +2472,8 @@
     // selection / range / hints / ghost
     rangeDisc.visible = rangeRing.visible = false; selBox.visible = false;
     for (const k in ghosts) ghosts[k].visible = false;
-    for (const k in hints) hints[k].visible = !!G.placing && !towerAt(...k.split(',').map(Number));
+    for (const k in hints) { const [hx, hy] = k.split(',').map(Number), v = !!G.placing && !towerAt(hx, hy); hints[k].visible = v; if (v) hints[k].material = synAt(G.placing, hx, hy).length ? hintSynMat : hintMat; }
+    for (const m of synLinks.children) m.material.opacity = .45 + .3 * Math.sin(time * 4 + m.userData.ph);
     if (G.selTower) { showRange(G.selTower.x, G.selTower.y, stat(G.selTower).range); selBox.visible = true; selBox.position.copy(W(G.selTower.x, G.selTower.y, .02)); }
     if (G.placing && G.hover) {
       const { x, y } = G.hover, ok = canBuild(x, y) && G.gold >= TT[G.placing].cost;
@@ -2273,7 +2562,7 @@
         if (G.gold < b.cost) { banner('골드가 부족해요'); return; }
         G.gold -= b.cost;
         const t = { type: G.placing, cx: cell.x, cy: cell.y, x: cell.x + .5, y: cell.y + .5, lv: 1, cd: 0, hold: 0, angle: Math.PI / 2, recoil: 0, spent: b.cost };
-        G.towers.push(t); attachTower(t); burst(t.x, t.y, .2, 0xd8c9a6, 8); sfx('build');
+        G.towers.push(t); attachTower(t); burst(t.x, t.y, .2, 0xd8c9a6, 8); sfx('build'); computeSyn(); const nsy = synAt(t.type, t.cx, t.cy); if (nsy.length) { floatText(t.x, t.y, 1.6, '🔗 ' + nsy.map(k => SYN[k].name).join(' · ')); sfx('clear'); }
         if (ev.pointerType !== 'mouse' || G.gold < b.cost) G.placing = null;
         G.hover = ev.pointerType === 'mouse' ? cell : null;
         ui(); renderFooter(); return;
@@ -2325,7 +2614,7 @@
     for (const f of plan) {
       const c = f.at || bestFreeCell(); if (!c) continue;
       const t = { type: f.k, cx: c.cx, cy: c.cy, x: c.cx + .5, y: c.cy + .5, lv: 7, br: f.br, final: true, abs: f.abs, absN: f.n, absAw: f.aw, flv: 1, cd: 0, hold: 0, angle: Math.PI / 2, recoil: 0, spent: 0, sk: 0, fsk: 6 + G.towers.length * 5 };
-      G.towers.push(t); attachTower(t); addBlast(t.x, t.y, 1.6, FCOL[t.type], false, true); burst(t.x, t.y, 1, FCOL[t.type], 24);
+      G.towers.push(t); attachTower(t); addBlast(t.x, t.y, 1.6, FCOL[t.type], false, true); burst(t.x, t.y, 1, FCOL[t.type], 24); computeSyn();
     }
     G.xBoost = Math.min(6, Math.max(2.5, 1.8 * post / Math.max(1, pre)));
     applyTheme(XT); sfx('clear'); sfx('zap');
@@ -2645,7 +2934,7 @@
   const rerollCost = () => Math.round((40 + G.wave * 8) * (1 + (G.rerollN || 0)));
   const skipGold = () => 50 + G.wave * 10;
   function renderRelics() {
-    $('rTitle').textContent = `🔮 웨이브 ${G.wave} 클리어 — 유물 선택`;
+    $('rTitle').textContent = G.waveActive || G.relicStart ? `🎒 출정 유물 선택` : `🔮 웨이브 ${G.wave} 클리어 — 유물 선택`;
     $('rCards').innerHTML = G.relicOffer.map((r, i) => {
       const n = (G.rel[r.id] || 0), c = RRC[r.r];
       return `<button class="rcard" data-i="${i}" style="--rc:${c[0]};--rcg:${c[1]}"><div class="rr">${c[2]}</div><div class="ri">${r.icon}</div><div class="rn">${r.name}</div><div class="rd">${r.desc(n + 1)}</div>${r.max > 1 ? `<div class="rs">${n ? `보유 ${n} → ${n + 1}` : '중첩 가능'} (최대 ${r.max})</div>` : ''}<div class="rk">[${i + 1}]</div></button>`;
@@ -2660,7 +2949,7 @@
     G.choosing = true; G.paused = true; G.rerollN = 0;
     renderRelics(); $('relicOv').classList.remove('hide'); sfx('clear'); ui();
   }
-  function closeRelics() { G.choosing = false; G.paused = false; $('relicOv').classList.add('hide'); if (G.autoT > 0) G.autoT = Math.max(G.autoT, 2); ui(); renderFooter(); heroUI(true); infoUI(true); }
+  function closeRelics() { G.choosing = false; G.paused = false; if (G.relicPend > 0 && G.relicStart) { G.relicPend--; setTimeout(openRelics, 250); } else G.relicStart = false; $('relicOv').classList.add('hide'); if (G.autoT > 0) G.autoT = Math.max(G.autoT, 2); ui(); renderFooter(); heroUI(true); infoUI(true); }
   function takeRelic(i) {
     const r = G.relicOffer && G.relicOffer[i]; if (!r || !G.choosing) return;
     G.rel[r.id] = (G.rel[r.id] || 0) + 1; if (r.on) r.on();
@@ -2678,7 +2967,7 @@
 
   // ================== UI ==================
   function ui() {
-    $('lives').textContent = G.lives; $('gold').textContent = G.gold; $('wave').textContent = G.wave;
+    $('lives').textContent = G.lives; $('gold').textContent = G.gold; $('wave').textContent = G.run ? `${Math.max(0, G.wave - G.run.w0 + 1)}/${G.run.w1 - G.run.w0 + 1}` : G.wave;
     const sb = $('startBtn'); sb.disabled = G.waveActive || G.over;
     sb.textContent = G.waveActive ? '전투 중' : G.wave === 0 ? '▶ 시작' : '▶ 다음';
     $('speedBtn').textContent = G.speed + '×'; $('speedBtn').classList.toggle('on', G.speed > 1);
@@ -2698,7 +2987,7 @@
       const icon = t.br ? BR[t.type][t.br].icon : b.icon, desc = t.br ? BR[t.type][t.br].desc : b.desc;
       const upHtml = t.final ? `<button class="hbtn go" id="upBtn">🌟 최종 강화 ${finalCost(t)}💰</button>` : choosing ? '' : `<button class="hbtn go" id="upBtn">${t.lv >= maxLv(t) ? (t.lv === 6 ? `🔒 초월: 웨이브 ${TRANS_WAVE}` : '최대 레벨') : t.lv === 6 ? `🌈 초월 ${upCost(t)}💰` : t.lv === 5 ? `✨ 각성 ${upCost(t)}💰` : `⬆ 강화 ${upCost(t)}💰`}</button>`;
       f.innerHTML = `<div class="info"><div class="bigic">${icon}</div>
-        <div class="txt"><b>${tname(t)} <span style="font-size:13px;opacity:.7">Lv.${t.lv}</span></b><br>공격력 ${Math.round(st.dmg)}${nxt ? ` → ${Math.round(nxt.dmg)}` : ''} · 사거리 ${st.range.toFixed(1)} · 공속 ${(1 / st.rate).toFixed(1)}/초<br><span style="opacity:.7">${desc}</span>${t.final ? `<br><span style="color:#ff9ac8">🔥 흡수 ${t.absN}개 · 각성 ${t.absAw} → 힘 ×${t.abs.toFixed(1)} · 강화 ${t.flv}단계</span><br><span style="color:#ffb0d8">${FSK[t.type].icon} 최종 스킬 · ${FSK[t.type].name}: ${FSK[t.type].desc} · 쿨타임 ${(FSK[t.type].cd * cdMul() / BASE_SPEED).toFixed(0)}초</span>` : ''}${tskOf(t) ? `<br><span style="color:#ffe08a">${tskOf(t).icon} 스킬 · ${tskOf(t).name}: ${tskOf(t).desc} · 쿨타임 ${(tskOf(t).cd * cdMul() * (t.lv >= 7 ? .6 : 1) / BASE_SPEED).toFixed(1)}초</span>` : (t.lv === 5 ? '<br><span style="color:#ffe08a;opacity:.8">✨ 각성하면 전용 스킬이 생겨요</span>' : '')}</div>
+        <div class="txt"><b>${tname(t)} <span style="font-size:13px;opacity:.7">Lv.${t.lv}</span></b><br>공격력 ${Math.round(st.dmg)}${nxt ? ` → ${Math.round(nxt.dmg)}` : ''} · 사거리 ${st.range.toFixed(1)} · 공속 ${(1 / st.rate).toFixed(1)}/초<br><span style="opacity:.7">${desc}</span>${t.syn ? `<br><span style="color:#ffd75e">🔗 ${Object.keys(t.syn).map(k => `${SYN[k].icon} ${SYN[k].name}`).concat(t.kin ? [`🤝 결속 +${Math.round(6 * Math.min(3, t.kin) * synM())}%`] : []).join(' · ')}</span>` : ''}${t.final ? `<br><span style="color:#ff9ac8">🔥 흡수 ${t.absN}개 · 각성 ${t.absAw} → 힘 ×${t.abs.toFixed(1)} · 강화 ${t.flv}단계</span><br><span style="color:#ffb0d8">${FSK[t.type].icon} 최종 스킬 · ${FSK[t.type].name}: ${FSK[t.type].desc} · 쿨타임 ${(FSK[t.type].cd * cdMul() / BASE_SPEED).toFixed(0)}초</span>` : ''}${tskOf(t) ? `<br><span style="color:#ffe08a">${tskOf(t).icon} 스킬 · ${tskOf(t).name}: ${tskOf(t).desc} · 쿨타임 ${(tskOf(t).cd * cdMul() * (t.lv >= 7 ? .6 : 1) / BASE_SPEED).toFixed(1)}초</span>` : (t.lv === 5 ? '<br><span style="color:#ffe08a;opacity:.8">✨ 각성하면 전용 스킬이 생겨요</span>' : '')}</div>
         <div class="btns">${upHtml}${t.final ? '' : `<button class="hbtn sell" id="sellBtn">판매 +${sellValue(t)}</button>`}</div>
         <button class="x" id="closeBtn">✕</button></div>` +
         (choosing ? `<div class="choices">${['A', 'B'].map(k => { const o = BR[t.type][k]; return `<button class="choice" data-br="${k}"><div class="ct">${o.icon} ${o.name[0]}</div><div class="cd">${o.desc}</div><div class="cc">진화 ${upCost(t)}💰</div></button>`; }).join('')}</div>` : '');
@@ -2728,7 +3017,7 @@
   }
   function sellTower() {
     const t = G.selTower; if (!t || t.final) return;
-    G.gold += sellValue(t); dropTowerObj(t.obj); G.towers = G.towers.filter(o => o !== t); G.selTower = null;
+    G.gold += sellValue(t); dropTowerObj(t.obj); G.towers = G.towers.filter(o => o !== t); G.selTower = null; computeSyn();
     if (t.dmgT > 0) { t.sold = true; (G.soldRec = G.soldRec || []).push(t); }
     floatText(t.x, t.y, .8, '+' + sellValue(t)); renderFooter();
   }
@@ -2771,7 +3060,7 @@
     const S = SPELLS[k], c = S.cost();
     if (G.over || !G.started || G.cd[k] > 0) return;
     if (G.gold < c) { banner('골드가 부족해요'); return; }
-    G.gold -= c; G.buff[k] = S.dur * (G.rel && G.rel.rune ? 1.5 : 1); G.cd[k] = S.cd * cdMul();
+    G.gold -= c; G.buff[k] = S.dur * (G.rel && G.rel.rune ? 1.5 : 1); G.cd[k] = S.cd * cdMul() * (1 - .08 * UL('spell'));
     for (const t of G.towers) burst(t.x, t.y, .8, S.col, 6);
     banner(`${S.icon} ${S.name}! (10초)`); sfx('clear'); ui();
   }
@@ -2793,7 +3082,7 @@
   $('startBtn').onclick = startWave;
   $('speedBtn').onclick = () => { G.speed = G.speed === 1 ? 2 : G.speed === 2 ? 3 : 1; ui(); };
   $('pauseBtn').onclick = () => { if (G.choosing) return; G.paused = !G.paused; ui(); };
-  $('againBtn').onclick = reset;
+  $('againBtn').onclick = () => { reset(); startPicks(); };
   document.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     if (G.choosing) { if (k >= '1' && k <= '3') takeRelic(+k - 1); return; }
@@ -2975,8 +3264,8 @@
   }
 
   // ================== TITLE TABS ==================
-  const MICON = { goldslime: '🌟', slime: '🟢', bat: '🦇', golem: '🗿', wolf: '🐺', knight: '🛡️', kingslime: '👑', ghost: '👻', shaman: '🧙', boss: '😈', abyss: '👿' };
-  const MFIRST = { goldslime: '3~ (가끔)', slime: '1', bat: '3', golem: '5', wolf: '7', knight: '12', kingslime: '15', ghost: '18', shaman: '24', boss: '10, 20, 30…', abyss: '80 (이후 10웨이브마다)' };
+  const MICON = { goldslime: '🌟', slime: '🟢', bat: '🦇', golem: '🗿', wolf: '🐺', knight: '🛡️', kingslime: '👑', ghost: '👻', shaman: '🧙', scorpion: '🦂', worm: '🪱', yeti: '🦍', imp: '🔥', skel: '💀', boss: '😈', abyss: '👿' };
+  const MFIRST = { goldslime: '3~ (가끔)', slime: '1', bat: '3', golem: '5', wolf: '7', knight: '12', kingslime: '15', ghost: '18', shaman: '24', scorpion: '28 (사막 스테이지는 더 일찍)', worm: '33 (사막)', yeti: '38 (설원)', imp: '43 (화산·심연)', skel: '48 (달빛 숲)', boss: '10, 20, 30…', abyss: '80 (이후 10웨이브마다)' };
   function setTab(t) {
     document.querySelectorAll('.ttabs .ttab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
     document.querySelectorAll('.tpage').forEach(p => p.classList.toggle('on', p.id === 'tp-' + t));
@@ -2984,7 +3273,7 @@
     if (t === 'maps') renderMapList();
   }
   document.querySelectorAll('.ttabs .ttab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
-  $('curMap').textContent = `🗺️ 현재 맵: ${MAP_NAME}`;
+  if ($('curMap')) $('curMap').textContent = `🗺️ 현재 맵: ${MAP_NAME}`;
 
   // ---------- guide ----------
   function towerTable(type) {
@@ -3011,7 +3300,14 @@
   let guideDone = false;
   function renderGuide() {
     if (guideDone) return; guideDone = true;
-    let h = `<div class="gsec">📜 기본 규칙</div><div class="gcard"><ul>
+    let h = `<div class="gsec">🆕 새로워진 수호의 숲</div><div class="gcard"><ul>
+      <li><b>🗺️ 원정</b> — 4개 지역 12개 스테이지. 각 스테이지는 10~15웨이브짜리 짧은 판으로, 맵 모양·배경·특별 규칙이 모두 달라요. 그 구간에 맞는 넉넉한 시작 골드로 바로 시작하고, 웨이브 12부터는 출정 유물도 골라요. 별 1개를 따면 다음 스테이지가 열려요.</li>
+      <li><b>📅 오늘의 도전</b> — 날마다 바뀌는 맵 + 규칙 3개. 하루 한 번 큰 보상.</li>
+      <li><b>🌳 수호의 나무</b> — 어떤 모드든 끝나면 🌿 숲의 정수를 얻고, 정수로 영원히 남는 강화(시작 골드·생명·공격력·시너지 등)를 배워요.</li>
+      <li><b>🔗 타워 시너지</b> — 서로 다른 타워를 <b>붙여서(대각선 포함)</b> 지으면 조합 효과가 생겨요. 같은 종류끼리 붙이면 <b>결속</b>(붙은 타워당 공격력 +6%, 최대 3). 지을 때 금색으로 빛나는 칸이 시너지 자리예요.</li>
+    </ul><div class="gscroll"><table class="gtbl"><tr><th>조합</th><th>이름</th><th>효과</th></tr>${Object.values(SYN).map(x => `<tr><td>${x.icon}</td><td>${x.name}</td><td style="text-align:left">${x.desc}</td></tr>`).join('')}</table></div></div>
+      <div class="gsec">🧩 특별 규칙</div><div class="gcard"><ul>${Object.values(MODS).map(m => `<li>${m.icon} <b>${m.name}</b> — ${m.desc}</li>`).join('')}</ul></div>
+      <div class="gsec">📜 기본 규칙</div><div class="gcard"><ul>
       <li>몬스터가 아래쪽 <b>성문</b>에 닿으면 생명이 줄어요 (마왕은 -5). 생명 0이면 패배.</li>
       <li>몬스터를 잡거나 웨이브를 클리어하면 💰 골드를 얻어요. 웨이브가 끝나면 3초 뒤 다음 웨이브가 자동 시작.</li>
       <li>5웨이브마다 스테이지(배경)가 바뀌고, 웨이브 10·20에 새 입구(차원문)가 열려요.</li>
@@ -3030,7 +3326,7 @@
     for (const k of ORDER) h += `<div class="gcard"><h4>${TT[k].icon} ${TT[k].name} <small style="font-size:13px;opacity:.7">건설 ${TT[k].cost}💰</small></h4><p>${notes[k]}</p>${towerTable(k)}</div>`;
     h += `<div class="gcard"><p>· 표의 수치는 능력 강화·스킬 효과를 빼고 계산한 기본값이에요. 비용은 그 단계로 올리는 데 드는 골드. 4~7단계 회색 줄 위 4줄이 갈래 A, 아래 4줄이 갈래 B.<br>· 6단계 각성: 공격력 ×1.6, 공격 속도 +18%, 사거리 +0.2, 전용 스킬<br>· 7단계 초월(웨이브 55부터 가능): 공격력 추가 ×1.9, 공격 속도 +18%, 사거리 +0.3, 스킬 쿨타임 40% 감소</p></div>`;
     h += `<div class="gsec">👾 몬스터</div><div class="gcard"><div class="gscroll"><table class="gtbl"><tr><th></th><th>이름</th><th>체력</th><th>속도</th><th>방어</th><th>골드</th><th>등장</th><th>특징</th></tr>`;
-    for (const k of ['slime', 'bat', 'wolf', 'golem', 'knight', 'kingslime', 'ghost', 'shaman', 'boss', 'abyss', 'goldslime']) {
+    for (const k of ['slime', 'bat', 'wolf', 'golem', 'knight', 'kingslime', 'ghost', 'shaman', 'scorpion', 'worm', 'yeti', 'imp', 'skel', 'boss', 'abyss', 'goldslime']) {
       const e = ET[k];
       h += `<tr><td>${MICON[k]}</td><td>${e.name}</td><td class="n">${e.hp}</td><td class="n">${e.speed}</td><td class="n">${e.armor}</td><td class="n">${e.gold}</td><td class="n">${MFIRST[k]}</td><td>${e.info}</td></tr>`;
     }
@@ -3056,7 +3352,7 @@
 
   // ---------- map list ----------
   function selectMap(id) {
-    try { localStorage.setItem(SEL_KEY, id); } catch (e) {}
+    try { localStorage.removeItem(RUN_KEY), localStorage.setItem(SEL_KEY, id); } catch (e) {}
     if (id === MAP_SEL) { setTab('play'); return; }
     location.reload();
   }
@@ -3080,7 +3376,7 @@
     P.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
       if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = '정말?'; return; }
       saveMaps(loadMaps().filter(m => m.id !== b.dataset.del));
-      if (MAP_SEL === b.dataset.del) { try { localStorage.setItem(SEL_KEY, 'default'); } catch (e) {} location.reload(); return; }
+      if (MAP_SEL === b.dataset.del) { try { localStorage.removeItem(RUN_KEY), localStorage.setItem(SEL_KEY, 'default'); } catch (e) {} location.reload(); return; }
       renderMapList();
     });
     $('newMap').onclick = () => openEditor(null);
@@ -3209,7 +3505,7 @@
     edMsg(`💾 "${name}" 저장했어요`); return m;
   }
   $('edSave').onclick = () => edSave();
-  $('edPlay').onclick = () => { const m = edSave(); if (m) { try { localStorage.setItem(SEL_KEY, m.id); } catch (e) {} location.reload(); } };
+  $('edPlay').onclick = () => { const m = edSave(); if (m) { try { localStorage.removeItem(RUN_KEY), localStorage.setItem(SEL_KEY, m.id); } catch (e) {} location.reload(); } };
   $('edBack').onclick = () => { $('editor').classList.add('hide'); renderMapList(); };
   window.addEventListener('resize', () => { if (!$('editor').classList.contains('hide')) edResize(); });
 
@@ -3231,12 +3527,124 @@
     $('title').classList.add('hide');
     enterTest();
     G.started = true; G.paused = !!G.choosing; ui();
+    if (G.wave === (G.run ? G.run.w0 - 1 : 0) && !G.towers.length && !G.pickedStart) { G.pickedStart = true; startPicks(); }
     setTimeout(fitCamera, 30); setTimeout(fitCamera, 300);
   }
-  document.querySelectorAll('.dev').forEach(b => b.onclick = () => { if (b.dataset.dev === 'iphone' && !$('fitRow').classList.contains('show')) showFit('iphone'); chooseDevice(b.dataset.dev); });
-  $('menuBtn').onclick = () => { G.paused = true; ui(); showFit(document.body.dataset.device); $('titleBest').textContent = BEST ? `🏆 최고 기록: 웨이브 ${BEST}` : ''; setTab('play'); $('title').classList.remove('hide'); };
-  window.__td = { enterExtreme, stat, hpScale, heroSkill, heroMove, PATHS, spawn, THREEV: THREE.Vector3, canBuild, G, update, startWave, TT, attachTower, scene, camera, renderFooter, fit: fitCamera };
-  reset(); fitCamera(); $('loading').remove();
+  let selDev = lastDev || guess;
+  document.querySelectorAll('.dev').forEach(b => b.onclick = () => { selDev = b.dataset.dev; mark(selDev); showFit(selDev); try { localStorage.setItem('forestTD.device', selDev); } catch (e) {} });
+  // ---------- modes ----------
+  const inGame = () => G.started && !G.over && !G.won && (G.wave > (G.run ? G.run.w0 - 1 : 0) || G.towers.length > 0);
+  function launch(run) { // run = null → endless classic
+    if (inGame() && !confirm('진행 중인 게임이 사라져요. 새로 시작할까요?')) return;
+    try { if (run) localStorage.setItem(RUN_KEY, JSON.stringify(run)); else localStorage.removeItem(RUN_KEY); sessionStorage.setItem('forestTD.auto', '1'); } catch (e) {}
+    const same = JSON.stringify(run) === JSON.stringify(RUN);
+    if (same) { reset(); chooseDevice(selDev); return; }
+    location.reload();
+  }
+  const starsOf = id => META.stars[id] || 0;
+  const totalStars = () => STAGES.reduce((a, st) => a + starsOf(st.id), 0);
+  const unlocked = i => i === 0 || starsOf(STAGES[i - 1].id) > 0;
+  const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+  function stageRun(st) { return { mode: 'stage', id: st.id, name: st.name, theme: st.theme, w0: st.w0, w1: st.w1, mods: st.mods, paths: st.paths, open: st.open }; }
+  function titleModes() {
+    const ts = totalStars(), nx = STAGES.findIndex((st, i) => unlocked(i) && !starsOf(st.id));
+    $('mAdvX').innerHTML = `⭐ ${ts}/${STAGES.length * 3}`;
+    $('mAdvS').textContent = nx >= 0 ? `다음: ${nx + 1}. ${STAGES[nx].name}` : '모든 스테이지 클리어! 별 3개에 도전';
+    const d = dailyRun(), done = META.daily[todayKey];
+    $('mDayS').textContent = d.mods.map(k => MODS[k].icon + MODS[k].name).join(' · ');
+    $('mDayX').innerHTML = done ? `✅ ${starStr(done)}` : '🌿 +40~';
+    $('mInfX').innerHTML = BEST ? `🏆 ${BEST}` : '';
+    $('mTreeX').innerHTML = `🌿 ${META.ess}`;
+    const c = inGame() && !G.over; $('contBtn').classList.toggle('hide', !c);
+    if (c) $('contInfo').textContent = (G.run ? G.run.name + ' · ' : '무한 수호 · ') + `웨이브 ${G.run ? (G.wave - G.run.w0 + 1) + '/' + (G.run.w1 - G.run.w0 + 1) : G.wave}`;
+  }
+  $('contBtn').onclick = () => chooseDevice(selDev);
+  $('mInf').onclick = () => { if (!G.run && inGame()) { chooseDevice(selDev); return; } launch(null); };
+  $('mAdv').onclick = () => { renderAdv(); $('advOv').classList.remove('hide'); };
+  $('advBack').onclick = () => { $('advOv').classList.add('hide'); titleModes(); };
+  $('mDay').onclick = () => showRunInfo(dailyRun());
+  $('mTree').onclick = () => { renderTree(); $('treeOv').classList.remove('hide'); };
+  $('treeBack').onclick = () => { $('treeOv').classList.add('hide'); titleModes(); };
+  function renderAdv() {
+    $('advStars').textContent = `⭐ ${totalStars()}/${STAGES.length * 3}`;
+    const nx = STAGES.findIndex((st, i) => unlocked(i) && !starsOf(st.id));
+    $('advBody').innerHTML = REGIONS.map((rg, ri) => {
+      const list = STAGES.map((st, i) => [st, i]).filter(([st]) => st.reg === ri);
+      const rs = list.reduce((a, [st]) => a + starsOf(st.id), 0);
+      return `<div class="region r${ri}"><h4><span>${rg.icon} ${rg.name}</span><span style="font-size:14px">⭐ ${rs}/${list.length * 3}</span></h4><div class="nodes">${list.map(([st, i]) => {
+        const lk = !unlocked(i);
+        return `<button class="node${lk ? ' lock' : ''}${i === nx ? ' next' : ''}" data-i="${i}"><span class="nn">${lk ? '🔒' : i + 1}</span><span>${st.name}</span><span class="ns">${lk ? '' : starStr(starsOf(st.id))}</span><span class="nw">웨이브 ${st.w0}~${st.w1}${st.mods.length ? ' · ' + st.mods.map(k => MODS[k].icon).join('') : ''}</span></button>`;
+      }).join('')}</div></div>`;
+    }).join('') + '<div class="tnote" style="text-align:center">별 1개 = 클리어 · 별 2개 = 생명 절반 이상 · 별 3개 = 생명을 하나도 잃지 않기<br>스테이지는 그 구간의 웨이브를 넉넉한 시작 골드로 바로 시작해요</div>';
+    $('advBody').querySelectorAll('.node').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (!unlocked(i)) { b.animate([{ transform: 'translateX(-4px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], 200); return; } showRunInfo(stageRun(STAGES[i])); });
+  }
+  function runRewardText(run) {
+    if (run.mode === 'daily') return META.daily[todayKey] ? '오늘은 이미 보상을 받았어요 (연습 가능)' : `첫 클리어 🌿 ${40} + 별마다 🌿 10`;
+    const cur = starsOf(run.id); return cur ? `새로 얻는 별마다 🌿 15 · 재도전 🌿 ${5 + Math.floor(run.w0 / 5)}` : `첫 클리어 🌿 ${20 + run.w0} + 별마다 🌿 15`;
+  }
+  function showRunInfo(run) {
+    const daily = run.mode === 'daily', cur = daily ? (META.daily[todayKey] || 0) : starsOf(run.id);
+    $('stCard').innerHTML = `<h2 style="font-size:26px">${daily ? '📅 ' : ''}${run.name}</h2>
+      <div style="opacity:.8">${THEMES[run.theme].name} · 웨이브 ${run.w0}~${run.w1} (${run.w1 - run.w0 + 1}판) · 길 ${run.paths.length}개</div>
+      <div class="stars3">${[0, 1, 2].map(k => `<span class="${k < cur ? '' : 'off'}">⭐</span>`).join('')}</div>
+      <div style="font-size:14px">시작 골드 💰 ${Math.round(stageGold(run.w0) * (1 + .08 * UL('gold')) * (run.mods.includes('glass') ? 1.4 : 1)).toLocaleString()}${run.w0 >= 12 ? ` · 출정 유물 ${Math.min(3, Math.floor(run.w0 / 12))}개` : ''}</div>
+      <div class="mods">${run.mods.length ? run.mods.map(k => `<div class="mod">${MODS[k].icon} <b>${MODS[k].name}</b> — ${MODS[k].desc}</div>`).join('') : '<div class="mod">✨ 특별 규칙 없음</div>'}</div>
+      <div style="font-size:13px;color:#9fe0ff">${runRewardText(run)}</div>
+      <div class="row2"><button class="hbtn" id="stCancel">닫기</button><button class="hbtn go" id="stGo" style="font-size:18px;padding:10px 26px">⚔️ 출정!</button></div>`;
+    $('stInfo').classList.remove('hide');
+    $('stCancel').onclick = () => $('stInfo').classList.add('hide');
+    $('stGo').onclick = () => { $('stInfo').classList.add('hide'); launch(run); };
+  }
+  function renderTree() {
+    $('treeEss').textContent = `🌿 ${META.ess}`;
+    $('treeBody').innerHTML = UPG.map(u => { const l = UL(u.k), mx = l >= u.max, c = u.cost(l);
+      return `<div class="upg"><span class="ui">${u.icon}</span><span class="ut"><b>${u.name}</b> <span class="pips">${'●'.repeat(l)}${'○'.repeat(u.max - l)}</span><br>${l ? '지금: ' + u.desc(l) : '아직 배우지 않음'}${mx ? '' : `<br><span style="opacity:.7">다음: ${u.desc(l + 1)}</span>`}</span><button class="hbtn${mx ? '' : ' go'}" data-k="${u.k}" ${mx || META.ess < c ? 'disabled' : ''}>${mx ? '완료' : '🌿 ' + c}</button></div>`; }).join('');
+    $('treeBody').querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { const u = UPG.find(x => x.k === b.dataset.k), l = UL(u.k), c = u.cost(l); if (l >= u.max || META.ess < c) return; META.ess -= c; META.up[u.k] = l + 1; saveMeta(); sfx('clear'); renderTree(); });
+  }
+  // ---------- run result ----------
+  function stageClear() { runResult(true); }
+  function runResult(win) {
+    const run = G.run, daily = run.mode === 'daily';
+    G.paused = true; ui();
+    let stars = 0, gain = 0, msg = '';
+    if (win) {
+      stars = G.lives >= G.lives0 ? 3 : G.lives * 2 >= G.lives0 ? 2 : 1;
+      if (!G.test) {
+        if (daily) { const prev = META.daily[todayKey] || 0; if (!prev) gain = 40 + stars * 10; else if (stars > prev) gain = (stars - prev) * 10; META.daily = { [todayKey]: Math.max(prev, stars) }; }
+        else { const prev = starsOf(run.id); gain = (prev ? 5 + Math.floor(run.w0 / 5) : 20 + run.w0) + 15 * Math.max(0, stars - prev); META.stars[run.id] = Math.max(prev, stars); }
+      }
+    } else if (!G.test) gain = Math.floor(Math.max(0, G.wave - run.w0) * 1.5);
+    if (gain) { META.ess += gain; } META.runs++; saveMeta();
+    const idx = STAGES.findIndex(st => st.id === run.id), next = !daily && win && idx >= 0 && idx < STAGES.length - 1 ? STAGES[idx + 1] : null;
+    $('runCard').innerHTML = `<h2>${win ? '🏆 스테이지 클리어!' : '💥 성문이 무너졌어요'}</h2>
+      <div style="opacity:.85">${run.name}${win ? '' : ` · 웨이브 ${G.wave - run.w0 + 1}/${run.w1 - run.w0 + 1}`}</div>
+      ${win ? `<div class="stars3">${[0, 1, 2].map(k => `<span class="${k < stars ? '' : 'off'}">⭐</span>`).join('')}</div><div style="font-size:13px;opacity:.75">남은 생명 ${G.lives}/${G.lives0}${stars < 3 ? ' · 생명을 잃지 않으면 별 3개!' : ''}</div>` : '<div style="margin:12px 0;font-size:14px;opacity:.8">타워 시너지나 수호의 나무 강화를 활용해 보세요</div>'}
+      <div style="margin-top:10px;font-size:17px;color:#9fe0ff">${gain ? `🌿 숲의 정수 +${gain}` : G.test ? '(테스트 모드 — 보상 없음)' : ''}</div>
+      <div style="font-size:13px;opacity:.7;margin-top:4px">처치 ${G.kills.toLocaleString()} · 획득 골드 ${G.earned.toLocaleString()}</div>
+      <div class="row2">${next ? `<button class="hbtn go" id="rrNext" style="font-size:17px;padding:10px 20px">▶ 다음: ${next.name}</button>` : ''}<button class="hbtn" id="rrAgain">🔁 다시 하기</button><button class="hbtn" id="rrMap">${daily ? '🏠 메뉴' : '🗺️ 원정 지도'}</button></div>`;
+    $('runRes').classList.remove('hide'); sfx(win ? 'clear' : 'leak');
+    if (next) $('rrNext').onclick = () => { $('runRes').classList.add('hide'); G.over = true; launch(stageRun(next)); };
+    $('rrAgain').onclick = () => { $('runRes').classList.add('hide'); reset(); G.paused = false; startPicks(); ui(); };
+    $('rrMap').onclick = () => { $('runRes').classList.add('hide'); G.over = true; $('title').classList.remove('hide'); titleModes(); if (!daily) { renderAdv(); $('advOv').classList.remove('hide'); } };
+  }
+  function startPicks() { if (G.relicPend > 0 && !G.choosing) { G.relicPend--; G.relicStart = true; openRelics(); } }
+  $('menuBtn').onclick = () => { G.paused = true; ui(); showFit(document.body.dataset.device); $('titleBest').textContent = BEST ? `🏆 최고 기록: 웨이브 ${BEST}` : ''; setTab('play'); titleModes(); $('title').classList.remove('hide'); };
+  window.__td = { computeSyn, META, STAGES, enterExtreme, stat, hpScale, heroSkill, heroMove, PATHS, spawn, THREEV: THREE.Vector3, canBuild, G, update, startWave, TT, attachTower, scene, camera, renderFooter, fit: fitCamera };
+  reset(); fitCamera(); $('loading').remove(); titleModes();
+  let AUTO = false; try { AUTO = sessionStorage.getItem('forestTD.auto') === '1'; sessionStorage.removeItem('forestTD.auto'); } catch (e) {}
+  if (AUTO) setTimeout(() => chooseDevice(selDev), 60);
+  else if (!META.seen2) {
+    META.seen2 = 1; saveMeta();
+    $('stCard').innerHTML = `<h2 style="font-size:25px">🌲 새로워진 수호의 숲!</h2>
+      <div class="mods">
+        <div class="mod">🗺️ <b>원정</b> — 사막·설원·화산까지 12개 스테이지. 판마다 맵 모양과 규칙이 달라요 (10~15웨이브, 짧고 굵게)</div>
+        <div class="mod">🔗 <b>타워 시너지</b> — 다른 타워끼리 <b>붙여 지으면</b> 조합 효과! 금색 칸이 시너지 자리예요</div>
+        <div class="mod">🦂 <b>새 몬스터 5종</b> — 전갈 · 모래 벌레 · 설인 · 불 정령 · 해골 기사</div>
+        <div class="mod">📅 <b>오늘의 도전</b> · 🌳 <b>수호의 나무</b> — 매일 새 도전, 하는 만큼 영구 강화</div>
+      </div>
+      <div class="row2"><button class="hbtn go" id="stGo" style="font-size:18px;padding:10px 26px">좋아요!</button></div>`;
+    $('stInfo').classList.remove('hide'); $('stGo').onclick = () => $('stInfo').classList.add('hide');
+  }
   $('ecoBtn').onclick = () => setEco(!ECO); if (ECO) setEco(true);
   $('shadowBtn').onclick = () => setShadow(!SHADOW); setShadow(SHADOW);
   const fxLabel = () => { $('fxBtn').textContent = LOWFX ? '✨ 이펙트 간단히' : '✨ 이펙트 화려하게'; $('fxBtn').classList.toggle('on', !LOWFX); };
