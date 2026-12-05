@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b2d42">
+<title>레트로 포켓</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; }
+  body { background: radial-gradient(ellipse at 50% 20%, #4a4e69, #22223b 70%); font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #fff;
+    display: flex; align-items: center; justify-content: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  #home { position: fixed; top: calc(4px + env(safe-area-inset-top)); left: 6px; font-size: 12px !important; padding: 4px 9px !important; z-index: 5; color: #fff; text-decoration: none; font-size: 13px; padding: 7px 11px; border-radius: 12px; background: #00000055; border: 1px solid #ffffff22; }
+  #console { --w: min(97vw, calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px) * .575), 460px);
+    width: var(--w); height: calc(var(--w) * 1.72); background: linear-gradient(170deg, #d8d6cf, #bcbab2); border-radius: calc(var(--w) * .04) calc(var(--w) * .04) calc(var(--w) * .22) calc(var(--w) * .04);
+    box-shadow: inset -6px -8px 0 #a5a39b, inset 4px 4px 0 #ecebe6, 0 18px 40px #0008; position: relative; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--w) * .07); }
+  #bezel { width: 92%; background: #5d6070; border-radius: calc(var(--w) * .03) calc(var(--w) * .03) calc(var(--w) * .12) calc(var(--w) * .03); padding: calc(var(--w) * .055) calc(var(--w) * .075) calc(var(--w) * .06); position: relative; box-shadow: inset 0 2px 6px #0006; }
+  #bezel .lbl { position: absolute; top: calc(var(--w) * .014); left: 0; right: 0; text-align: center; font-size: calc(var(--w) * .026); letter-spacing: 1px; color: #b8bccb; font-style: italic; }
+  #bezel .lbl b { color: #e07a9a; } #bezel .lbl i { color: #7ab8e0; }
+  #led { position: absolute; left: calc(var(--w) * .035); top: 42%; width: calc(var(--w) * .022); height: calc(var(--w) * .022); border-radius: 50%; background: #e63946; box-shadow: 0 0 8px #e63946; }
+  #led.off { background: #5a2a30; box-shadow: none; }
+  #bezel .ps { position: absolute; left: calc(var(--w) * .012); top: 52%; font-size: calc(var(--w) * .02); color: #b8bccb; }
+  #screenWrap { position: relative; width: 100%; aspect-ratio: 10 / 9; border-radius: 3px; overflow: hidden; background: #9bbc0f; box-shadow: inset 0 0 0 2px #0003; }
+  #lcd { width: 100%; height: 100%; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  #grid { position: absolute; inset: 0; pointer-events: none; opacity: .14; background-image: linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px); }
+  #brand { margin-top: calc(var(--w) * .035); font-size: calc(var(--w) * .06); color: #2f3a8f; font-weight: 800; font-style: italic; letter-spacing: 1px; align-self: flex-start; margin-left: 9%; }
+  #brand span { font-size: .5em; font-weight: 600; letter-spacing: 2px; margin-left: 4px; }
+  #pad { width: 88%; display: none; grid-template-columns: repeat(6, 1fr); gap: calc(var(--w) * .012); margin-top: calc(var(--w) * .02); }
+  #pad.on { display: grid; }
+  #pad button { font-family: inherit; font-size: calc(var(--w) * .045); font-weight: 700; padding: calc(var(--w) * .01) 0; white-space: nowrap; border-radius: calc(var(--w) * .02); border: none; color: #2b2d42; background: #a5a39b; box-shadow: 0 3px 0 #7f7d76; }
+  #pad button.on { background: #2f3a8f; color: #fff; box-shadow: 0 3px 0 #1a2160; }
+  #pad button:active { transform: translateY(2px); box-shadow: 0 1px 0 #7f7d76; }
+  #ctrl { position: relative; flex: 1; width: 100%; }
+  #dpad { position: absolute; left: 7%; top: 18%; width: calc(var(--w) * .34); height: calc(var(--w) * .34); }
+  #dpad .arm { position: absolute; background: #2b2d42; box-shadow: 0 4px 0 #15161f; }
+  #dpad .h { left: 0; right: 0; top: 33.3%; height: 33.4%; border-radius: 6px; }
+  #dpad .v { top: 0; bottom: 0; left: 33.3%; width: 33.4%; border-radius: 6px; }
+  #dpad .hit { position: absolute; width: 38%; height: 38%; }
+  #dpad .hit[data-b=up] { left: 31%; top: -4%; } #dpad .hit[data-b=down] { left: 31%; bottom: -4%; } #dpad .hit[data-b=left] { left: -4%; top: 31%; } #dpad .hit[data-b=right] { right: -4%; top: 31%; }
+  #dpad .dot { position: absolute; left: 41%; top: 41%; width: 18%; height: 18%; border-radius: 50%; background: radial-gradient(#3a3d55, #22233a); }
+  #dpad .hit.pr ~ .dot { }
+  .ab { position: absolute; width: calc(var(--w) * .15); height: calc(var(--w) * .15); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #c04a78, #8b1e4a); box-shadow: 0 5px 0 #5a1030, inset 0 -3px 4px #0003; display: flex; align-items: flex-end; justify-content: center; }
+  .ab span { position: absolute; bottom: calc(var(--w) * -.06); font-size: calc(var(--w) * .038); font-weight: 800; color: #2f3a8f; }
+  .ab.pr, .ss.pr { transform: translateY(4px); box-shadow: 0 1px 0 #5a1030; }
+  #bA { right: 6%; top: 14%; } #bB { right: 26%; top: 26%; }
+  .ss { position: absolute; bottom: 22%; width: calc(var(--w) * .13); height: calc(var(--w) * .035); border-radius: 99px; background: #7f7d86; box-shadow: 0 3px 0 #55535c; transform: rotate(-25deg); }
+  .ss span { position: absolute; top: calc(var(--w) * .045); left: 50%; transform: translateX(-50%); font-size: calc(var(--w) * .028); font-weight: 800; color: #2f3a8f; letter-spacing: 1px; white-space: nowrap; }
+  #bSel { left: 32%; } #bSta { left: 52%; }
+  #speaker { position: absolute; right: 7%; bottom: 7%; width: calc(var(--w) * .2); height: calc(var(--w) * .13); transform: rotate(-25deg); display: flex; gap: calc(var(--w) * .018); }
+  #speaker i { flex: 1; border-radius: 99px; background: #9b998f; box-shadow: inset 1px 2px 2px #6f6d66; }
+  #keys { position: fixed; bottom: calc(6px + env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; font-size: 12px; opacity: .55; }
+  @media (hover: none) { #keys { display: none; } }
+</style>
+</head>
+<body>
+<a id="home" href="../index.html">🏠 게임 목록</a>
+<div id="console">
+  <div id="bezel">
+    <div class="lbl">DOT MATRIX · <b>레트로</b> <i>포켓</i> · 4 SHADES</div>
+    <div id="led"></div><div class="ps">POWER</div>
+    <div id="screenWrap"><canvas id="lcd" width="480" height="432"></canvas><div id="grid"></div></div>
+  </div>
+  <div id="brand">Retro Pocket<span>™ 레트로 포켓</span></div>
+  <div id="pad"></div>
+  <div id="ctrl">
+    <div id="dpad"><div class="arm h"></div><div class="arm v"></div><div class="dot"></div>
+      <div class="hit" data-b="up"></div><div class="hit" data-b="down"></div><div class="hit" data-b="left"></div><div class="hit" data-b="right"></div></div>
+    <div class="ab" id="bB" data-b="b"><span>B</span></div>
+    <div class="ab" id="bA" data-b="a"><span>A</span></div>
+    <div class="ss" id="bSel" data-b="select"><span>SELECT</span></div>
+    <div class="ss" id="bSta" data-b="start"><span>START</span></div>
+    <div id="speaker"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+<div id="keys">방향키/WASD 이동 · X 또는 Space = A · Z = B · Enter = START · Shift = SELECT · 스도쿠는 숫자키도 돼요</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const SAVE_KEY = 'mgc.retro';
+const S = (() => { try { return Object.assign({ hi: {}, pal: 0, music: 1, sudoku: null }, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); } catch (e) { return { hi: {}, pal: 0, music: 1, sudoku: null }; } })();
+const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} };
+
+// ================= LCD =================
+const cv = $('lcd'), ctx = cv.getContext('2d'), W = 160, H = 144, SC = 3;
+ctx.imageSmoothingEnabled = false;
+const PALS = [
+  { name: '클래식 그린', c: ['#0f380f', '#306230', '#8bac0f', '#9bbc0f'] },
+  { name: '포켓 그레이', c: ['#1a1a1a', '#555555', '#a8a8a0', '#d6d6ce'] },
+  { name: '앰버', c: ['#2a1400', '#7a3e00', '#d08a1a', '#f8d070'] },
+  { name: '아이스 블루', c: ['#0e1a3a', '#2e4a8a', '#7ab0e0', '#d4ecff'] },
+  { name: '체리', c: ['#2a0a1a', '#7a2a4a', '#e07a9a', '#ffe0ea'] },
+];
+let palRGB = [];
+function setPal(i) { S.pal = (i + PALS.length) % PALS.length; save(); palRGB = PALS[S.pal].c.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]); $('screenWrap').style.background = PALS[S.pal].c[3]; }
+setPal(S.pal);
+const G0 = '#000', G1 = '#555', G2 = '#aaa', G3 = '#fff'; // drawn in gray, mapped to palette
+const SH = [G0, G1, G2, G3];
+function q() { // quantize gray frame to 4-shade palette
+  const img = ctx.getImageData(0, 0, W * SC, H * SC), d = img.data, P = palRGB;
+  for (let i = 0; i < d.length; i += 4) { const v = d[i], k = v < 50 ? 0 : v < 135 ? 1 : v < 222 ? 2 : 3, c = P[k]; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; }
+  ctx.putImageData(img, 0, 0);
+}
+const rect = (x, y, w, h, c) => { ctx.fillStyle = SH[c]; ctx.fillRect(Math.round(x * SC), Math.round(y * SC), Math.round(w * SC), Math.round(h * SC)); };
+const frame = (x, y, w, h, c, t = 1) => { rect(x, y, w, t, c); rect(x, y + h - t, w, t, c); rect(x, y, t, h, c); rect(x + w - t, y, t, h, c); };
+const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+function text(s, x, y, c = 0, size = 8, align = 'left', bold = true) {
+  ctx.fillStyle = SH[c]; ctx.font = `${bold ? '800 ' : '600 '}${size * SC}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'top';
+  ctx.fillText(String(s), Math.round(x * SC), Math.round(y * SC));
+}
+function cls(c = 3) { rect(0, 0, W, H, c); }
+function box(x, y, w, h) { rect(x, y, w, h, 3); frame(x, y, w, h, 0); frame(x + 2, y + 2, w - 4, h - 4, 1); }
+
+// ================= SOUND =================
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, d = .06, type = 'square', v = .045, f2) {
+  const a = ac(); if (!a) return; const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .02);
+}
+const sfx = {
+  move: () => tone(440, .025, 'square', .02), turn: () => tone(660, .04, 'square', .03), lock: () => tone(180, .06, 'square', .04),
+  line: () => { tone(523, .07); setTimeout(() => tone(659, .07), 70); setTimeout(() => tone(784, .1), 140); },
+  four: () => [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, .09, 'square', .05), i * 60)),
+  sel: () => tone(880, .04, 'square', .03), ok: () => { tone(660, .05); setTimeout(() => tone(990, .08), 50); }, back: () => tone(330, .06, 'square', .03),
+  eat: () => tone(880, .05, 'square', .04, 1320), die: () => tone(400, .5, 'sawtooth', .05, 60), bump: () => tone(300, .03, 'square', .03),
+  brick: () => tone(1000 + Math.random() * 300, .04, 'square', .03), boom: () => tone(150, .4, 'sawtooth', .06, 40),
+  win: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, .12, 'square', .05), i * 110)),
+  err: () => tone(150, .12, 'square', .04),
+};
+// ---- background music (public-domain folk tune "Korobeiniki", chiptune arrangement) ----
+const NOTE = n => 440 * Math.pow(2, (n - 69) / 12);
+const MEL = [[76, 2], [71, 1], [72, 1], [74, 2], [72, 1], [71, 1], [69, 2], [69, 1], [72, 1], [76, 2], [74, 1], [72, 1], [71, 3], [72, 1], [74, 2], [76, 2], [72, 2], [69, 2], [69, 4],
+  [0, 1], [74, 2], [77, 1], [81, 2], [79, 1], [77, 1], [76, 3], [72, 1], [76, 2], [74, 1], [72, 1], [71, 2], [71, 1], [72, 1], [74, 2], [76, 2], [72, 2], [69, 2], [69, 2], [0, 2]];
+let music = { on: false, t: 0, i: 0, tempo: .16 };
+function musicTick() {
+  const a = AC; if (!music.on || !a) return;
+  while (music.t < a.currentTime + .25) {
+    const [n, len] = MEL[music.i % MEL.length], d = len * music.tempo;
+    if (n) { const o = a.createOscillator(), g = a.createGain(); o.type = 'square'; o.frequency.value = NOTE(n); g.gain.setValueAtTime(.025, music.t); g.gain.setValueAtTime(.025, music.t + d * .8); g.gain.linearRampToValueAtTime(0, music.t + d * .95); o.connect(g).connect(a.destination); o.start(music.t); o.stop(music.t + d); }
+    if (music.i % 2 === 0) { const b = a.createOscillator(), g = a.createGain(); b.type = 'triangle'; b.frequency.value = NOTE((music.i % 8 < 4 ? 45 : 40)); g.gain.setValueAtTime(.05, music.t); g.gain.linearRampToValueAtTime(0, music.t + d * .9); b.connect(g).connect(a.destination); b.start(music.t); b.stop(music.t + d); }
+    music.t += d; music.i++;
+  }
+}
+function musicStart() { const a = ac(); if (!a || !S.music) return; music.on = true; music.t = a.currentTime + .05; music.i = 0; }
+function musicStop() { music.on = false; }
+
+// ================= INPUT =================
+const held = {}, pressT = {}, queue = [];
+const REP = { left: [.17, .05], right: [.17, .05], down: [.12, .04], up: [.25, .09] };
+function press(b) { if (held[b]) return; held[b] = true; pressT[b] = -1; queue.push(b); ac(); $('led').classList.remove('off'); }
+function release(b) { held[b] = false; }
+const KEYMAP = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', KeyX: 'a', Space: 'a', KeyK: 'a', KeyZ: 'b', KeyJ: 'b', Enter: 'start', ShiftLeft: 'select', ShiftRight: 'select', Escape: 'start', Backspace: 'b' };
+addEventListener('keydown', e => {
+  if (e.repeat) { if (KEYMAP[e.code]) e.preventDefault(); return; }
+  const m = /^(Digit|Numpad)([0-9])$/.exec(e.code); if (m) { queue.push('n' + m[2]); return; }
+  if (e.code === 'KeyM') { queue.push('memo'); return; }
+  const b = KEYMAP[e.code]; if (b) { e.preventDefault(); press(b); }
+});
+addEventListener('keyup', e => { const b = KEYMAP[e.code]; if (b) release(b); });
+addEventListener('blur', () => { for (const k in held) held[k] = false; });
+function bindBtn(el) {
+  const b = el.dataset.b;
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); press(b); el.classList.add('pr'); if (navigator.vibrate) navigator.vibrate(8); });
+  const up = () => { release(b); el.classList.remove('pr'); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+}
+document.querySelectorAll('[data-b]').forEach(bindBtn);
+// d-pad: slide finger between directions
+(() => {
+  const dp = $('dpad'); let cur = null;
+  const pick = e => { const r = dp.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; if (Math.hypot(x, y) < .08) return null; return Math.abs(x) > Math.abs(y) ? (x > 0 ? 'right' : 'left') : (y > 0 ? 'down' : 'up'); };
+  const set = b => { if (b === cur) return; if (cur) release(cur); cur = b; if (b) { press(b); if (navigator.vibrate) navigator.vibrate(6); } };
+  dp.querySelectorAll('.hit').forEach(h => { h.replaceWith(h.cloneNode()); });
+  dp.addEventListener('pointerdown', e => { e.preventDefault(); dp.setPointerCapture(e.pointerId); set(pick(e)); });
+  dp.addEventListener('pointermove', e => { if (cur !== null || e.buttons) set(pick(e)); });
+  const end = () => set(null); dp.addEventListener('pointerup', end); dp.addEventListener('pointercancel', end);
+})();
+// tap on screen → logical coords
+let tapQ = [], lpT = null;
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); ac(); const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  const t0 = performance.now(); lpT = { x, y, t0, done: false, id: setTimeout(() => { lpT.done = true; tapQ.push({ x, y, long: true }); if (navigator.vibrate) navigator.vibrate(20); }, 380) };
+});
+cv.addEventListener('pointerup', () => { if (lpT && !lpT.done) { clearTimeout(lpT.id); tapQ.push({ x: lpT.x, y: lpT.y, long: false }); } lpT = null; });
+cv.addEventListener('pointercancel', () => { if (lpT) clearTimeout(lpT.id); lpT = null; });
+// soft pad (sudoku / mines)
+const padEl = $('pad');
+function setPad(items) {
+  if (!items) { padEl.classList.remove('on'); padEl.innerHTML = ''; return; }
+  padEl.innerHTML = items.map(it => `<button data-k="${it.k}">${it.t}</button>`).join(''); padEl.classList.add('on');
+  padEl.style.gridTemplateColumns = `repeat(${Math.min(6, items.length)}, 1fr)`;
+  padEl.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); ac(); queue.push(b.dataset.k); if (navigator.vibrate) navigator.vibrate(6); }));
+}
+function padOn(k, on) { const b = padEl.querySelector(`[data-k="${k}"]`); if (b) b.classList.toggle('on', on); }
+
+// ================= SCENES =================
+let scene = null, T = 0;
+function go(s, ...args) { if (scene && scene.exit) scene.exit(); scene = s; setPad(null); musicStop(); if (s.enter) s.enter(...args); }
+const hi = (k, v) => { if (v !== undefined && v > (S.hi[k] || 0)) { S.hi[k] = v; save(); return true; } return false; };
+const rnd = n => Math.floor(Math.random() * n);
+
+// common: pause & game-over overlays
+function overlay(lines, sel) {
+  const h = 18 + lines.length * 12; const y = (H - h) / 2;
+  box(14, y, W - 28, h);
+  lines.forEach((l, i) => text(l, W / 2, y + 9 + i * 12, i === 0 ? 0 : 1, i === 0 ? 9 : 7, 'center'));
+}
+
+// ---------------- MENU ----------------
+const CARTS = [
+  { k: 'blocks', name: '블록 쌓기', sub: '떨어지는 블록으로 줄 지우기', icon: 'T' },
+  { k: 'sudoku', name: '스도쿠', sub: '1~9 숫자 퍼즐', icon: '9' },
+  { k: 'snake', name: '스네이크', sub: '먹이 먹고 길어지기', icon: 'S' },
+  { k: 'mines', name: '지뢰찾기', sub: '숫자로 지뢰 피하기', icon: '*' },
+  { k: 'breakout', name: '벽돌깨기', sub: '공을 튕겨 벽돌 부수기', icon: 'o' },
+];
+const Menu = {
+  sel: 0, boot: 0,
+  enter(boot) { this.boot = boot ? 2.2 : 0; },
+  update(dt, b) {
+    if (this.boot > 0) { this.boot -= dt; if (b.length) this.boot = 0; if (this.boot <= 0) sfx.ok(); return; }
+    for (const k of b) {
+      if (k === 'up') { this.sel = (this.sel + CARTS.length - 1) % CARTS.length; sfx.sel(); }
+      if (k === 'down') { this.sel = (this.sel + 1) % CARTS.length; sfx.sel(); }
+      if (k === 'select') { setPal(S.pal + 1); sfx.sel(); }
+      if (k === 'a' || k === 'start') { sfx.ok(); go(GAMES[CARTS[this.sel].k]); return; }
+    }
+    for (const t of tapQ) { const i = Math.floor((t.y - 26) / 21); if (i >= 0 && i < CARTS.length) { if (i === this.sel) { sfx.ok(); go(GAMES[CARTS[i].k]); return; } this.sel = i; sfx.sel(); } }
+  },
+  draw() {
+    cls(3);
+    if (this.boot > 0) { // boot logo slides down
+      const y = Math.min(56, (2.2 - this.boot) * 70 - 10);
+      text('Retro Pocket', W / 2, y, 0, 13, 'center'); text('레트로 포켓', W / 2, y + 20, 1, 8, 'center');
+      return;
+    }
+    rect(0, 0, W, 20, 0); text('레트로 포켓', 6, 4, 3, 9); text(PALS[S.pal].name, W - 5, 6, 2, 7.2, 'right', false);
+    CARTS.forEach((c, i) => {
+      const y = 25 + i * 21, on = i === this.sel;
+      if (on) rect(3, y - 1, W - 6, 20, 1);
+      rect(7, y + 2, 14, 14, on ? 3 : 0); text(c.icon, 14, y + 3.5, on ? 0 : 3, 8, 'center');
+      text(c.name, 26, y + 1, on ? 3 : 0, 8); text(c.sub, 26, y + 11, on ? 2 : 1, 5.5, 'left', false);
+      const h = S.hi[c.k]; if (h) text(c.k === 'sudoku' ? `★${h}` : c.k === 'mines' ? `★${h}` : String(h), W - 6, y + 4, on ? 3 : 1, 6.5, 'right');
+    });
+    text('A 시작 · SELECT 화면 색', W / 2, H - 10, (T * 2 | 0) % 2 ? 0 : 1, 6, 'center');
+  },
+};
+
+// ---------------- BLOCKS (falling-block puzzle) ----------------
+const PIECES = {
+  I: [[0, 1], [1, 1], [2, 1], [3, 1]], O: [[1, 0], [2, 0], [1, 1], [2, 1]], T: [[1, 0], [0, 1], [1, 1], [2, 1]], S: [[1, 0], [2, 0], [0, 1], [1, 1]],
+  Z: [[0, 0], [1, 0], [1, 1], [2, 1]], J: [[0, 0], [0, 1], [1, 1], [2, 1]], L: [[2, 0], [0, 1], [1, 1], [2, 1]],
+};
+const PSHADE = { I: 1, O: 2, T: 0, S: 1, Z: 2, J: 0, L: 1 };
+const Blocks = {
+  enter() { this.state = 'level'; this.lv0 = 0; setPad(null); },
+  start() {
+    this.bw = 10; this.bh = 18; this.b = Array.from({ length: 18 }, () => Array(10).fill(null));
+    this.score = 0; this.lines = 0; this.lv = this.lv0; this.bag = []; this.next = this.draw1(); this.spawn(); this.state = 'play'; this.flash = null; this.fall = 0; this.lockT = 0;
+    if (S.music) musicStart();
+  },
+  draw1() { if (!this.bag.length) { this.bag = Object.keys(PIECES); for (let i = this.bag.length - 1; i > 0; i--) { const j = rnd(i + 1); [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]]; } } return this.bag.pop(); },
+  spawn() { this.p = { k: this.next, c: PIECES[this.next].map(c => c.slice()), x: 3, y: 0 }; this.next = this.draw1(); if (this.hit(this.p.c, this.p.x, this.p.y)) { this.over(); } },
+  hit(c, x, y) { for (const [cx, cy] of c) { const X = cx + x, Y = cy + y; if (X < 0 || X >= this.bw || Y >= this.bh) return true; if (Y >= 0 && this.b[Y][X]) return true; } return false; },
+  rot(dir) {
+    const p = this.p; if (p.k === 'O') return; const n = p.k === 'I' ? 4 : 3;
+    const c = p.c.map(([x, y]) => dir > 0 ? [n - 1 - y, x] : [y, n - 1 - x]);
+    for (const [dx, dy] of [[0, 0], [-1, 0], [1, 0], [0, -1], [-2, 0], [2, 0]]) if (!this.hit(c, p.x + dx, p.y + dy)) { p.c = c; p.x += dx; p.y += dy; sfx.turn(); this.lockT = 0; return; }
+  },
+  speed() { return Math.max(.05, .8 * Math.pow(.83, this.lv)); },
+  lock() {
+    for (const [cx, cy] of this.p.c) { const Y = cy + this.p.y; if (Y < 0) { this.over(); return; } this.b[Y][cx + this.p.x] = PSHADE[this.p.k] === 2 ? 'b' : PSHADE[this.p.k] === 1 ? 'a' : 'c'; }
+    const full = []; this.b.forEach((r, i) => { if (r.every(Boolean)) full.push(i); });
+    if (full.length) { this.flash = { rows: full, t: .35 }; full.length === 4 ? sfx.four() : sfx.line(); } else { sfx.lock(); this.spawn(); }
+  },
+  clearRows() {
+    const rows = this.flash.rows; for (const r of rows) { this.b.splice(r, 1); this.b.unshift(Array(10).fill(null)); }
+    this.score += [0, 40, 100, 300, 1200][rows.length] * (this.lv + 1); this.lines += rows.length;
+    const nl = Math.max(this.lv0, Math.floor(this.lines / 10)); if (nl > this.lv) { this.lv = nl; music.tempo = Math.max(.1, .16 - this.lv * .006); }
+    this.flash = null; this.spawn();
+  },
+  over() { this.state = 'over'; musicStop(); sfx.die(); this.newHi = hi('blocks', this.score); },
+  ghostY() { let y = this.p.y; while (!this.hit(this.p.c, this.p.x, y + 1)) y++; return y; },
+  update(dt, b) {
+    if (this.state === 'level') {
+      for (const k of b) {
+        if (k === 'left' && this.lv0 > 0) { this.lv0--; sfx.sel(); } if (k === 'right' && this.lv0 < 9) { this.lv0++; sfx.sel(); }
+        if (k === 'select') { S.music = S.music ? 0 : 1; save(); sfx.sel(); }
+        if (k === 'a' || k === 'start') { sfx.ok(); this.start(); } if (k === 'b') { sfx.back(); go(Menu); }
+      }
+      for (const t of tapQ) { if (t.y > 50 && t.y < 80) { this.lv0 = Math.max(0, Math.min(9, Math.floor((t.x - 15) / 13))); sfx.sel(); } else if (t.y > 95) { this.start(); } }
+      return;
+    }
+    if (this.state === 'over') { for (const k of b) { if (k === 'a' || k === 'start') this.start(); if (k === 'b') go(Menu); } for (const t of tapQ) this.start(); return; }
+    if (this.state === 'pause') { for (const k of b) { if (k === 'start' || k === 'a') { this.state = 'play'; if (S.music) musicStart(); } if (k === 'b') go(Menu); if (k === 'select') { S.music = S.music ? 0 : 1; save(); } } return; }
+    if (this.flash) { this.flash.t -= dt; if (this.flash.t <= 0) this.clearRows(); return; }
+    const p = this.p;
+    for (const k of b) {
+      if (k === 'start') { this.state = 'pause'; musicStop(); return; }
+      if (k === 'select') { S.music = S.music ? 0 : 1; save(); S.music ? musicStart() : musicStop(); }
+      if (k === 'left' && !this.hit(p.c, p.x - 1, p.y)) { p.x--; sfx.move(); this.lockT = 0; }
+      if (k === 'right' && !this.hit(p.c, p.x + 1, p.y)) { p.x++; sfx.move(); this.lockT = 0; }
+      if (k === 'a') this.rot(1); if (k === 'b') this.rot(-1);
+      if (k === 'up') { const gy = this.ghostY(); this.score += (gy - p.y) * 2; p.y = gy; this.lock(); return; }
+      if (k === 'down') { if (!this.hit(p.c, p.x, p.y + 1)) { p.y++; this.score++; this.fall = 0; } }
+    }
+    for (const t of tapQ) { // touch: tap left/right half to move, tap piece area to rotate
+      if (t.long) { const gy = this.ghostY(); p.y = gy; this.lock(); return; }
+      const bx = 4 + (p.x + 1.5) * 8; if (Math.abs(t.x - bx) < 10 && t.x < 86) this.rot(1); else if (t.x < bx && !this.hit(p.c, p.x - 1, p.y)) { p.x--; sfx.move(); } else if (t.x > bx && t.x < 86 && !this.hit(p.c, p.x + 1, p.y)) { p.x++; sfx.move(); }
+    }
+    this.fall += dt * (held.down ? 12 : 1);
+    if (this.fall >= this.speed()) {
+      this.fall = 0;
+      if (!this.hit(p.c, p.x, p.y + 1)) { p.y++; if (held.down) this.score++; }
+    }
+    if (this.hit(p.c, p.x, p.y + 1)) { this.lockT += dt; if (this.lockT > .45) { this.lockT = 0; this.lock(); } } else this.lockT = 0;
+  },
+  cell(x, y, k) { // 8x8 block with retro shading
+    const X = 4 + x * 8, Y = y * 8;
+    if (k === 'a') { rect(X, Y, 8, 8, 0); rect(X + 1, Y + 1, 6, 6, 2); rect(X + 2, Y + 2, 4, 4, 1); }
+    else if (k === 'b') { rect(X, Y, 8, 8, 0); rect(X + 1, Y + 1, 6, 6, 1); rect(X + 1, Y + 1, 2, 2, 3); }
+    else if (k === 'g') { frame(X + 1, Y + 1, 6, 6, 1); }
+    else { rect(X, Y, 8, 8, 0); rect(X + 1, Y + 1, 6, 6, 3); rect(X + 2, Y + 2, 4, 4, 0); }
+  },
+  draw() {
+    cls(3);
+    if (this.state === 'level') {
+      rect(0, 0, W, 20, 0); text('블록 쌓기', 6, 4, 3, 9); text('시작 레벨', W / 2, 32, 0, 8, 'center');
+      for (let i = 0; i < 10; i++) { const x = 15 + i * 13; if (i === this.lv0) rect(x - 1, 54, 13, 15, 0); text(i, x + 5.5, 56, i === this.lv0 ? 3 : 0, 8, 'center'); }
+      text('← → 레벨 · A 시작 · B 메뉴', W / 2, 80, 1, 7.2, 'center');
+      text(`SELECT 음악: ${S.music ? '켜짐' : '꺼짐'}`, W / 2, 92, 1, 7.2, 'center');
+      text(`최고 점수 ${S.hi.blocks || 0}`, W / 2, 110, 0, 7, 'center');
+      text('A/B 회전 · ↑ 바로 내리기 · ↓ 빨리', W / 2, 126, 1, 6.7, 'center', false);
+      return;
+    }
+    // well
+    rect(0, 0, 4, H, 1); rect(84, 0, 4, H, 1); for (let y = 0; y < 18; y++) { rect(0, y * 8 + 3, 4, 1, 0); rect(84, y * 8 + 3, 4, 1, 0); }
+    for (let y = 0; y < 18; y++) for (let x = 0; x < 10; x++) { const k = this.b[y][x]; if (k) this.cell(x, y, (this.flash && this.flash.rows.includes(y) && (T * 16 | 0) % 2) ? 'g' : k); }
+    if (this.state !== 'over' && !this.flash && this.p) {
+      const gy = this.ghostY(); for (const [cx, cy] of this.p.c) if (cy + gy >= 0) this.cell(cx + this.p.x, cy + gy, 'g');
+      const k = PSHADE[this.p.k] === 2 ? 'b' : PSHADE[this.p.k] === 1 ? 'a' : 'c';
+      for (const [cx, cy] of this.p.c) if (cy + this.p.y >= 0) this.cell(cx + this.p.x, cy + this.p.y, k);
+    }
+    // side panel
+    rect(88, 0, 72, H, 2);
+    box(92, 4, 64, 22); text('점수', 98, 7, 1, 5.5); text(this.score, 151, 15, 0, 7, 'right');
+    box(92, 29, 30, 22); text('레벨', 96, 32, 1, 5.5); text(this.lv, 107, 40, 0, 7, 'center');
+    box(126, 29, 30, 22); text('줄', 130, 32, 1, 5.5); text(this.lines, 141, 40, 0, 7, 'center');
+    box(100, 56, 48, 40); text('다음', 104, 59, 1, 5.5);
+    const nc = PIECES[this.next], k = PSHADE[this.next] === 2 ? 'b' : PSHADE[this.next] === 1 ? 'a' : 'c';
+    const ox = this.next === 'I' ? 108 : this.next === 'O' ? 108 : 112;
+    for (const [cx, cy] of nc) { const X = ox + cx * 8 - 4, Y = 70 + cy * 8; rect(X, Y, 8, 8, 0); if (k === 'a') { rect(X + 1, Y + 1, 6, 6, 2); rect(X + 2, Y + 2, 4, 4, 1); } else if (k === 'b') { rect(X + 1, Y + 1, 6, 6, 1); rect(X + 1, Y + 1, 2, 2, 3); } else { rect(X + 1, Y + 1, 6, 6, 3); rect(X + 2, Y + 2, 4, 4, 0); } }
+    text(`최고 ${Math.max(S.hi.blocks || 0, this.score)}`, 124, 102, 0, 7.2, 'center');
+    text(S.music ? '♪ ON' : '♪ OFF', 124, 114, 1, 7.2, 'center');
+    text('START 일시정지', 124, 128, 1, 5.6, 'center', false);
+    if (this.state === 'pause') overlay(['일시정지', 'START 계속하기', 'B 메뉴로', 'SELECT 음악 켜기/끄기']);
+    if (this.state === 'over') overlay(['게임 오버', `점수 ${this.score}${this.newHi ? ' ★신기록' : ''}`, `줄 ${this.lines} · 레벨 ${this.lv}`, 'A 다시 · B 메뉴']);
+  },
+};
+
+// ---------------- SUDOKU ----------------
+function sudokuSolveCount(g, limit = 2) {
+  const rows = new Array(9).fill(0), cols = new Array(9).fill(0), bx = new Array(9).fill(0), empty = [];
+  for (let i = 0; i < 81; i++) { const v = g[i], r = i / 9 | 0, c = i % 9, b = (r / 3 | 0) * 3 + (c / 3 | 0); if (v) { const m = 1 << v; rows[r] |= m; cols[c] |= m; bx[b] |= m; } else empty.push(i); }
+  let count = 0;
+  (function rec(k) {
+    if (count >= limit) return;
+    if (k === empty.length) { count++; return; }
+    // choose most constrained
+    let best = k, bestN = 10;
+    for (let j = k; j < empty.length; j++) { const i = empty[j], r = i / 9 | 0, c = i % 9, b = (r / 3 | 0) * 3 + (c / 3 | 0), used = rows[r] | cols[c] | bx[b]; let n = 0; for (let v = 1; v <= 9; v++) if (!(used & (1 << v))) n++; if (n < bestN) { bestN = n; best = j; if (n <= 1) break; } }
+    [empty[k], empty[best]] = [empty[best], empty[k]];
+    const i = empty[k], r = i / 9 | 0, c = i % 9, b = (r / 3 | 0) * 3 + (c / 3 | 0), used = rows[r] | cols[c] | bx[b];
+    for (let v = 1; v <= 9; v++) { if (used & (1 << v)) continue; const m = 1 << v; rows[r] |= m; cols[c] |= m; bx[b] |= m; g[i] = v; rec(k + 1); g[i] = 0; rows[r] &= ~m; cols[c] &= ~m; bx[b] &= ~m; if (count >= limit) break; }
+    [empty[k], empty[best]] = [empty[best], empty[k]];
+  })(0);
+  return count;
+}
+function sudokuFull() {
+  const g = new Array(81).fill(0);
+  (function fill(i) {
+    if (i === 81) return true; const r = i / 9 | 0, c = i % 9, nums = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => Math.random() - .5);
+    for (const v of nums) { let ok = true; for (let k = 0; k < 9 && ok; k++) { if (g[r * 9 + k] === v || g[k * 9 + c] === v) ok = false; } const br = r - r % 3, bc = c - c % 3; for (let a = 0; a < 3 && ok; a++) for (let b = 0; b < 3; b++) if (g[(br + a) * 9 + bc + b] === v) { ok = false; break; } if (!ok) continue; g[i] = v; if (fill(i + 1)) return true; g[i] = 0; }
+    return false;
+  })(0);
+  return g;
+}
+function sudokuMake(level) {
+  const sol = sudokuFull(), puz = sol.slice(), target = [40, 32, 26][level];
+  const order = [...Array(81).keys()].sort(() => Math.random() - .5); let clues = 81;
+  for (const i of order) { if (clues <= target) break; const v = puz[i]; puz[i] = 0; if (sudokuSolveCount(puz.slice(), 2) !== 1) puz[i] = v; else clues--; }
+  return { sol, puz };
+}
+const SLV = ['쉬움', '보통', '어려움'];
+const Sudoku = {
+  enter() { this.state = 'pick'; this.pick = S.sudoku ? 0 : 1; },
+  newGame(level) {
+    this.state = 'gen'; this.genLevel = level; this.genT = .05;
+  },
+  load(st) { Object.assign(this, { level: st.level, sol: st.sol, given: st.given, val: st.val, memo: st.memo, time: st.time, miss: st.miss, cx: 4, cy: 4, memoMode: false, state: 'play', done: false }); this.showPad(); },
+  persist() { S.sudoku = this.done ? null : { level: this.level, sol: this.sol, given: this.given, val: this.val, memo: this.memo, time: this.time, miss: this.miss }; save(); },
+  showPad() { setPad([1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ k: 'n' + n, t: n })).concat([{ k: 'memo', t: '✎메모' }, { k: 'n0', t: '⌫' }, { k: 'hint', t: '💡' }])); padOn('memo', this.memoMode); },
+  put(n) {
+    const i = this.cy * 9 + this.cx; if (this.given[i] || this.done) { sfx.err(); return; }
+    if (n === 0) { this.val[i] = 0; this.memo[i] = 0; sfx.back(); this.persist(); return; }
+    if (this.memoMode) { if (this.val[i]) return; this.memo[i] ^= 1 << n; sfx.sel(); this.persist(); return; }
+    if (this.val[i] === n) { this.val[i] = 0; this.persist(); return; }
+    this.val[i] = n; this.memo[i] = 0;
+    if (n !== this.sol[i]) { this.miss++; sfx.err(); this.shake = .25; } else {
+      sfx.sel();
+      // clear this number from memos in same row/col/box
+      const r = this.cy, c = this.cx; for (let k = 0; k < 81; k++) { const rr = k / 9 | 0, cc = k % 9; if (rr === r || cc === c || ((rr / 3 | 0) === (r / 3 | 0) && (cc / 3 | 0) === (c / 3 | 0))) this.memo[k] &= ~(1 << n); }
+    }
+    if (this.val.every((v, k) => v === this.sol[k])) { this.done = true; this.state = 'win'; sfx.win(); const sc = [1, 2, 3][this.level]; S.hi.sudoku = (S.hi.sudoku || 0) + sc; S.best = S.best || {}; const bk = 'sd' + this.level; if (!S.best[bk] || this.time < S.best[bk]) { S.best[bk] = Math.round(this.time); this.newBest = true; } else this.newBest = false; }
+    this.persist();
+  },
+  update(dt, b) {
+    if (this.state === 'gen') { this.genT -= dt; if (this.genT <= 0) { const { sol, puz } = sudokuMake(this.genLevel); this.load({ level: this.genLevel, sol, given: puz.map(v => v ? 1 : 0), val: puz.slice(), memo: new Array(81).fill(0), time: 0, miss: 0 }); this.persist(); sfx.ok(); } return; }
+    if (this.state === 'pick') {
+      const opts = (S.sudoku ? ['이어하기'] : []).concat(SLV.map(s => '새 게임 · ' + s));
+      for (const k of b) {
+        if (k === 'up') { this.pick = (this.pick + opts.length - 1) % opts.length; sfx.sel(); } if (k === 'down') { this.pick = (this.pick + 1) % opts.length; sfx.sel(); }
+        if (k === 'a' || k === 'start') this.choose(opts); if (k === 'b') { sfx.back(); go(Menu); return; }
+      }
+      for (const t of tapQ) { const i = Math.floor((t.y - 36) / 18); if (i >= 0 && i < opts.length) { this.pick = i; this.choose(opts); } }
+      return;
+    }
+    if (this.state === 'win') { for (const k of b) { if (k === 'a' || k === 'start') { this.state = 'pick'; this.pick = 1; setPad(null); } if (k === 'b') go(Menu); } for (const t of tapQ) { this.state = 'pick'; this.pick = 1; setPad(null); } return; }
+    if (this.state === 'pause') { for (const k of b) { if (k === 'start' || k === 'a') this.state = 'play'; if (k === 'b') { this.persist(); go(Menu); return; } } return; }
+    this.time += dt; if (this.shake > 0) this.shake -= dt;
+    if ((this.saveT = (this.saveT || 0) + dt) > 5) { this.saveT = 0; this.persist(); }
+    for (const k of b) {
+      if (k === 'up') this.cy = (this.cy + 8) % 9; if (k === 'down') this.cy = (this.cy + 1) % 9; if (k === 'left') this.cx = (this.cx + 8) % 9; if (k === 'right') this.cx = (this.cx + 1) % 9;
+      if (k === 'a') { const i = this.cy * 9 + this.cx; if (!this.given[i]) this.put(((this.val[i] || 0) % 9) + 1); }
+      if (k === 'b') this.put(0);
+      if (k === 'select' || k === 'memo') { this.memoMode = !this.memoMode; padOn('memo', this.memoMode); sfx.sel(); }
+      if (k === 'start') { this.state = 'pause'; this.persist(); }
+      if (k === 'hint') this.hint();
+      if (/^n\d$/.test(k)) this.put(+k[1]);
+    }
+    for (const t of tapQ) { const c = Math.floor((t.x - 2) / 14), r = Math.floor((t.y - 2) / 15.5); if (c >= 0 && c < 9 && r >= 0 && r < 9) { this.cx = c; this.cy = r; sfx.move(); } }
+  },
+  hint() { const i = this.cy * 9 + this.cx; if (this.given[i] || this.val[i] === this.sol[i]) { const k = this.val.findIndex((v, j) => v !== this.sol[j]); if (k < 0) return; this.cx = k % 9; this.cy = k / 9 | 0; } const memo = this.memoMode; this.memoMode = false; this.time += 30; this.put(this.sol[this.cy * 9 + this.cx]); this.memoMode = memo; },
+  choose(opts) { sfx.ok(); const o = opts[this.pick]; if (o === '이어하기') this.load(S.sudoku); else this.newGame(SLV.indexOf(o.split(' · ')[1])); },
+  draw() {
+    cls(3);
+    if (this.state === 'pick' || this.state === 'gen') {
+      rect(0, 0, W, 20, 0); text('스도쿠', 6, 4, 3, 9);
+      const b = S.best || {}; text(`클리어 점수 ★${S.hi.sudoku || 0}`, W - 6, 7, 2, 7.2, 'right');
+      if (this.state === 'gen') { text('퍼즐 만드는 중…', W / 2, 66, 0, 8, 'center'); return; }
+      const opts = (S.sudoku ? ['이어하기'] : []).concat(SLV.map(s => '새 게임 · ' + s));
+      opts.forEach((o, i) => { const y = 36 + i * 18; if (i === this.pick) rect(14, y - 2, W - 28, 16, 0); text(o, W / 2, y + 1, i === this.pick ? 3 : 0, 8, 'center'); const lv = SLV.indexOf(o.split(' · ')[1]); if (lv >= 0 && b['sd' + lv]) text(fmtT(b['sd' + lv]), W - 18, y + 3, i === this.pick ? 2 : 1, 5.5, 'right', false); });
+      text('↑↓ 선택 · A 시작 · B 메뉴', W / 2, H - 12, 1, 7.2, 'center');
+      return;
+    }
+    const ox = 2 + (this.shake > 0 ? Math.sin(T * 80) * 1.5 : 0), oy = 2, cw = 14, ch = 15.5;
+    const ci = this.cy * 9 + this.cx, cv0 = this.val[ci];
+    // highlight row/col/box + same numbers
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+      const i = r * 9 + c, x = ox + c * cw, y = oy + r * ch;
+      const rel = r === this.cy || c === this.cx || ((r / 3 | 0) === (this.cy / 3 | 0) && (c / 3 | 0) === (this.cx / 3 | 0));
+      const same = cv0 && this.val[i] === cv0;
+      if (i === ci) rect(x, y, cw, ch, 0); else if (same) rect(x, y, cw, ch, 1); else if (rel) rect(x, y, cw, ch, 2);
+      const v = this.val[i], inv = i === ci || same;
+      if (v) {
+        const wrong = !this.given[i] && v !== this.sol[i];
+        text(v, x + cw / 2, y + 2.5, inv ? 3 : (this.given[i] ? 0 : 1), this.given[i] ? 9.5 : 9, 'center', !!this.given[i] || true);
+        if (wrong) { rect(x + 2, y + ch - 3, cw - 4, 1, inv ? 3 : 0); rect(x + 2, y + 2, cw - 4, 1, inv ? 3 : 0); }
+      } else if (this.memo[i]) {
+        for (let n = 1; n <= 9; n++) if (this.memo[i] & (1 << n)) text(n, x + 2.6 + ((n - 1) % 3) * 4.4, y + 1 + ((n - 1) / 3 | 0) * 4.7, inv ? 3 : 1, 4.2, 'center', false);
+      }
+    }
+    for (let k = 0; k <= 9; k++) { const t = k % 3 === 0; rect(ox + k * cw - (t ? .5 : 0), oy, t ? 1.5 : .5, ch * 9, t ? 0 : 1); rect(ox, oy + k * ch - (t ? .5 : 0), cw * 9, t ? 1.5 : .5, t ? 0 : 1); }
+    // side
+    const sx = 130; rect(sx, 0, W - sx, H, 2);
+    text(SLV[this.level], sx + 15, 4, 0, 7.2, 'center'); text(fmtT(this.time), sx + 15, 16, 0, 7, 'center');
+    text('실수', sx + 15, 32, 1, 6.7, 'center'); text(this.miss, sx + 15, 40, 0, 8, 'center');
+    const cnt = n => this.val.filter((v, i) => v === n && v === this.sol[i]).length;
+    for (let n = 1; n <= 9; n++) { const y = 56 + (n - 1) * 8.5, done = cnt(n) >= 9; text(n, sx + 8, y, done ? 2 : 0, 6, 'center'); if (!done) rect(sx + 14, y + 3, (9 - cnt(n)) * 1.4, 2, 1); }
+    if (this.memoMode) { rect(sx + 2, H - 12, 26, 10, 0); text('메모', sx + 15, H - 11, 3, 7.2, 'center'); }
+    if (this.state === 'pause') overlay(['일시정지', 'START 계속', 'B 저장하고 메뉴로']);
+    if (this.state === 'win') overlay(['완성! 🎉', `${SLV[this.level]} · ${fmtT(this.time)} · 실수 ${this.miss}`, this.newBest ? '★ 최고 기록!' : `최고 ${fmtT((S.best || {})['sd' + this.level])}`, 'A 새 퍼즐 · B 메뉴']);
+  },
+};
+const fmtT = s => { s = Math.floor(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+
+// ---------------- SNAKE ----------------
+const Snake = {
+  enter() { this.start(); },
+  start() { this.s = [[8, 8], [7, 8], [6, 8]]; this.dir = [1, 0]; this.nd = [1, 0]; this.dq = []; this.score = 0; this.t = 0; this.food = this.spot(); this.bonus = null; this.state = 'ready'; this.step = .16; },
+  spot() { while (true) { const p = [rnd(20), rnd(15)]; if (!this.s.some(q => q[0] === p[0] && q[1] === p[1]) && !(this.food && this.food[0] === p[0] && this.food[1] === p[1])) return p; } },
+  turn(d) { const last = this.dq.length ? this.dq[this.dq.length - 1] : this.dir; if (d[0] === -last[0] && d[1] === -last[1]) return; if (d[0] === last[0] && d[1] === last[1]) return; if (this.dq.length < 3) this.dq.push(d); },
+  update(dt, b) {
+    if (this.state === 'over') { for (const k of b) { if (k === 'a' || k === 'start') this.start(); if (k === 'b') go(Menu); } for (const t of tapQ) this.start(); return; }
+    if (this.state === 'pause') { for (const k of b) { if (k === 'start' || k === 'a') this.state = 'play'; if (k === 'b') go(Menu); } return; }
+    for (const k of b) {
+      if (k === 'up') this.turn([0, -1]); if (k === 'down') this.turn([0, 1]); if (k === 'left') this.turn([-1, 0]); if (k === 'right') this.turn([1, 0]);
+      if (k === 'start') { if (this.state === 'play') { this.state = 'pause'; return; } } if (k === 'b' && this.state === 'ready') { go(Menu); return; }
+      if (this.state === 'ready' && ['up', 'down', 'left', 'right', 'a', 'start'].includes(k)) this.state = 'play';
+    }
+    for (const t of tapQ) { // swipe-free touch: tap relative to head
+      const h = this.s[0], hx = h[0] * 8 + 4, hy = 16 + h[1] * 8 + 4, dx = t.x - hx, dy = t.y - hy;
+      if (this.dir[0] !== 0) this.turn([0, dy > 0 ? 1 : -1]); else this.turn([dx > 0 ? 1 : -1, 0]);
+      if (this.state === 'ready') this.state = 'play';
+    }
+    if (this.state !== 'play') return;
+    if (this.bonus) { this.bonus.t -= dt; if (this.bonus.t <= 0) this.bonus = null; }
+    this.t += dt * (held.a ? 1.8 : 1); if (this.t < this.step) return; this.t = 0;
+    if (this.dq.length) this.dir = this.dq.shift();
+    const h = this.s[0], n = [h[0] + this.dir[0], h[1] + this.dir[1]];
+    if (n[0] < 0 || n[0] >= 20 || n[1] < 0 || n[1] >= 15 || this.s.slice(0, -1).some(q => q[0] === n[0] && q[1] === n[1])) { this.state = 'over'; sfx.die(); this.newHi = hi('snake', this.score); return; }
+    this.s.unshift(n);
+    if (n[0] === this.food[0] && n[1] === this.food[1]) { this.score += 10; sfx.eat(); this.food = this.spot(); this.step = Math.max(.06, this.step * .97); if (Math.random() < .2 && !this.bonus) this.bonus = { p: this.spot(), t: 6 }; }
+    else if (this.bonus && n[0] === this.bonus.p[0] && n[1] === this.bonus.p[1]) { this.score += 50; sfx.four(); this.bonus = null; this.s.push(this.s[this.s.length - 1].slice()); }
+    else this.s.pop();
+  },
+  draw() {
+    cls(3);
+    rect(0, 0, W, 16, 0); text('스네이크', 5, 3, 3, 7); text(`${this.score}`, W / 2 + 10, 3, 3, 7, 'center'); text(`최고 ${Math.max(S.hi.snake || 0, this.score)}`, W - 5, 4, 2, 7.2, 'right');
+    frame(0, 16, W, H - 16, 1);
+    for (let x = 0; x < 20; x++) for (let y = 0; y < 15; y++) if ((x + y) % 2) rect(x * 8 + 3.5, 16 + y * 8 + 3.5, 1, 1, 2);
+    const f = this.food; rect(f[0] * 8 + 2, 16 + f[1] * 8 + 1, 4, 6, 0); rect(f[0] * 8 + 1, 16 + f[1] * 8 + 2, 6, 4, 0); rect(f[0] * 8 + 4, 16 + f[1] * 8, 2, 1, 1);
+    if (this.bonus && ((T * 6 | 0) % 2 || this.bonus.t > 2)) { const p = this.bonus.p; text('★', p[0] * 8 + 4, 16 + p[1] * 8 - .5, 0, 7, 'center'); }
+    this.s.forEach((q, i) => { const x = q[0] * 8, y = 16 + q[1] * 8; if (i === 0) { rect(x, y, 8, 8, 0); const ex = this.dir[0], ey = this.dir[1]; rect(x + 3 + ex * 2 - ey * 2, y + 3 + ey * 2 - ex * 2, 2, 2, 3); rect(x + 3 + ex * 2 + ey * 2, y + 3 + ey * 2 + ex * 2, 2, 2, 3); } else { rect(x + .5, y + .5, 7, 7, i % 2 ? 1 : 0); rect(x + 2.5, y + 2.5, 3, 3, 2); } });
+    if (this.state === 'ready') overlay(['스네이크', '방향키로 출발!', 'A 누르고 있으면 빨리', '화면을 탭해도 방향 전환']);
+    if (this.state === 'pause') overlay(['일시정지', 'START 계속', 'B 메뉴로']);
+    if (this.state === 'over') overlay(['게임 오버', `점수 ${this.score}${this.newHi ? ' ★신기록' : ''}`, `길이 ${this.s.length}`, 'A 다시 · B 메뉴']);
+  },
+};
+
+// ---------------- MINESWEEPER ----------------
+const MLV = [{ n: '쉬움', m: 22 }, { n: '보통', m: 36 }, { n: '어려움', m: 50 }];
+const Mines = {
+  enter() { this.state = 'pick'; this.pick = 1; },
+  start(lv) {
+    this.lv = lv; this.cols = 20; this.rows = 16; this.mines = MLV[lv].m; this.g = new Array(320).fill(0); this.open = new Array(320).fill(0); this.flag = new Array(320).fill(0);
+    this.first = true; this.cx = 10; this.cy = 8; this.time = 0; this.state = 'play'; this.flagMode = false;
+    setPad([{ k: 'dig', t: '⛏ 파기' }, { k: 'flag', t: '🚩 깃발' }]); padOn('dig', true);
+  },
+  lay(sx, sy) {
+    let n = 0; while (n < this.mines) { const i = rnd(320), x = i % 20, y = i / 20 | 0; if (this.g[i] === -1 || (Math.abs(x - sx) <= 1 && Math.abs(y - sy) <= 1)) continue; this.g[i] = -1; n++; }
+    for (let i = 0; i < 320; i++) { if (this.g[i] === -1) continue; let c = 0; this.nb(i, j => { if (this.g[j] === -1) c++; }); this.g[i] = c; }
+  },
+  nb(i, f) { const x = i % 20, y = i / 20 | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const X = x + dx, Y = y + dy; if (X >= 0 && X < 20 && Y >= 0 && Y < 16) f(Y * 20 + X); } },
+  dig(i) {
+    if (this.flag[i]) return;
+    if (this.first) { this.first = false; this.lay(i % 20, i / 20 | 0); }
+    if (this.open[i]) { // chord
+      let f = 0; this.nb(i, j => { if (this.flag[j]) f++; }); if (f === this.g[i]) this.nb(i, j => { if (!this.open[j] && !this.flag[j]) this.reveal(j); });
+    } else this.reveal(i);
+    if (this.state === 'play') { sfx.move(); this.check(); }
+  },
+  reveal(i) {
+    if (this.open[i] || this.flag[i]) return; this.open[i] = 1;
+    if (this.g[i] === -1) { this.state = 'lose'; this.boomI = i; sfx.boom(); return; }
+    if (this.g[i] === 0) { const st = [i]; while (st.length) { const k = st.pop(); this.nb(k, j => { if (!this.open[j] && !this.flag[j]) { this.open[j] = 1; if (this.g[j] === 0) st.push(j); } }); } }
+  },
+  check() { let c = 0; for (let i = 0; i < 320; i++) if (this.open[i]) c++; if (c === 320 - this.mines) { this.state = 'win'; sfx.win(); const k = 'mb' + this.lv; S.best = S.best || {}; this.newBest = !S.best[k] || this.time < S.best[k]; if (this.newBest) S.best[k] = Math.round(this.time); S.hi.mines = (S.hi.mines || 0) + this.lv + 1; save(); for (let i = 0; i < 320; i++) if (this.g[i] === -1) this.flag[i] = 1; } },
+  toggleFlag(i) { if (this.open[i]) return; this.flag[i] ^= 1; sfx.bump(); },
+  update(dt, b) {
+    if (this.state === 'pick') {
+      for (const k of b) { if (k === 'up') { this.pick = (this.pick + 2) % 3; sfx.sel(); } if (k === 'down') { this.pick = (this.pick + 1) % 3; sfx.sel(); } if (k === 'a' || k === 'start') { sfx.ok(); this.start(this.pick); } if (k === 'b') { sfx.back(); go(Menu); return; } }
+      for (const t of tapQ) { const i = Math.floor((t.y - 40) / 20); if (i >= 0 && i < 3) { sfx.ok(); this.start(i); } }
+      return;
+    }
+    if (this.state === 'win' || this.state === 'lose') { for (const k of b) { if (k === 'a' || k === 'start') { this.start(this.lv); } if (k === 'b') { setPad(null); this.state = 'pick'; } } return; }
+    if (this.state === 'pause') { for (const k of b) { if (k === 'start' || k === 'a') this.state = 'play'; if (k === 'b') go(Menu); } return; }
+    if (!this.first) this.time += dt;
+    for (const k of b) {
+      if (k === 'up') this.cy = Math.max(0, this.cy - 1); if (k === 'down') this.cy = Math.min(15, this.cy + 1); if (k === 'left') this.cx = Math.max(0, this.cx - 1); if (k === 'right') this.cx = Math.min(19, this.cx + 1);
+      const i = this.cy * 20 + this.cx;
+      if (k === 'a') this.flagMode ? this.toggleFlag(i) : this.dig(i);
+      if (k === 'b') this.flagMode ? this.dig(i) : this.toggleFlag(i);
+      if (k === 'start') this.state = 'pause';
+      if (k === 'dig' || k === 'flag' || k === 'select') { this.flagMode = k === 'select' ? !this.flagMode : k === 'flag'; padOn('dig', !this.flagMode); padOn('flag', this.flagMode); sfx.sel(); }
+      if (this.state !== 'play') return;
+    }
+    for (const t of tapQ) {
+      const c = Math.floor(t.x / 8), r = Math.floor((t.y - 16) / 8); if (c < 0 || c > 19 || r < 0 || r > 15) continue;
+      this.cx = c; this.cy = r; const i = r * 20 + c;
+      if (t.long !== this.flagMode) this.toggleFlag(i); else this.dig(i);
+      if (this.state !== 'play') return;
+    }
+  },
+  draw() {
+    cls(3);
+    if (this.state === 'pick') {
+      rect(0, 0, W, 20, 0); text('지뢰찾기', 6, 4, 3, 9); const b = S.best || {};
+      MLV.forEach((m, i) => { const y = 40 + i * 20; if (i === this.pick) rect(18, y - 3, W - 36, 17, 0); text(`${m.n} · 지뢰 ${m.m}개`, W / 2, y, i === this.pick ? 3 : 0, 8, 'center'); if (b['mb' + i]) text(fmtT(b['mb' + i]), W - 22, y + 2, i === this.pick ? 2 : 1, 5.5, 'right', false); });
+      text('A 시작 · B 메뉴', W / 2, 108, 1, 7.2, 'center'); text('탭 = 파기 · 길게 누르기 = 깃발', W / 2, 122, 1, 6.7, 'center', false);
+      return;
+    }
+    let fl = 0; for (let i = 0; i < 320; i++) if (this.flag[i]) fl++;
+    rect(0, 0, W, 16, 0); text(`💣 ${this.mines - fl}`, 5, 3, 3, 7); text(fmtT(this.time), W - 5, 3, 3, 7, 'right');
+    text(this.state === 'lose' ? 'X_X' : this.state === 'win' ? 'B-)' : this.flagMode ? '깃발' : '^_^', W / 2, 3.5, this.flagMode ? 2 : 3, 6.5, 'center');
+    for (let r = 0; r < 16; r++) for (let c = 0; c < 20; c++) {
+      const i = r * 20 + c, x = c * 8, y = 16 + r * 8;
+      if (this.open[i] || (this.state === 'lose' && this.g[i] === -1)) {
+        rect(x, y, 8, 8, i === this.boomI ? 0 : 3); rect(x, y, 8, .5, 2); rect(x, y, .5, 8, 2);
+        if (this.g[i] === -1) { rect(x + 2, y + 2, 4, 4, i === this.boomI ? 3 : 0); rect(x + 3.5, y + 1, 1, 6, i === this.boomI ? 3 : 0); rect(x + 1, y + 3.5, 6, 1, i === this.boomI ? 3 : 0); }
+        else if (this.g[i]) text(this.g[i], x + 4, y + .3, this.g[i] >= 3 ? 0 : 1, 7, 'center');
+      } else {
+        rect(x, y, 8, 8, 2); rect(x, y, 8, 1, 3); rect(x, y, 1, 8, 3); rect(x + 7, y, 1, 8, 1); rect(x, y + 7, 8, 1, 1);
+        if (this.flag[i]) { rect(x + 3, y + 2, 1, 5, 0); rect(x + 4, y + 2, 2, 2, 0); rect(x + 2, y + 6, 4, 1, 0); if (this.state === 'lose' && this.g[i] !== -1) { rect(x + 1, y + 1, 6, 1, 0); } }
+      }
+    }
+    if (this.state === 'play' || this.state === 'pause') { const x = this.cx * 8, y = 16 + this.cy * 8; if ((T * 4 | 0) % 2) { frame(x - .5, y - .5, 9, 9, 0, 1); } }
+    if (this.state === 'pause') overlay(['일시정지', 'START 계속', 'B 메뉴로']);
+    if (this.state === 'win') overlay(['클리어! 🎉', `${MLV[this.lv].n} · ${fmtT(this.time)}${this.newBest ? ' ★최고' : ''}`, 'A 다시 · B 난이도 선택']);
+    if (this.state === 'lose') overlay(['쾅!', '지뢰를 밟았어요', 'A 다시 · B 난이도 선택']);
+  },
+};
+
+// ---------------- BREAKOUT ----------------
+const Breakout = {
+  enter() { this.score = 0; this.lives = 3; this.level = 1; this.build(); this.state = 'serve'; },
+  build() {
+    this.bricks = []; const L = this.level, pats = [
+      (r, c) => true, (r, c) => (r + c) % 2 === 0 || r < 2, (r, c) => Math.abs(c - 4.5) < r + 1, (r, c) => c % 3 !== 1 || r % 2 === 0, (r, c) => r !== 3 && (c < 3 || c > 6 || r < 2),
+    ];
+    const pat = pats[(L - 1) % pats.length];
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 10; c++) if (pat(r, c)) this.bricks.push({ x: c * 16, y: 24 + r * 7, hp: r < (L > 2 ? 2 : 1) ? 2 : 1, shade: r % 3 });
+    this.px = 68; this.pw = 26; this.resetBall();
+  },
+  resetBall() { this.bx = this.px + this.pw / 2; this.by = 128; this.vx = 0; this.vy = 0; this.state = 'serve'; },
+  update(dt, b) {
+    if (this.state === 'over' || this.state === 'clear') { for (const k of b) { if (k === 'a' || k === 'start') { if (this.state === 'clear') { this.level++; this.build(); } else this.enter(); } if (k === 'b') go(Menu); } for (const t of tapQ) { if (this.state === 'clear') { this.level++; this.build(); } else this.enter(); } return; }
+    if (this.state === 'pause') { for (const k of b) { if (k === 'start' || k === 'a') this.state = 'play'; if (k === 'b') go(Menu); } return; }
+    for (const k of b) { if (k === 'start' && this.state === 'play') { this.state = 'pause'; return; } if (k === 'a' && this.state === 'serve') this.launch(); if (k === 'b' && this.state === 'serve') { go(Menu); return; } }
+    const sp = 120 * (held.b && this.state === 'play' ? 1.6 : 1);
+    if (held.left) this.px -= sp * dt; if (held.right) this.px += sp * dt;
+    if (lpT) { const r = cv.getBoundingClientRect(); } // drag handled by pointermove below
+    if (dragX !== null) this.px += (dragX - (this.px + this.pw / 2)) * Math.min(1, dt * 18);
+    for (const t of tapQ) if (this.state === 'serve') this.launch();
+    this.px = Math.max(0, Math.min(W - this.pw, this.px));
+    if (this.state === 'serve') { this.bx = this.px + this.pw / 2; this.by = 128; return; }
+    const steps = 4; for (let s = 0; s < steps; s++) {
+      this.bx += this.vx * dt / steps; this.by += this.vy * dt / steps;
+      if (this.bx < 1.5) { this.bx = 1.5; this.vx = Math.abs(this.vx); sfx.bump(); } if (this.bx > W - 1.5) { this.bx = W - 1.5; this.vx = -Math.abs(this.vx); sfx.bump(); }
+      if (this.by < 17.5) { this.by = 17.5; this.vy = Math.abs(this.vy); sfx.bump(); }
+      if (this.vy > 0 && this.by > 130 && this.by < 134 && this.bx > this.px - 2 && this.bx < this.px + this.pw + 2) {
+        const off = (this.bx - (this.px + this.pw / 2)) / (this.pw / 2), spd = Math.hypot(this.vx, this.vy) * 1.01, a = off * 1.05;
+        this.vx = Math.sin(a) * spd; this.vy = -Math.cos(a) * spd; this.by = 130; sfx.turn();
+      }
+      for (const br of this.bricks) {
+        if (br.hp <= 0) continue;
+        if (this.bx > br.x && this.bx < br.x + 16 && this.by > br.y && this.by < br.y + 7) {
+          br.hp--; this.score += br.hp ? 5 : 10 * this.level; sfx.brick();
+          const ox = Math.min(this.bx - br.x, br.x + 16 - this.bx), oy = Math.min(this.by - br.y, br.y + 7 - this.by);
+          if (ox < oy) this.vx = -this.vx; else this.vy = -this.vy; break;
+        }
+      }
+      if (this.by > H + 4) { this.lives--; sfx.die(); if (this.lives <= 0) { this.state = 'over'; this.newHi = hi('breakout', this.score); } else this.resetBall(); return; }
+    }
+    if (!this.bricks.some(b => b.hp > 0)) { this.state = 'clear'; sfx.win(); hi('breakout', this.score); }
+  },
+  launch() { const a = (Math.random() - .5) * .8, spd = 95 + this.level * 8; this.vx = Math.sin(a) * spd; this.vy = -Math.cos(a) * spd; this.state = 'play'; sfx.ok(); },
+  draw() {
+    cls(3);
+    rect(0, 0, W, 16, 0); text(`${this.score}`, 5, 3, 3, 7); text(`스테이지 ${this.level}`, W / 2, 4, 2, 7.2, 'center'); text('●'.repeat(Math.max(0, this.lives)), W - 5, 3.5, 3, 7.2, 'right');
+    for (const br of this.bricks) { if (br.hp <= 0) continue; rect(br.x + .5, br.y + .5, 15, 6, br.hp > 1 ? 0 : br.shade === 0 ? 1 : br.shade === 1 ? 0 : 1); rect(br.x + 1.5, br.y + 1.5, 13, 1, br.hp > 1 ? 1 : 2); if (br.hp > 1) rect(br.x + 6, br.y + 3, 4, 1, 3); }
+    rect(this.px, 131, this.pw, 4, 0); rect(this.px + 1, 132, this.pw - 2, 1, 2);
+    rect(this.bx - 1.5, this.by - 1.5, 3, 3, 0);
+    if (this.state === 'serve') text('A 또는 탭으로 발사', W / 2, 104, 1, 7.7, 'center');
+    if (this.state === 'pause') overlay(['일시정지', 'START 계속', 'B 메뉴로']);
+    if (this.state === 'over') overlay(['게임 오버', `점수 ${this.score}${this.newHi ? ' ★신기록' : ''}`, `최고 ${S.hi.breakout || 0}`, 'A 다시 · B 메뉴']);
+    if (this.state === 'clear') overlay([`스테이지 ${this.level} 클리어!`, `점수 ${this.score}`, 'A 다음 스테이지']);
+  },
+};
+let dragX = null;
+cv.addEventListener('pointermove', e => { if (scene !== Breakout || !e.buttons && e.pointerType === 'mouse') return; const r = cv.getBoundingClientRect(); dragX = (e.clientX - r.left) / r.width * W; });
+cv.addEventListener('pointerup', () => { dragX = null; }); cv.addEventListener('pointerleave', () => { dragX = null; });
+
+const GAMES = { blocks: Blocks, sudoku: Sudoku, snake: Snake, mines: Mines, breakout: Breakout };
+
+// ================= LOOP =================
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+  // auto-repeat for held directions
+  const ev = queue.splice(0);
+  for (const k in REP) if (held[k]) { if (pressT[k] < 0) pressT[k] = 0; else { pressT[k] += dt; const [d, r] = REP[k]; if (pressT[k] >= d) { pressT[k] -= r; ev.push(k); } } }
+  const taps = tapQ.splice(0); tapQ = taps;
+  scene.update(dt, ev); tapQ = [];
+  ctx.setTransform(1, 0, 0, 1, 0, 0); scene.draw(); q();
+  musicTick();
+  requestAnimationFrame(loop);
+}
+// pixel grid overlay sized to LCD pixels
+function sizeGrid() { const r = cv.getBoundingClientRect(), px = r.width / W; $('grid').style.backgroundSize = `${px}px ${px}px`; }
+addEventListener('resize', sizeGrid); setTimeout(sizeGrid, 50);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { musicStop(); if (scene.state === 'play') scene.state = 'pause'; if (scene === Sudoku && Sudoku.sol) Sudoku.persist(); } });
+go(Menu, true);
+requestAnimationFrame(loop);
+window.__rp = { go, GAMES, Menu, S, queue, tapQ: () => tapQ };
+})();
+</script>
+</body>
+</html>
