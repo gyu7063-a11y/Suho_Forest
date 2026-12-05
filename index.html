@@ -32,7 +32,7 @@
   .forest { background: linear-gradient(160deg, #2f7a3e, #14381e); }
   .baseball { background: linear-gradient(160deg, #2a5ab8, #122648); }
   .blocks { background: linear-gradient(160deg, #6a9a3a, #5a3a20); }
-  .retro { background: linear-gradient(160deg, #8a9a1a, #2f3a10); }
+  .retro { background: linear-gradient(160deg, #7c5cff, #1e1b4b); }
   .soon { background: repeating-linear-gradient(135deg, #ffffff08 0 12px, #ffffff03 12px 24px); border-style: dashed; justify-content: center; align-items: center; text-align: center; min-height: 190px; color: #c8b8f0; box-shadow: none; }
   .foot { text-align: center; color: #8a7ab8; font-size: 12px; margin-top: 22px; line-height: 1.6; }
 </style>
@@ -52,7 +52,7 @@ const GAMES = [
     rec: () => { try { const s = JSON.parse(localStorage.getItem('mgc.baseball')); const ps = (s && s.slots || []).filter(Boolean); if (!ps.length) return '아직 선수 없음'; return ps.map(p => `${p.role === 'bat' ? '🏏' : '⚾'} ${p.name} · ${p.season.year}년차 ${p.league ? '1군' : '2군'}`).join('<br>'); } catch (e) { return '아직 선수 없음'; } } },
   { id: 'blocks', href: 'games/blocks.html', cls: 'blocks', ic: '⛏️', name: '블록 월드', ds: '끝없는 블록 세상! 광석을 캐고 곡괭이·삽·도끼·횃불을 만들고, 동굴과 용암 화산을 탐험해요. 서바이벌 / 크리에이티브', tag: '샌드박스',
     rec: () => { try { const s = JSON.parse(localStorage.getItem('mgc.blocks')); const n = (s && s.worlds || []).length; return n ? `🌍 세계 ${n}개` : '아직 세계 없음'; } catch (e) { return '아직 세계 없음'; } } },
-  { id: 'retro', href: 'games/retro.html', cls: 'retro', ic: '🕹️', name: '레트로 포켓', ds: '옛날 휴대용 게임기 감성! 블록 쌓기 · 스도쿠 · 스네이크 · 지뢰찾기 · 벽돌깨기 5종 카트리지', tag: '고전 게임 모음',
+  { id: 'retro', href: 'games/retro.html', cls: 'retro', ic: '🕹️', name: '클래식 게임 모음', ds: '블록 쌓기 · 스도쿠 · 스네이크 · 지뢰찾기 · 벽돌깨기 — 누구나 아는 그 게임들을 요즘 감성 그래픽으로', tag: '클래식 5종',
     rec: () => { try { const s = JSON.parse(localStorage.getItem('mgc.retro')); const h = (s && s.hi) || {}; const a = []; if (h.blocks) a.push(`🧱 ${h.blocks}`); if (h.snake) a.push(`🐍 ${h.snake}`); if (h.breakout) a.push(`🏓 ${h.breakout}`); if (h.sudoku) a.push(`🔢 ★${h.sudoku}`); return a.length ? a.join(' · ') : '아직 기록 없음'; } catch (e) { return '아직 기록 없음'; } } },
 ];
 const g = document.getElementById('grid');
