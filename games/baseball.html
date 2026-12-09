@@ -112,6 +112,18 @@
   body.land #panel > * { pointer-events: auto; }
   body.land #pTag { top: 40%; }
   body.rot #ov .card { max-height: calc(var(--lh) * .9); }
+  body.land #ov { padding: 8px; }
+  body.land #ov .card { max-width: 380px; padding: 10px 14px; }
+  body.land #ov .card:has(.resG) { max-width: 780px; }
+  body.land .resG { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: center; }
+  body.land .resG .res { font-size: 28px; } body.land .resG table { font-size: 12px; } body.land .resG td, body.land .resG th { padding: 3px 2px; }
+  body.land .resR h3 { margin: 0 !important; } body.land .resR .stamp { font-size: 17px !important; margin: 4px 0; border-width: 3px; }
+  body.land .resR .coach { margin: 2px 0; } body.land .resR .coach canvas { width: 48px; height: 54px; } body.land .resR .bubble { font-size: 13px; padding: 6px 10px; }
+  body.land #ov .card .btn { padding-top: 9px; padding-bottom: 9px; }
+  body.land #ov .card h3 { margin: 4px 0; }
+  body.land #ov .card:has(#spdChips) { max-width: 600px; }
+  body.land #ov .card:has(#spdChips) > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px !important; }
+  body.land #ov .card:has(#spdChips) .btn { font-size: 15px; }
   .bJoy { position: absolute; left: 3%; bottom: 7%; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #ffffff10 0 55%, #ffffff22 56% 100%); border: 2px solid #ffffff55; touch-action: none; }
   .bJoy::before, .bJoy::after { content: ''; position: absolute; background: #ffffff30; } .bJoy::before { left: 50%; top: 14%; bottom: 14%; width: 2px; margin-left: -1px; } .bJoy::after { top: 50%; left: 14%; right: 14%; height: 2px; margin-top: -1px; }
   .bJoy i { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff9, #ffd24a77 60%, #c8901a66); border: 2px solid #ffffffaa; box-shadow: 0 2px 8px #0005; pointer-events: none; }
@@ -1400,7 +1412,7 @@ async function finishGame() {
     [[G.weHome ? G.opp.name : t.name, G.weHome ? 'opp' : 'me'], [G.weHome ? t.name : G.opp.name, G.weHome ? 'me' : 'opp']].map(([nm, k]) => `<tr class="${k === 'me' ? 'me' : ''}"><td style="text-align:left;white-space:nowrap">${nm.split(' ')[1]}</td>${Array.from({ length: n }, (_, i) => `<td>${G.lines[k][i] ?? (i < G.inning ? 0 : '')}</td>`).join('')}<td><b style="color:var(--acc);font-weight:400">${G.score[k]}</b></td></tr>`).join('') + '</table>';
   const mine = p.role === 'bat' ? `${L.ab}타수 ${L.h}안타${L.hr ? ` ${L.hr}홈런` : ''}${L.rbi ? ` ${L.rbi}타점` : ''}${L.bb ? ` ${L.bb}볼넷` : ''}${L.k ? ` ${L.k}삼진` : ''}`
     : note || `${ipStr(L.ip3)}이닝 ${L.ra}실점 ${L.ka}탈삼진 ${L.bba}볼넷 · 투구수 ${G.pc}${L.w ? ' · 🏆 승리투수' : L.l ? ' · 패전' : ''}${L.sv ? ' · 🔒 세이브' : ''}${L.hld ? ' · 🛡️ 홀드' : ''}${L.bs ? ' · 블론세이브' : ''}`;
-  await overlay(`<div class="res">${win ? '🎉 승리!' : me === op ? '무승부' : '패배…'}</div><div style="font-size:22px">${me} : ${op}</div>${box}<h3 style="margin-top:12px">${p.name} ${mvp ? '<span class="badge">⭐ 오늘의 MVP</span>' : ''}</h3><div>${mine}</div><div class="sub" style="margin-top:6px">성장 포인트 +${sp}${xpTxt ? ' ·' + xpTxt : ''} · 체력 ${p.energy}</div><div style="margin-top:4px;color:var(--acc)">${coinTxt(coinG)} 획득!</div>${misOk == null ? '' : `<div class="stamp ${misOk ? 'ok' : 'no'}" style="font-size:22px">${misOk ? `MISSION CLEAR! +${md[2]}P` : 'MISSION FAILED'}</div>`}` + coachHTML(misOk === false || (!win && !mvp) ? pick(BAD_LINES) : pick(GOOD_LINES)), [['홈으로', 'go']], drawCoaches);
+  await overlay(`<div class="resG"><div class="resL"><div class="res">${win ? '🎉 승리!' : me === op ? '무승부' : '패배…'}</div><div style="font-size:22px">${me} : ${op}</div>${box}</div><div class="resR"><h3 style="margin-top:12px">${p.name} ${mvp ? '<span class="badge">⭐ 오늘의 MVP</span>' : ''}</h3><div>${mine}</div><div class="sub" style="margin-top:6px">성장 포인트 +${sp}${xpTxt ? ' ·' + xpTxt : ''} · 체력 ${p.energy}</div><div style="margin-top:4px;color:var(--acc)">${coinTxt(coinG)} 획득!</div>${misOk == null ? '' : `<div class="stamp ${misOk ? 'ok' : 'no'}" style="font-size:22px">${misOk ? `MISSION CLEAR! +${md[2]}P` : 'MISSION FAILED'}</div>`}` + coachHTML(misOk === false || (!win && !mvp) ? pick(BAD_LINES) : pick(GOOD_LINES)) + '</div></div>', [['홈으로', 'go']], drawCoaches);
   G = null; show('sHome');
   await maybeEvent(P()); await checkTier(P()); renderHome();
   if (P().season.done) toast('🏁 시즌이 끝났어요! 결과를 확인하세요', 2200);
@@ -1412,8 +1424,8 @@ $('gMenu').onclick = async () => {
   T3.paused = true;
   const canPull = SC.mode === 'pit' && !!pitResolve && SC.st === 'aim' && !G.auto;
   const i = await overlay(`<h3>⏸ 일시정지</h3><div class="sub">${G.inning}회 · ${G.score.me} : ${G.score.opp}</div>
-    <div class="sub" style="margin-top:10px">공 속도</div><div class="chips" style="justify-content:center;margin-top:4px" id="spdChips">${['보통', '빠름', '실전'].map((n, k) => `<button class="chip${((S.opt && S.opt.spd) || 0) === k ? ' on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>`,
-    [['▶ 계속하기', 'go'], ['⏩ 남은 경기 자동 진행', ''], ['🚪 경기 나가기 (기록 안 남음)', 'red'], ...(canPull ? [['🔄 교체 요청 (마운드에서 내려가기)', 'ghost']] : [])], el => el.querySelectorAll('#spdChips [data-k]').forEach(b => b.onclick = () => { S.opt = S.opt || {}; S.opt.spd = +b.dataset.k; save(); el.querySelectorAll('#spdChips .chip').forEach(c => c.classList.toggle('on', c === b)); }));
+    <div class="sub" style="margin-top:10px">공 속도</div><div class="chips" style="justify-content:center;margin-top:4px" id="spdChips">${['보통', '빠름', '실전'].map((n, k) => `<button class="chip${((S.opt && S.opt.spd) || 0) === k ? ' on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>${G.p.role === 'bat' ? `<div class="sub" style="margin-top:8px">왼쪽 스틱 감도</div><div class="chips" style="justify-content:center;margin-top:4px" id="stkChips">${['아주 낮게', '낮게', '보통', '높게', '아주 높게'].map((n, k) => `<button class="chip${((S.opt && S.opt.stick != null) ? S.opt.stick : 2) === k ? ' on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>` : ''}`,
+    [['▶ 계속하기', 'go'], ['⏩ 남은 경기 자동 진행', ''], ['🚪 경기 나가기 (기록 안 남음)', 'red'], ...(canPull ? [['🔄 교체 요청 (마운드에서 내려가기)', 'ghost']] : [])], el => { el.querySelectorAll('#spdChips [data-k]').forEach(b => b.onclick = () => { S.opt = S.opt || {}; S.opt.spd = +b.dataset.k; save(); el.querySelectorAll('#spdChips .chip').forEach(c => c.classList.toggle('on', c === b)); }); el.querySelectorAll('#stkChips [data-k]').forEach(b => b.onclick = () => { S.opt = S.opt || {}; S.opt.stick = +b.dataset.k; save(); el.querySelectorAll('#stkChips .chip').forEach(c => c.classList.toggle('on', c === b)); if (SC.showK) SC.showK(); }); });
   T3.paused = false;
   if (i === 1) { G.auto = true; FAST = true; resolvePending(); }
   if (i === 3) { if (await overlay('<h3>마운드에서 내려갈까요?</h3><div class="sub">남은 이닝은 불펜이 던져요</div>', [['계속 던지기', 'ghost'], ['교체', 'red']]) === 1) { G.pc = Math.max(G.pc, G.stam); autoPA(); } }
@@ -1468,13 +1480,16 @@ function nextBatPitch() {
 }
 function pickPitchType(ar, cnt) { if (cnt.b >= 3 || ar.length === 1) return 'FB'; const w = ar.map(k => k === 'FB' ? (cnt.s === 2 ? 1.4 : 2.2) : 1 + (cnt.s === 2 ? .6 : 0)); let r = R() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < ar.length; i++) if ((r -= w[i]) < 0) return ar[i]; return 'FB'; }
 // left: stick (stick position = cursor position in the zone) · right: swing — usable at the same time
+const STICK_SENS = [.55, .75, 1, 1.25, 1.5];
 function batControls() {
   $('panel').innerHTML = `<div class="bJoy" id="bJoy"><i id="bJoyK"></i></div><button class="bSw" id="swBtn">🏏<br>SWING</button>`;
   const J = $('bJoy'), K = $('bJoyK'), sw = $('swBtn');
   const span = () => ({ hx: (ZN.x1 - ZN.x0) / 2 + .17, hy: (ZN.y1 - ZN.y0) / 2 + .17, cx: (ZN.x0 + ZN.x1) / 2, cy: (ZN.y0 + ZN.y1) / 2 });
-  const showK = () => { const z = span(), R = J.offsetWidth / 2 - 14, nx = clamp((SC.cur.x - z.cx) / z.hx, -1, 1), ny = clamp(-(SC.cur.y - z.cy) / z.hy, -1, 1); K.style.transform = `translate(${nx * R}px,${ny * R}px)`; };
+  // sensitivity: response curve on stick distance (low = fine control near the centre, edges still reachable)
+  const sens = () => STICK_SENS[(S.opt && S.opt.stick != null) ? S.opt.stick : 2];
+  const showK = () => { const z = span(), R = J.offsetWidth / 2 - 14, nx = (SC.cur.x - z.cx) / z.hx, ny = -(SC.cur.y - z.cy) / z.hy, ro = Math.hypot(nx, ny); const r = ro > 1e-4 ? Math.min(1, Math.pow(ro, sens())) / ro : 0; K.style.transform = `translate(${nx * r * R}px,${ny * r * R}px)`; };
   let jid = null;
-  const jmove = e => { const q = locXY(e, J), R = J.offsetWidth / 2 - 14; let dx = q.x - q.w / 2, dy = q.y - q.h / 2; const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; } const z = span(); moveCur({ x: z.cx + dx / R * z.hx, y: z.cy - dy / R * z.hy }); showK(); };
+  const jmove = e => { const q = locXY(e, J), R = J.offsetWidth / 2 - 14; const dx = q.x - q.w / 2, dy = q.y - q.h / 2, d = Math.hypot(dx, dy); const z = span(); if (d < 1e-3) { moveCur({ x: z.cx, y: z.cy }); showK(); return; } const ro = Math.pow(Math.min(1, d / R), 1 / sens()); moveCur({ x: z.cx + dx / d * ro * z.hx, y: z.cy - dy / d * ro * z.hy }); showK(); };
   J.onpointerdown = e => { e.preventDefault(); jid = e.pointerId; try { J.setPointerCapture(jid); } catch (_) {} J.classList.add('on'); jmove(e); };
   J.onpointermove = e => { if (e.pointerId === jid) jmove(e); };
   J.onpointerup = J.onpointercancel = e => { if (e.pointerId === jid) { jid = null; J.classList.remove('on'); } };
