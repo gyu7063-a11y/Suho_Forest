@@ -805,6 +805,7 @@ const SPRM = {"pit0":{"w":283,"h":640,"fx":0.4545,"fy":1.0},"pit1":{"w":318,"h":
 const SPRI = {};
 for (const k in SPRM) { const im = new Image(); im.decoding = 'async'; im.src = 'img/bb/' + k + '.webp'; SPRI[k] = im; }
 SPRM.bback_nb = SPRM.bback;
+Object.assign(SPRM, {"bgirl0":{"w":357,"h":759,"fx":0.6072,"fy":1.0,"tip":[0.521,0.0158]},"bgirl1":{"w":525,"h":669,"fx":0.2416,"fy":1.0,"tip":[0.9543,0.574],"hand":[0.4286,0.4933]},"bgirl2":{"w":429,"h":669,"fx":0.6014,"fy":1.0}});
 Object.assign(SPRM, {"pitg0":{"w":257,"h":640,"fx":0.47,"fy":1.0049},"pitg1":{"w":299,"h":637,"fx":0.5139,"fy":1.0109},"pitg2":{"w":392,"h":595,"fx":0.6178,"fy":1.0,"ball":[0.1161,0.2221]},"pitg3":{"w":370,"h":571,"fx":0.5483,"fy":1.0055}});
 for (const k in SPRM) if (!SPRI[k] && k !== 'bback_nb') { const im = new Image(); im.decoding = 'async'; im.src = 'img/bb/' + k + '.webp'; SPRI[k] = im; }
 // which colour each illustration was drawn in (the part that becomes the team colour)
@@ -815,7 +816,7 @@ const sprOK = k => { const im = SPRI[k]; return !!(im && im.complete && im.natur
 const TINT = {};
 function hexHSV(hex) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx]; }
 function sprTinted(k, col) {
-  const im = SPRI[k]; if (!sprOK(k) || !col) return im;
+  const im = SPRI[k]; if (!sprOK(k) || !col || k.startsWith('bgirl')) return im; // her hair shares the uniform colour → keep as drawn
   const key = k + col; if (TINT[key] !== undefined) return TINT[key] || im;
   try {
     const [ht, st, vt] = hexHSV(col);
@@ -866,7 +867,25 @@ function drawBatSpr(c, hx, hy, ang, L, fade, T) {
   c.fillStyle = '#a8682a'; c.beginPath(); c.ellipse(k0, 0, r0 * 1.7, r0 * 1.9, 0, 0, 7); c.fill(); c.stroke();
   c.restore();
 }
-function drawBatterSpr(c, x, y, H, kk, load, t, flip, col) {
+// batter drawn as 3 key frames (stance → contact → finish)
+function drawBatterFrames(c, x, y, H, kk, load, t, flip, set) {
+  if (![0, 1, 2].every(i => sprOK(set + i))) return false;
+  const f = kk <= 0 ? 0 : kk < .62 ? 1 : 2, key = set + f, m = SPRM[key], h = H * m.h / SPRM[set + '0'].h, sg = flip ? -1 : 1;
+  const w0 = H * SPRM[set + '0'].w / SPRM[set + '0'].h;
+  c.fillStyle = 'rgba(0,0,0,.26)'; c.beginPath(); c.ellipse(x, y, w0 * .42, Math.max(2, H * .035), 0, 0, 7); c.fill();
+  const lean = f === 0 ? -load * .018 * H + Math.sin(t * 3.1) * .004 * H * (1 - load) : 0, pop = f && kk < .62 ? 1 + Math.max(0, .03 - kk * .1) : 1;
+  c.save(); c.translate(x + sg * lean, y); c.scale(pop, 2 - pop); sprBlit(c, key, SPRI[key], 0, 0, h, flip); c.restore();
+  if (f === 1 && kk < .5) { // swing streak from the cocked bat down through the zone
+    const m0 = SPRM[set + '0'], m1 = SPRM[set + '1'], w1 = h * m1.w / m1.h;
+    const a = [x + sg * (m0.tip[0] - m0.fx) * w0, y + (m0.tip[1] - m0.fy) * H], b = [x + sg * (m1.tip[0] - m1.fx) * w1, y + (m1.tip[1] - m1.fy) * h], hd = [x + sg * (m1.hand[0] - m1.fx) * w1, y + (m1.hand[1] - m1.fy) * h];
+    c.save(); c.lineCap = 'round'; c.globalAlpha = .7 * (1 - kk / .5);
+    for (const [lw, col] of [[H * .07, 'rgba(255,255,255,.35)'], [H * .03, 'rgba(255,255,255,.95)']]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(hd[0] - sg * H * .12, hd[1] - H * .3, b[0], b[1]); c.stroke(); }
+    c.restore();
+  }
+  return true;
+}
+function drawBatterSpr(c, x, y, H, kk, load, t, flip, col, set) {
+  if (set && set !== 'bback') return drawBatterFrames(c, x, y, H * 1.04, kk, load, t, flip, set);
   if (!sprOK('bback') || !sprOK('bback_nb')) return false;
   const m = SPRM.bback, w = H * m.w / m.h, sg = flip ? -1 : 1;
   // body motion: rock back on the load, turn toward the pitcher through the swing
@@ -2335,7 +2354,7 @@ function make2D() {
       const wB = Hb * SPRM.bback.w / SPRM.bback.h, exL = (left ? SPRM.bback.fx : 1 - SPRM.bback.fx) * wB, exR = (left ? 1 - SPRM.bback.fx : SPRM.bback.fx) * wB;
       const bxS = clamp(left ? ft[0] - Math.min(.9 * ft[2], BW * .32) : ft[0] + Math.min(.9 * ft[2], BW * .32), exL + 2, BW - exR - 2);
       if (BF.me && G.p && (lookOf(G.p).aura !== 'u_none' || BF.tier >= 2)) { g.save(); g.translate(bxS, ft[1]); g.scale(Hb / 165, Hb / 165); drawAura(g, BF.look.aura, BF.tier || 0, BF.cap, time, 0); g.restore(); }
-      if (!drawBatterSpr(g, bxS, ft[1], Hb, kk, ld, time, !left, BF.cap)) drawFig(BF, bx, ft[1], s, 'bat', { facing: 'back', helmet: true, swing: sw, load: ld });
+      if (!drawBatterSpr(g, bxS, ft[1], Hb, kk, ld, time, !left, BF.cap, (BF.num || 0) % 2 && left ? 'bgirl' : 'bback')) drawFig(BF, bx, ft[1], s, 'bat', { facing: 'back', helmet: true, swing: sw, load: ld });
       if (figs.batter.me && G.p && lookOf(G.p).pet !== 'p_none') drawPet(g, left ? bxS - wB * .62 : bxS + wB * .62, ft[1] + 4, Hb / 200, lookOf(G.p).pet, time);
     }
     // contact flash
