@@ -112,8 +112,8 @@
   body.land #sHome > .card:nth-child(3) { grid-column: 1; grid-row: 4 / 6; padding: 8px 12px; }
   body.land #sHome > #hToday { grid-column: 2; grid-row: 2; padding: 8px 12px; }
   body.land #sHome > #hPlay { grid-column: 2; grid-row: 3; align-self: start; padding: 10px; }
-  body.land #sHome > .grid2 { grid-column: 2; grid-row: 4 / 6; align-content: start; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  body.land #sHome > .grid2 .btn { padding: 9px 4px; font-size: 14px; grid-column: auto !important; }
+  body.land #sHome > .grid2 { grid-column: 2; grid-row: 4 / 6; align-content: start; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
+  body.land #sHome > .grid2 .btn { padding: 7px 2px; font-size: 13px; grid-column: auto !important; line-height: 1.2; min-height: 44px; }
   body.land .pcard canvas { width: 84px; height: 100px; }
   body.land #sHome .ovr { font-size: 40px; line-height: 1; }
   body.land #sHome > .card, body.land #sHome > .btn, body.land #sHome > .grid2 { margin: 0; }
@@ -152,6 +152,32 @@
   .bSw { position: absolute; right: 3%; bottom: 7%; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffffff55, #ff8a3a55 55%, #d0502055); border: 3px solid #ffffffaa; font-size: 21px; color: #fff; text-shadow: 0 2px 3px #000a; touch-action: none; box-shadow: 0 3px 10px #0004; padding: 0; line-height: 1.1; }
   .bSw.on { transform: scale(.92); background: radial-gradient(circle at 40% 35%, #ffffff88, #ff8a3a99 55%, #d05020aa); }
   @media (max-height: 360px) { .bJoy { width: 124px; height: 124px; } .bJoy i { width: 52px; height: 52px; margin: -26px 0 0 -26px; } .bSw { width: 108px; height: 108px; font-size: 18px; } }
+  /* fun layer: hit info, cut-ins, achievements, roulette */
+  #hInfo { position: absolute; left: 50%; top: 15%; transform: translateX(-50%); background: rgba(5,10,25,.78); border: 2px solid #ffd24a; border-radius: 12px; padding: 4px 14px; font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 3; }
+  #hInfo.on { opacity: 1; } #hInfo b { color: #ffd24a; font-size: 20px; font-weight: 400; }
+  #cutIn { position: absolute; left: 0; right: 0; top: 36%; height: 64px; pointer-events: none; z-index: 3; display: none; overflow: hidden; }
+  #cutIn.on { display: block; }
+  #cutIn .bd { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--cc, #ff5a3a) 18%, var(--cc, #ff5a3a) 82%, transparent); opacity: .88; transform: skewY(-3deg); animation: ciBand 1.6s ease both; }
+  #cutIn .tx { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font-size: 34px; line-height: 1; transform: translateY(-62%); text-shadow: 0 3px 0 #0008, 0 0 12px #0008; animation: ciText 1.6s ease both; white-space: nowrap; }
+  #cutIn .tx small { display: block; font-size: 13px; margin-top: 3px; }
+  @keyframes ciBand { 0% { transform: skewY(-3deg) scaleX(0); } 15%, 80% { transform: skewY(-3deg) scaleX(1); } 100% { transform: skewY(-3deg) scaleX(1); opacity: 0; } }
+  @keyframes ciText { 0% { transform: translate(120%, -62%); } 18% { transform: translate(-3%, -62%); } 25%, 78% { transform: translate(0, -62%); } 100% { transform: translate(-120%, -62%); } }
+  .achL { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; text-align: left; margin-top: 8px; }
+  .ach { display: flex; gap: 8px; align-items: center; background: #0c1a3a66; border: 1px solid #ffffff22; border-radius: 10px; padding: 6px 8px; font-size: 13px; }
+  .ach .ic { font-size: 22px; filter: grayscale(1); opacity: .45; } .ach.on .ic { filter: none; opacity: 1; } .ach.on { border-color: #ffd24a88; background: #ffd24a1a; }
+  .ach small { display: block; color: var(--sub); font-size: 11px; } .ach .rw { margin-left: auto; color: var(--acc); font-size: 12px; white-space: nowrap; }
+  .achNew { background: #ffd24a22; border: 1px solid #ffd24a; border-radius: 10px; padding: 4px 8px; margin-top: 6px; font-size: 13px; color: #ffe680; }
+  .wheelW { position: relative; width: 230px; height: 230px; margin: 10px auto 4px; }
+  .wheel { position: absolute; inset: 0; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 0 #0d2a6a, 0 0 0 3px #ffd24a; transition: transform 3.6s cubic-bezier(.12,.72,.12,1); }
+  .wheel span { position: absolute; left: 50%; top: 50%; width: 0; height: 0; font-size: 13px; }
+  .wheel span b { position: absolute; left: -32px; top: -92px; width: 64px; text-align: center; font-weight: 400; text-shadow: 0 1px 2px #000a; line-height: 1.1; }
+  .wheelW::after { content: ''; position: absolute; left: 50%; top: -12px; margin-left: -12px; border: 12px solid transparent; border-top: 20px solid #ff4a4a; filter: drop-shadow(0 2px 0 #0006); }
+  .wheelW i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #ffd24a); border: 3px solid #b07a00; display: grid; place-items: center; font-style: normal; font-size: 20px; }
+  .pulse { animation: pulse 1.6s ease-in-out infinite; } @keyframes pulse { 50% { box-shadow: 0 0 0 4px #ffd24a88, 0 4px 0 #0d2a6a; } }
+  body.land #ov .card:has(.achL) { max-width: 760px; }
+  body.land #ov .card:has(.whG) { max-width: 560px; } body.land .whG { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; }
+  body.land .whG .wheelW { width: 210px; height: 210px; margin: 12px 0 0; } body.land .whG .wheel span b { top: -84px; }
+  body.land #hCoin { display: none; } body.land .achL { grid-template-columns: 1fr 1fr 1fr; }
   #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; image-rendering: pixelated; }
   .dia { position: absolute; left: 6px; top: 6px; width: 42px; height: 38px; pointer-events: none; }
   .dia i { position: absolute; width: 13px; height: 13px; transform: rotate(45deg); background: #f4f4f4; border: 2px solid #2a3a5e; box-shadow: 0 1px 0 #0006; }
@@ -264,6 +290,8 @@
       <button class="btn" id="hRec">📊 기록 · 순위</button>
       <button class="btn shopBtn" id="hShop" style="grid-column:1 / -1">🛍️ 꾸미기 · 상점 <span id="hCoin" class="sub"></span></button>
       <button class="btn" id="hMis" style="grid-column:1 / -1">🎯 미션 챌린지 <span id="hMisN" class="sub"></span></button>
+      <button class="btn" id="hAch">🏆 업적 <span id="hAchN" class="sub"></span></button>
+      <button class="btn" id="hDaily">🎁 출석 룰렛</button>
     </div>
   </section>
 
@@ -328,7 +356,7 @@
     <div id="stage"><canvas id="cv"></canvas>
       <div class="dia"><i id="b2" style="left:14px;top:1px"></i><i id="b3" style="left:2px;top:13px"></i><i id="b1" style="left:26px;top:13px"></i><b></b></div>
       <div class="ip com" id="comP"></div><div class="ip ply" id="plyP"></div>
-      <div id="pTag"></div><div id="bigT"></div></div>
+      <div id="pTag"></div><div id="bigT"></div><div id="hInfo"></div><div id="cutIn"><div class="bd"></div><div class="tx"></div></div></div>
     <div id="log"></div>
     <div id="panel"></div>
   </section>
@@ -962,6 +990,8 @@ function renderHome() {
   }
   $('hRest').disabled = s.done;
   { p.mis = p.mis || {}; const n = MCH[p.role].filter(m => p.mis[m.id]).length; $('hMisN').textContent = `${n} / ${MCH[p.role].length} 클리어`; }
+  try { const al = achOf(p), an = al.filter(x => (p.ach || {})[x.id]).length; $('hAchN').textContent = `${an}/${al.length}`; const dr = dailyReady(p); $('hDaily').classList.toggle('pulse', dr); $('hDaily').innerHTML = dr ? '🎁 출석 룰렛 <span class="sub">오늘 1회</span>' : '🎁 출석 룰렛 <span class="sub">내일 또!</span>'; } catch (_) {}
+  if (p.role === 'bat' && (p.hitStreak || 0) >= 2 && !s.done) $('hToday').innerHTML += `<div class="sub" style="margin-top:4px">📈 <b style="color:var(--acc);font-weight:400">${p.hitStreak}경기 연속 안타</b> 진행 중!</div>`;
 }
 const avg = s => s.ab ? (s.h / s.ab).toFixed(3).replace(/^0/, '') : '.000';
 const era = s => s.ip3 ? (s.ra * 27 / s.ip3).toFixed(2) : '0.00';
@@ -1372,7 +1402,12 @@ async function halfInning() {
     if (r.runs && !mine && !userPit) sfx[us ? 'ok' : 'bad']();
     await wait(mine || userPit ? 700 : 420);
     if (G.abort) return;
-    if (G.half === 'bot' && G.inning >= 9 && homeLead() > 0) { G.over = true; log('🎉 끝내기!'); await wait(900); return; }
+    if (G.half === 'bot' && G.inning >= 9 && homeLead() > 0) {
+      G.over = true; log('🎉 끝내기!');
+      if (us) { if (mine) { G.walkoffMe = true; G.bonusCoin = (G.bonusCoin || 0) + 50; } if (!G.auto) { T3.fireworks(); sfx.hr(); setTimeout(sfx.cheer, 300); showBig(mine ? '🎆 끝내기의 주인공!' : '🎆 끝내기 승리!', '#ffd24a', 2200); } await wait(2300); }
+      else await wait(900);
+      return;
+    }
     if (p.role === 'pit' && G.pIn && !us && G.outs < 3 && (G.pc >= G.stam || G.line.ra >= (p.prole === 'SP' ? 7 : 4))) await pitcherExit(G.line.ra >= (p.prole === 'SP' ? 7 : 4) ? '감독이 마운드에 올라왔어요… 교체!' : '투구 수가 많아 교체됐어요');
   }
   if (p.role === 'pit' && G.pIn && !us) {
@@ -1386,14 +1421,109 @@ function bookBat(o, runs) {
   if (o !== 'BB') L.ab++; if (o === 'BB') L.bb++; if (o === 'K') L.k++;
   if (['1B', '2B', '3B', 'HR'].includes(o)) L.h++; if (o === '2B') L.d2++; if (o === '3B') L.d3++; if (o === 'HR') { L.hr++; L.r++; }
   L.rbi += runs;
+  if (o === 'HR' && runs >= 4) G.gs = true;
+  if (G.chanceNow && runs > 0 && o !== 'BB') { G.clutch = (G.clutch || 0) + 1; G.p.clutchN = (G.p.clutchN || 0) + 1; G.bonusCoin = (G.bonusCoin || 0) + 20; if (!G.auto) toast(`⚡ 클러치 적시타! ${coinTxt(20)}`, 1500); }
+  G.chanceNow = false;
 }
-function bookPit(o, runs, outs) { const L = G.line; L.ip3 += outs; L.ra += runs; if (['1B', '2B', '3B', 'HR'].includes(o)) L.ha++; if (o === 'BB') L.bba++; if (o === 'K') L.ka++; }
+function bookPit(o, runs, outs) { const L = G.line; L.ip3 += outs; L.ra += runs; if (['1B', '2B', '3B', 'HR'].includes(o)) L.ha++; if (o === 'BB') L.bba++; if (o === 'K') L.ka++;
+  G.kRow = o === 'K' ? (G.kRow || 0) + 1 : 0;
+  if (G.kRow === 3) { G.kShow = true; G.bonusCoin = (G.bonusCoin || 0) + 20; cutIn('🌪️ 삼진쇼!', `3타자 연속 탈삼진 · ${coinTxt(20)}`, '#a05af0'); }
+  if (G.crisis && outs && G.outs >= 3 && !runs) { G.bonusCoin = (G.bonusCoin || 0) + 15; cutIn('🧱 위기 탈출!', coinTxt(15), '#2a8af0'); }
+  G.crisis = false; }
 async function pitcherExit(msg) {
   G.pIn = false; G.pDone = true; G.exitDiff = myDiff(); T3.setIdle(); $('panel').innerHTML = '';
   if (G.auto) return;
   await overlay(`<div style="font-size:40px">🧢</div><h3>${msg}</h3><div class="sub">${ipStr(G.line.ip3)}이닝 · ${G.line.ra}실점 · ${G.line.ka}탈삼진 · 투구수 ${G.pc}</div><div class="sub" style="margin-top:4px">남은 경기는 불펜이 이어 던져요</div>`, [['계속 보기', 'go']]);
   G.preFast = true;
 }
+
+// ================== FUN LAYER: cut-ins · hit info · streaks · achievements · daily roulette ==================
+function cutIn(text, sub, col) {
+  if (!G || G.auto || FAST) return false;
+  const c = $('cutIn'); c.style.setProperty('--cc', col || '#ff5a3a'); c.querySelector('.tx').innerHTML = text + (sub ? `<small>${sub}</small>` : '');
+  c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); clearTimeout(c._t); c._t = setTimeout(() => c.classList.remove('on'), 1650);
+  return true;
+}
+function hitInfo(res) {
+  const e = $('hInfo'); if (!res) { e.classList.remove('on'); return; }
+  const kmh = Math.round(res.ev), d = Math.round(res.dist);
+  e.innerHTML = `타구속도 <b>${kmh}</b>km${res.la > 8 ? ` · 비거리 <b>${d}</b>m` : ''}${kmh >= 165 ? ' 🔥' : ''}`; e.classList.add('on');
+}
+const ACH = [
+  // batter
+  { id: 'b_h1', r: 'bat', ic: '🏏', n: '첫 안타', d: '프로 첫 안타', c: 30, t: (p, x) => p.career.h >= 1 },
+  { id: 'b_hr1', r: 'bat', ic: '💥', n: '첫 홈런', d: '프로 첫 홈런', c: 60, t: (p, x) => p.career.hr >= 1 },
+  { id: 'b_3h', r: 'bat', ic: '🔥', n: '맹타', d: '한 경기 3안타', c: 80, t: (p, x) => x.L.h >= 3 },
+  { id: 'b_2hr', r: 'bat', ic: '🚀', n: '멀티 홈런', d: '한 경기 홈런 2개', c: 150, t: (p, x) => x.L.hr >= 2 },
+  { id: 'b_gs', r: 'bat', ic: '💎', n: '그랜드 슬램', d: '만루 홈런', c: 200, t: (p, x) => x.G.gs },
+  { id: 'b_wo', r: 'bat', ic: '🎆', n: '끝내기의 주인공', d: '내 타석에서 끝내기', c: 200, t: (p, x) => x.G.walkoffMe },
+  { id: 'b_cyc', r: 'bat', ic: '🚲', n: '사이클링 히트', d: '한 경기 단타·2루타·3루타·홈런', c: 500, t: (p, x) => x.L.h - x.L.d2 - x.L.d3 - x.L.hr >= 1 && x.L.d2 && x.L.d3 && x.L.hr },
+  { id: 'b_far', r: 'bat', ic: '🌙', n: '장외 홈런', d: '비거리 130m 이상 홈런', c: 150, t: (p, x) => (x.G.maxHR || 0) >= 130 },
+  { id: 'b_cl', r: 'bat', ic: '⚡', n: '찬스에 강한 타자', d: '클러치 적시타 통산 10번', c: 150, t: (p, x) => (p.clutchN || 0) >= 10 },
+  { id: 'b_st5', r: 'bat', ic: '📈', n: '연속 안타 5', d: '5경기 연속 안타', c: 100, t: (p, x) => (p.hitStreak || 0) >= 5 },
+  { id: 'b_st10', r: 'bat', ic: '🏅', n: '연속 안타 10', d: '10경기 연속 안타', c: 300, t: (p, x) => (p.hitStreak || 0) >= 10 },
+  { id: 'b_hr10', r: 'bat', ic: '🎯', n: '홈런 타자', d: '통산 홈런 10개', c: 150, t: (p, x) => p.career.hr >= 10 },
+  { id: 'b_hr30', r: 'bat', ic: '👑', n: '거포', d: '통산 홈런 30개', c: 400, t: (p, x) => p.career.hr >= 30 },
+  { id: 'b_h100', r: 'bat', ic: '💯', n: '100안타', d: '통산 100안타', c: 300, t: (p, x) => p.career.h >= 100 },
+  // pitcher
+  { id: 'p_k1', r: 'pit', ic: '⚾', n: '첫 탈삼진', d: '프로 첫 삼진', c: 30, t: (p, x) => (p.career.ka || 0) >= 1 },
+  { id: 'p_w1', r: 'pit', ic: '🏆', n: '첫 승리', d: '프로 첫 승', c: 80, t: (p, x) => (p.career.w || 0) >= 1 },
+  { id: 'p_sv1', r: 'pit', ic: '🔒', n: '첫 세이브', d: '프로 첫 세이브', c: 80, t: (p, x) => (p.career.sv || 0) >= 1 },
+  { id: 'p_ks', r: 'pit', ic: '🌪️', n: '삼진쇼', d: '3타자 연속 탈삼진', c: 60, t: (p, x) => x.G.kShow },
+  { id: 'p_qs', r: 'pit', ic: '✅', n: '퀄리티 스타트', d: '6이닝 이상 3실점 이하', c: 60, t: (p, x) => x.L.ip3 >= 18 && x.L.ra <= 3 },
+  { id: 'p_nb', r: 'pit', ic: '🎯', n: '칼제구', d: '5이닝 이상 볼넷 0개', c: 100, t: (p, x) => x.L.ip3 >= 15 && !x.L.bba },
+  { id: 'p_k10', r: 'pit', ic: '🔥', n: '닥터 K', d: '한 경기 10탈삼진', c: 200, t: (p, x) => x.L.ka >= 10 },
+  { id: 'p_sho', r: 'pit', ic: '🧱', n: '완봉승', d: '9이닝 무실점', c: 400, t: (p, x) => x.L.ip3 >= 27 && x.L.ra === 0 },
+  { id: 'p_w10', r: 'pit', ic: '👑', n: '10승 투수', d: '통산 10승', c: 300, t: (p, x) => (p.career.w || 0) >= 10 },
+  // both
+  { id: 'a_mvp', r: '', ic: '⭐', n: '스타 탄생', d: '오늘의 MVP 5번', c: 200, t: (p, x) => (p.mvpN || 0) >= 5 },
+  { id: 'a_dly', r: '', ic: '🎁', n: '개근상', d: '출석 룰렛 7번', c: 100, t: (p, x) => (p.dailyN || 0) >= 7 },
+];
+const achOf = p => ACH.filter(a => !a.r || a.r === p.role);
+function checkAch(p, x) {
+  p.ach = p.ach || {}; const got = [];
+  for (const a of achOf(p)) if (!p.ach[a.id]) { let ok = false; try { ok = !!a.t(p, x); } catch (_) {} if (ok) { p.ach[a.id] = Date.now(); p.coin = (p.coin || 0) + a.c; got.push(a); } }
+  return got;
+}
+function showAch() {
+  const p = P(); p.ach = p.ach || {}; const L = achOf(p), n = L.filter(a => p.ach[a.id]).length;
+  overlay(`<h3>🏆 업적 <span class="sub">${n} / ${L.length}</span></h3><div class="sub">달성하면 코인 보상! 타자·투수별 업적이 달라요</div>
+    <div class="achL">${L.map(a => `<div class="ach${p.ach[a.id] ? ' on' : ''}"><span class="ic">${a.ic}</span><div>${a.n}<small>${a.d}</small></div><span class="rw">${p.ach[a.id] ? '✔' : '🪙' + a.c}</span></div>`).join('')}</div>`, [['닫기', 'go']]);
+}
+// ---- daily roulette (once per real day) ----
+const WHEEL = [['🪙 30', 30, 28, '#4a90f0'], ['🪙 50', 50, 24, '#ff8a3a'], ['⚡ 체력 +30', 'en', 12, '#4ac06a'], ['🪙 100', 100, 14, '#a05af0'], ['📈 성장 +2', 'sp', 9, '#e8505a'], ['🪙 200', 200, 6, '#2ab0c0'], ['🎁 아이템', 'item', 5, '#ff5a9a'], ['💰 500', 500, 2, '#d4a017']];
+const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function dailyReady(p) { return p.dailyKey !== dayKey(); }
+async function dailySpin() {
+  const p = P(); if (!p) return;
+  if (!dailyReady(p)) { toast('오늘은 이미 돌렸어요! 내일 또 만나요 🎁'); return; }
+  const n = WHEEL.length, seg = 360 / n;
+  let r = R() * WHEEL.reduce((a, w) => a + w[2], 0), k = 0; for (; k < n - 1; k++) if ((r -= WHEEL[k][2]) < 0) break;
+  const grad = WHEEL.map((w, i) => `${w[3]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',');
+  const labels = WHEEL.map((w, i) => `<span style="transform:rotate(${i * seg + seg / 2}deg)"><b>${w[0].replace(' ', '<br>')}</b></span>`).join('');
+  await overlay(`<h3>🎁 오늘의 출석 룰렛</h3><div class="sub">하루 한 번! 무엇이 나올까요?</div>
+    <div class="whG"><div class="wheelW"><div class="wheel" id="whl" style="background:conic-gradient(${grad})">${labels}</div><i>⚾</i></div>
+    <div class="whC"><button class="btn go big" id="whGo" style="width:100%">돌리기!</button><div id="whRes" style="min-height:26px;margin-top:6px;font-size:18px;color:var(--acc)"></div></div></div>`,
+    [['받기', 'go']], el => {
+      const close = el.querySelector('[data-i]') || null; el.lastElementChild.style.display = 'none';
+      el.querySelector('#whGo').onclick = () => {
+        el.querySelector('#whGo').disabled = true; el.querySelector('#whGo').style.opacity = .5; sfx.ok();
+        p.dailyKey = dayKey(); p.dailyN = (p.dailyN || 0) + 1;
+        const w = WHEEL[k]; let txt = '';
+        if (typeof w[1] === 'number') { p.coin = (p.coin || 0) + w[1]; txt = `${coinTxt(w[1])} 획득!`; }
+        else if (w[1] === 'en') { p.energy = Math.min(100, p.energy + 30); txt = '⚡ 체력 +30!'; }
+        else if (w[1] === 'sp') { p.sp += 2; txt = '📈 성장 포인트 +2!'; }
+        else { const pool = ITEMS.filter(it => it.p && !it.tier && !p.owned[it.id] && it.p <= 900); if (pool.length) { const it = pick(pool); p.owned[it.id] = 1; txt = `🎁 ${it.n} 획득! (상점에서 착용)`; } else { p.coin += 300; txt = `${coinTxt(300)} 획득!`; } }
+        const got = checkAch(p, { L: blankStats(), G: {} }); save();
+        el.querySelector('#whl').style.transform = `rotate(${360 * 6 - (k * seg + seg / 2) + (R() - .5) * seg * .6}deg)`;
+        setTimeout(() => { el.querySelector('#whRes').innerHTML = txt + (got.length ? `<div class="achNew">🏆 업적 달성: ${got.map(a => a.n).join(', ')}</div>` : ''); sfx.hr(); el.lastElementChild.style.display = ''; }, 3700);
+      };
+    });
+  renderHome();
+}
+$('hAch').onclick = showAch;
+$('hDaily').onclick = dailySpin;
+
 async function finishGame() {
   const p = G.p, L = G.line, me = G.score.me, op = G.score.opp, win = me > op;
   T3.stop();
@@ -1427,14 +1557,18 @@ async function finishGame() {
   let misOk = null; const md = G.misDef; if (md && (p.role === 'bat' || L.g)) { misOk = !!md[1](L, win); if (misOk) p.sp += md[2]; }
   endDay(p); save();
   const mvp = p.role === 'bat' ? (L.hr >= 2 || L.h >= 3 || L.rbi >= 4) : (L.ip3 >= 21 && L.ra <= 1) || L.ka >= 10 || L.sv;
-  const coinG = coinsForGame(p, L, win, mvp, misOk); p.coin = (p.coin || 0) + coinG; save();
+  if (p.role === 'bat' && L.ab + L.bb > 0) { if (L.h > 0) p.hitStreak = (p.hitStreak || 0) + 1; else p.hitStreak = 0; p.maxStreak = Math.max(p.maxStreak || 0, p.hitStreak || 0); }
+  if (mvp) p.mvpN = (p.mvpN || 0) + 1;
+  const coinG = coinsForGame(p, L, win, mvp, misOk) + (G.bonusCoin || 0); p.coin = (p.coin || 0) + coinG;
+  const newAch = checkAch(p, { L, G, win, mvp }); save();
+  const funTxt = [(G.clutch ? `⚡ 클러치 ${G.clutch}번` : ''), (G.walkoffMe ? '🎆 끝내기!' : ''), (p.role === 'bat' && p.hitStreak >= 2 ? `📈 ${p.hitStreak}경기 연속 안타` : '')].filter(Boolean).join(' · ');
   if (win) sfx.hr(); else sfx.bad();
   const t = teamOf(p.team), n = Math.max(9, G.lines.me.length, G.lines.opp.length);
   const box = `<table style="margin-top:6px"><tr><th></th>${Array.from({ length: n }, (_, i) => `<th>${i + 1}</th>`).join('')}<th>R</th></tr>` +
     [[G.weHome ? G.opp.name : t.name, G.weHome ? 'opp' : 'me'], [G.weHome ? t.name : G.opp.name, G.weHome ? 'me' : 'opp']].map(([nm, k]) => `<tr class="${k === 'me' ? 'me' : ''}"><td style="text-align:left;white-space:nowrap">${nm.split(' ')[1]}</td>${Array.from({ length: n }, (_, i) => `<td>${G.lines[k][i] ?? (i < G.inning ? 0 : '')}</td>`).join('')}<td><b style="color:var(--acc);font-weight:400">${G.score[k]}</b></td></tr>`).join('') + '</table>';
   const mine = p.role === 'bat' ? `${L.ab}타수 ${L.h}안타${L.hr ? ` ${L.hr}홈런` : ''}${L.rbi ? ` ${L.rbi}타점` : ''}${L.bb ? ` ${L.bb}볼넷` : ''}${L.k ? ` ${L.k}삼진` : ''}`
     : note || `${ipStr(L.ip3)}이닝 ${L.ra}실점 ${L.ka}탈삼진 ${L.bba}볼넷 · 투구수 ${G.pc}${L.w ? ' · 🏆 승리투수' : L.l ? ' · 패전' : ''}${L.sv ? ' · 🔒 세이브' : ''}${L.hld ? ' · 🛡️ 홀드' : ''}${L.bs ? ' · 블론세이브' : ''}`;
-  await overlay(`<div class="resG"><div class="resL"><div class="res">${win ? '🎉 승리!' : me === op ? '무승부' : '패배…'}</div><div style="font-size:22px">${me} : ${op}</div>${box}</div><div class="resR"><h3 style="margin-top:12px">${p.name} ${mvp ? '<span class="badge">⭐ 오늘의 MVP</span>' : ''}</h3><div>${mine}</div><div class="sub" style="margin-top:6px">성장 포인트 +${sp}${xpTxt ? ' ·' + xpTxt : ''} · 체력 ${p.energy}</div><div style="margin-top:4px;color:var(--acc)">${coinTxt(coinG)} 획득!</div>${misOk == null ? '' : `<div class="stamp ${misOk ? 'ok' : 'no'}" style="font-size:22px">${misOk ? `MISSION CLEAR! +${md[2]}P` : 'MISSION FAILED'}</div>`}` + coachHTML(misOk === false || (!win && !mvp) ? pick(BAD_LINES) : pick(GOOD_LINES)) + '</div></div>', [['홈으로', 'go']], drawCoaches);
+  await overlay(`<div class="resG"><div class="resL"><div class="res">${win ? '🎉 승리!' : me === op ? '무승부' : '패배…'}</div><div style="font-size:22px">${me} : ${op}</div>${box}</div><div class="resR"><h3 style="margin-top:12px">${p.name} ${mvp ? '<span class="badge">⭐ 오늘의 MVP</span>' : ''}</h3><div>${mine}</div><div class="sub" style="margin-top:6px">성장 포인트 +${sp}${xpTxt ? ' ·' + xpTxt : ''} · 체력 ${p.energy}</div><div style="margin-top:4px;color:var(--acc)">${coinTxt(coinG)} 획득!</div>${funTxt ? `<div class="sub" style="margin-top:3px">${funTxt}</div>` : ''}${newAch.length ? `<div class="achNew">🏆 업적 달성: ${newAch.map(a => `${a.ic} ${a.n} (+${a.c})`).join(', ')}</div>` : ''}${misOk == null ? '' : `<div class="stamp ${misOk ? 'ok' : 'no'}" style="font-size:22px">${misOk ? `MISSION CLEAR! +${md[2]}P` : 'MISSION FAILED'}</div>`}` + coachHTML(misOk === false || (!win && !mvp) ? pick(BAD_LINES) : pick(GOOD_LINES)) + '</div></div>', [['홈으로', 'go']], drawCoaches);
   G = null; show('sHome');
   await maybeEvent(P()); await checkTier(P()); renderHome();
   if (P().season.done) toast('🏁 시즌이 끝났어요! 결과를 확인하세요', 2200);
@@ -1478,9 +1612,17 @@ function userBat() {
     G.count = G.initCount ? { ...G.initCount } : { b: 0, s: 0 }; renderSB();
     T3.setupAtBat('bat');
     batControls();
+    // fun: chance / hot hitter
+    const risp = G.bases[1] || G.bases[2], late = G.inning >= 7 && Math.abs(myDiff()) <= 2;
+    G.chanceNow = !!risp;
+    let ci = false;
+    if (G.derby) {} else if (risp && late) ci = cutIn('🔥 승부처 찬스!', `${G.inning}회 · 득점권 주자 · 적시타 치면 ${coinTxt(20)}`, '#ff3a3a');
+    else if (risp) ci = cutIn('⚡ 찬스!', `득점권 주자 · 적시타 치면 ${coinTxt(20)}`, '#ff7a2a');
+    else if (late && myDiff() < 0) ci = cutIn('💪 추격의 타석', `${G.inning}회 · ${-myDiff()}점 차`, '#2a8af0');
+    if (G.line.h >= 2) { SC.curR *= 1.12; if (!ci) ci = cutIn('🔥 불타는 타격감!', '오늘 멀티히트 · 타격 커서가 커져요', '#ff5a3a'); }
     hud(`⚾ ${G.oppPit.name} · 최고 ${velKmh(G.oppPit.vel)}km`, G.oppPit.ar.map(k => PITCHES[k].name).join(' · '));
     log(`🏏 <b>${p.name}</b> 타석! ${G.inning}회 ${G.outs}아웃${G.bases.some(Boolean) ? ' · 주자 ' + ['1루', '2루', '3루'].filter((_, i) => G.bases[i]).join(', ') : ''}`);
-    setTimeout(nextBatPitch, 800);
+    setTimeout(nextBatPitch, ci ? 1700 : 800);
   });
 }
 function nextBatPitch() {
@@ -1556,8 +1698,9 @@ function judgeBat(ts) {
   const spray = clamp(tErr / .115 * 38 * hs + gauss() * 8, -44, 44);
   if (Math.abs(spray) > 43.5 && R() < .5) { if (cnt.s < 2) cnt.s++; T3.foulBall(spray < 0 ? -1 : 1); return finish(null, '파울', '#fff'); }
   const res = battedResult(ev, la, spray, p.st.spd + (hasAb(p, 'spd') ? 12 : 0));
-  T3.contactFlash();
-  setTimeout(() => T3.playBall(res, 'me').then(() => endBat(res.o)), 120);
+  T3.contactFlash(); hitInfo(res);
+  if (res.o === 'HR') G.maxHR = Math.max(G.maxHR || 0, Math.round(res.dist));
+  setTimeout(() => T3.playBall(res, 'me').then(() => { hitInfo(null); endBat(res.o); }), 120);
 }
 function endBat(o) { if (!batResolve) return; SC.mode = 'idle'; T3.setIdle(); $('panel').innerHTML = ''; const r = batResolve; batResolve = null; r(o); }
 
@@ -1603,6 +1746,8 @@ function userPitch(batter) {
     SC.mode = 'pit'; SC.batter = batter; SC.target = SC.target || { x: 0, y: ZN.cy }; SC.judged = false;
     G.count = { b: 0, s: 0 }; G.pickN = 0; renderSB();
     T3.setupAtBat('pit', batter);
+    G.crisis = !!(G.bases[1] || G.bases[2]) && G.outs < 2;
+    if (G.crisis) cutIn('⚠️ 위기!', `득점권 주자 · 무실점으로 막으면 ${coinTxt(15)}`, '#e8505a');
     log(`⚾ 상대 타자 <b>${batter.name}</b> (${batter.hand === 'R' ? '우타' : '좌타'}) · 컨택 ${Math.round(batter.con)} · 파워 ${Math.round(batter.pow)}`);
     aimPanel();
   });
@@ -1968,10 +2113,13 @@ function make2D() {
       const pathPts = [{ x: 0, z: 0 }, ...BASEV];
       const movers = [{ f: br, from: 0, to: Math.min(4, bases), sp: o === 'HR' ? 5.5 : 7.8 }].concat(figs.runners.map(r => ({ f: r, from: r.base + 1, to: Math.min(4, r.base + 1 + (o === 'FO' || o === 'GO' ? (r.base === 2 && G.outs < 2 ? 1 : 0) : bases + (bases >= 1 && r.base >= 1 ? 1 : 0))), sp: 7.5 })));
       const tThrow = throwTo ? arrive + .25 : null, throwDur = throwTo ? vdist(fieldPt, throwTo) / 30 : 0;
+      // ground out: the batter must clearly be beaten — he is ~5 m short of the bag when the ball arrives; someone covers first
+      let cover = null;
+      if (throwTo) { const tOut = tThrow + throwDur; movers[0].sp = Math.min(movers[0].sp, 22.5 / Math.max(.6, tOut - .1)); cover = figs.fielders.find(f => f.key === (fielder.key === '1B' ? '2B' : '1B')); }
       const total = Math.max(o === 'HR' ? endT + 2.4 : 0, (throwTo ? tThrow + throwDur : stopT) + 1.1, o === 'FO' ? stopT + 1.2 : 0, o !== 'FO' && o !== 'GO' ? Math.max(arrive + 1.2, endT) : 0);
       if (o === 'HR') { sfx.hr(); setTimeout(sfx.cheer, 400); }
       figs.fielders.forEach(f => f.pos = { ...f.home0 });
-      st.play = { t: 0, TS: 1.25, at, stopT, endT, fieldPt, fielder, arrive, runSpeed, throwTo, tThrow, throwDur, movers, pathPts, o, label, labelShown: false, total, done, br, ball: { x: 0, y: 1, z: 0 } };
+      st.play = { t: 0, TS: 1.25, at, stopT, endT, fieldPt, fielder, arrive, runSpeed, throwTo, tThrow, throwDur, cover, brS: null, movers, pathPts, o, label, labelShown: false, total, done, br, ball: { x: 0, y: 1, z: 0 } };
       st.view = 'field'; st.phase = 'play'; st.hist = []; FC.lx = 0; FC.lz = -30; camLook(0, -30, 1, 99);
     });
   }
@@ -1986,10 +2134,14 @@ function make2D() {
     P.ball = bp; st.hist.unshift({ ...bp }); if (st.hist.length > 10) st.hist.length = 10;
     const F2 = P.fielder, d = vdist(F2.pos, P.fieldPt);
     if (t > .15 && d > .2) { const step = Math.min(d, P.runSpeed * dt * P.TS); F2.pos.x += (P.fieldPt.x - F2.pos.x) / d * step; F2.pos.z += (P.fieldPt.z - F2.pos.z) / d * step; F2.pose = 'run'; } else F2.pose = t > P.stopT - .1 ? 'catch' : 'field';
+    if (P.cover) { // fielder runs to the bag and waits for the throw
+      const C = P.cover, tg = { x: P.throwTo.x - .5, z: P.throwTo.z + .2 }, dc = vdist(C.pos, tg);
+      if (t > .2 && dc > .15) { const step = Math.min(dc, 7 * dt * P.TS); C.pos.x += (tg.x - C.pos.x) / dc * step; C.pos.z += (tg.z - C.pos.z) / dc * step; C.pose = 'run'; } else C.pose = t > P.tThrow ? 'catch' : 'field';
+    }
     for (const m of P.movers) {
-      const s = Math.min(m.to, m.from + Math.max(0, t - .1) * m.sp / 27.4);
-      const outAt1 = P.throwTo && m.f === P.br && t >= P.tThrow + P.throwDur;
-      m.f.pos = pathAt(P.pathPts, outAt1 ? Math.min(s, .97) : s); m.f.pose = s < m.to - .001 ? 'run' : 'stand'; m.f.gone = s >= 4 - .001;
+      let s = Math.min(m.to, m.from + Math.max(0, t - .1) * m.sp / 27.4), pose = s < m.to - .001 ? 'run' : 'stand';
+      if (P.throwTo && m.f === P.br && t >= P.tThrow + P.throwDur) { if (P.brS == null) P.brS = s; s = Math.min(s, P.brS + .025); pose = 'stand'; } // out: pulls up short of the bag
+      m.f.pos = pathAt(P.pathPts, s); m.f.pose = pose; m.f.gone = s >= 4 - .001;
     }
     const showAt = P.o === 'FO' ? P.stopT : P.throwTo ? P.tThrow + P.throwDur : P.o === 'HR' ? Math.min(P.endT, 2.2) : Math.min(P.arrive, P.endT * .7);
     if (!P.labelShown && t >= showAt) { P.labelShown = true; const good = !['GO', 'FO'].includes(P.o); showBig(P.label, P.o === 'HR' ? '#ffd24a' : good ? '#5fe08a' : '#ff8a8a', 1500); if (!good) sfx.mitt(); if (P.o === 'HR') fireworks(); }
@@ -2145,7 +2297,7 @@ function make2D() {
     paused: false,
     start() { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } },
     stop() { cancelAnimationFrame(raf); raf = 0; st.mode = 'idle'; panels(); },
-    newGame, setIdle, setupAtBat, syncRunners, throwPitch, scheduleAiSwing, batterSwing, catchBall, foulBall, contactFlash, playBall, pickoffAnim, stealAnim, pickPlate, metersPerPx,
+    fireworks, newGame, setIdle, setupAtBat, syncRunners, throwPitch, scheduleAiSwing, batterSwing, catchBall, foulBall, contactFlash, playBall, pickoffAnim, stealAnim, pickPlate, metersPerPx,
     board() {}, panels,
     setTarget(tg) { }, setLead() { syncRunners(); },
     curPitch: () => st.pt,
