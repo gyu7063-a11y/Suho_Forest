@@ -1675,6 +1675,15 @@ function onPitchArrive() { // called by renderer when ball reaches the plate (u=
   if (SC.mode === 'bat' && SC.swingAt == null && !SC.judged) setTimeout(() => { if (SC.swingAt == null && !SC.judged) judgeBat(null); }, 60);
   if (SC.mode === 'pit' && !SC.judged) resolvePitPitch();
 }
+// exit velocity / launch angle from contact. Timing drives the quality; hitting just under the ball lifts it;
+// power hitters naturally lift and hit harder, and a near-perfect contact is a "barrel" (+speed)
+function contactEVLA(p, vy, dn, tErr) {
+  const pow = p.st.pow * condMul(p) * ((G && G.fatigue) || 1), tq = 1 - Math.min(1, Math.abs(tErr) / .16);
+  const Qe = clamp((1 - dn) * .3 + tq * .7, 0, 1), barrel = Math.abs(tErr) < .035 && dn < .55;
+  const ev = 92 + (pow * .62 + 22) * Qe + gauss() * 5 + (hasAb(p, 'pow') ? 6 : 0) + (barrel ? 7 + pow * .08 : 0) + Math.max(0, pow - 70) * .12;
+  const la = 10 + vy * 34 + Math.max(0, pow - 50) * .2 + (barrel ? 4 : 0) + gauss() * 7;
+  return { ev, la };
+}
 function judgeBat(ts) {
   if (SC.judged || SC.mode !== 'bat') return; SC.judged = true;
   const p = G.p, pt = T3.curPitch(), cnt = G.count;
@@ -1691,9 +1700,7 @@ function judgeBat(ts) {
   const Q = clamp((1 - d / Rr) * .58 + (1 - Math.abs(tErr) / .16) * .42, 0, 1);
   sfx.hit();
   if (Math.abs(tErr) > .115 || Q < .2) { if (cnt.s < 2) cnt.s++; T3.foulBall(tErr < 0 ? -1 : 1); return finish(null, '파울', '#ffffff'); }
-  const pow = p.st.pow * condMul(p) * G.fatigue;
-  const ev = 92 + (pow * .62 + 22) * Q + gauss() * 6 + (hasAb(p, 'pow') ? 6 : 0);
-  const la = 12 + (SC.cur.y - pt.fy) / SC.curR * 38 + gauss() * 7;
+  const { ev, la } = contactEVLA(p, (SC.cur.y - pt.fy) / SC.curR, d / Rr, tErr);
   const hs = p.hand === 'R' ? 1 : -1;
   const spray = clamp(tErr / .115 * 38 * hs + gauss() * 8, -44, 44);
   if (Math.abs(spray) > 43.5 && R() < .5) { if (cnt.s < 2) cnt.s++; T3.foulBall(spray < 0 ? -1 : 1); return finish(null, '파울', '#fff'); }
@@ -2307,7 +2314,7 @@ function make2D() {
 }
 
 // boot
-window.__bb = { S, P, G: () => G, SC, battedResult, simPA, T3: () => T3, checkTier, tierOf, renderHome, show, drawChibi, DEFLOOK };
+window.__bb = { S, P, G: () => G, SC, battedResult, simPA, T3: () => T3, checkTier, tierOf, renderHome, show, drawChibi, DEFLOOK, contactEVLA };
 renderTitle();
 })();
 </script>
