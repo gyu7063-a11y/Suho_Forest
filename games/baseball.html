@@ -799,6 +799,92 @@ function drawChibi(c, x, y, s, o) {
   if (!o.small) drawAura(c, L.aura, tier, trim, t, 1);
   c.restore();
 }
+
+// ================== ILLUSTRATED PITCHER / BATTER (sprite frames) ==================
+const SPRM = {"pit0":{"w":283,"h":640,"fx":0.4545,"fy":1.0},"pit1":{"w":318,"h":635,"fx":0.4938,"fy":1.0074},"pit2":{"w":404,"h":591,"fx":0.5582,"fy":1.002,"ball":[0.0361,0.1561]},"pit3":{"w":442,"h":569,"fx":0.5745,"fy":1.0031},"bback":{"w":418,"h":720,"fx":0.4731,"fy":0.9975,"hand":[0.81,0.455],"knob":[0.8924,0.4913],"tip":[0.0384,0.0253]}};
+const SPRI = {};
+for (const k in SPRM) { const im = new Image(); im.decoding = 'async'; im.src = 'img/bb/' + k + '.webp'; SPRI[k] = im; }
+SPRM.bback_nb = SPRM.bback;
+Object.assign(SPRM, {"pitg0":{"w":257,"h":640,"fx":0.47,"fy":1.0049},"pitg1":{"w":299,"h":637,"fx":0.5139,"fy":1.0109},"pitg2":{"w":392,"h":595,"fx":0.6178,"fy":1.0,"ball":[0.1161,0.2221]},"pitg3":{"w":370,"h":571,"fx":0.5483,"fy":1.0055}});
+for (const k in SPRM) if (!SPRI[k] && k !== 'bback_nb') { const im = new Image(); im.decoding = 'async'; im.src = 'img/bb/' + k + '.webp'; SPRI[k] = im; }
+// which colour each illustration was drawn in (the part that becomes the team colour)
+const SPR_HUE = k => k.startsWith('pitg') ? [85, 175] : [195, 268];
+SPRI.bback_nb = (() => { const im = new Image(); im.decoding = 'async'; im.src = 'img/bb/bback_nb.webp'; return im; })();
+const sprOK = k => { const im = SPRI[k]; return !!(im && im.complete && im.naturalWidth); };
+// team colour: re-tint the blue parts (cap, helmet, stripes, sleeves, shoes) once per team
+const TINT = {};
+function hexHSV(hex) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0; if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx]; }
+function sprTinted(k, col) {
+  const im = SPRI[k]; if (!sprOK(k) || !col) return im;
+  const key = k + col; if (TINT[key] !== undefined) return TINT[key] || im;
+  try {
+    const [ht, st, vt] = hexHSV(col);
+    const [h0, h1] = SPR_HUE(k); if (ht > h0 + 8 && ht < h1 - 8 && st > .45) { TINT[key] = null; return im; } // already in this colour
+    const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), p = d.data, sK = st < .2 ? .08 : Math.min(1.25, st / .7), vK = clamp(vt / .8, .5, 1.15);
+    for (let i = 0; i < p.length; i += 4) {
+      if (p[i + 3] < 8) continue;
+      const r = p[i] / 255, g = p[i + 1] / 255, b = p[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), dd = mx - mn; if (!dd) continue;
+      let h = mx === r ? (((g - b) / dd) % 6) * 60 : mx === g ? ((b - r) / dd + 2) * 60 : ((r - g) / dd + 4) * 60; h = (h + 360) % 360; const sat = dd / mx; if (h < h0 || h > h1 || sat < .2) continue;
+      const S = Math.min(1, sat * sK), V = Math.min(1, mx * vK), C = V * S, H6 = ht / 60, X = C * (1 - Math.abs(H6 % 2 - 1)), m = V - C;
+      const [r1, g1, b1] = H6 < 1 ? [C, X, 0] : H6 < 2 ? [X, C, 0] : H6 < 3 ? [0, C, X] : H6 < 4 ? [0, X, C] : H6 < 5 ? [X, 0, C] : [C, 0, X];
+      p[i] = (r1 + m) * 255; p[i + 1] = (g1 + m) * 255; p[i + 2] = (b1 + m) * 255;
+    }
+    x.putImageData(d, 0, 0); TINT[key] = c; return c;
+  } catch (e) { TINT[key] = null; return im; }
+}
+function sprBlit(c, k, img, x, y, H, flip) { const m = SPRM[k] || SPRM.bback, w = H * m.w / m.h; c.save(); c.translate(x, y); if (flip) c.scale(-1, 1); c.drawImage(img, -m.fx * w, -m.fy * H, w, H); c.restore(); }
+// pitcher: a = 0 set → leg lift → release (.62) → follow-through; H = height of the set-position frame
+function drawPitcherSpr(c, x, y, H, a, t, flip, col, set = 'pit') {
+  const k = a < .16 ? 0 : a < .5 ? 1 : a < .655 ? 2 : 3, key = set + k;
+  if (![0, 1, 2, 3].every(i => sprOK(set + i))) return false;
+  const m = SPRM[key], h = H * m.h / SPRM[set + '0'].h;
+  let pop = 1, dy = 0; const edges = [0, .16, .5, .655, 1.01];
+  const since = a - edges[k]; pop = 1 + Math.max(0, .035 - since * .4); // tiny squash on each new key pose
+  if (k === 0) dy = Math.sin(t * 2.4) * H * .004;
+  if (k === 1) dy = -Math.sin(Math.min(1, (a - .16) / .3) * Math.PI / 2) * H * .02;
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(x, y, H * .24, Math.max(2, H * .03), 0, 0, 7); c.fill();
+  c.save(); c.translate(x, y + dy); c.scale(pop, 2 - pop); sprBlit(c, key, sprTinted(key, col), 0, 0, h, flip); c.restore();
+  if (k === 2 || (k === 3 && a < .72)) { // arm whip streak
+    const u = k === 2 ? (a - .5) / .155 : 1 - (a - .655) / .065, m2 = SPRM[set + '2'], h2 = H * m2.h / SPRM[set + '0'].h, w = h2 * m2.w / m2.h, sg = flip ? -1 : 1;
+    const bx = x + sg * (m2.ball[0] - m2.fx) * w, by = y + (m2.ball[1] - m2.fy) * h2;
+    c.save(); c.globalAlpha = .55 * Math.max(0, Math.min(1, u)); c.strokeStyle = '#fff'; c.lineCap = 'round';
+    for (const [lw, off] of [[h * .05, 0], [h * .02, h * .04]]) { c.lineWidth = lw; c.beginPath(); c.moveTo(bx + sg * h * .05, by - h * .1 + off); c.quadraticCurveTo(bx - sg * h * .06, by - h * .02 + off, bx - sg * h * .02, by + h * .18 + off); c.stroke(); }
+    c.restore();
+  }
+  return true;
+}
+// batter seen from the catcher: stance waggle → load → bat swings round the hands (contact at k=.5) → finish
+const BATK = [[0, 0, 1], [.2, -42, .82], [.35, -62, .2], [.4, -200, .22], [.5, -226, 1.06], [.75, -292, .72], [1, -345, .86]];
+function batKey(k) { for (let i = 1; i < BATK.length; i++) if (k <= BATK[i][0]) { const [k0, a0, l0] = BATK[i - 1], [k1, a1, l1] = BATK[i], u = (k - k0) / (k1 - k0), e = u * u * (3 - 2 * u); return [a0 + (a1 - a0) * e, l0 + (l1 - l0) * e]; } return [BATK[BATK.length - 1][1], BATK[BATK.length - 1][2]]; }
+function drawBatSpr(c, hx, hy, ang, L, fade, T) {
+  T = T || L; c.save(); c.translate(hx, hy); c.rotate(ang); c.globalAlpha = fade;
+  const k0 = -Math.min(L * .1, T * .06), r0 = T * .022, r1 = T * .062; L = Math.max(L, r1 * 2.2);
+  const g = c.createLinearGradient(0, -r1, 0, r1); g.addColorStop(0, '#f6c478'); g.addColorStop(.45, '#dc9a48'); g.addColorStop(1, '#a8682a');
+  c.beginPath(); c.moveTo(k0, -r0); c.lineTo(L * .45, -r0 * 1.1); c.quadraticCurveTo(L * .7, -r1, L - r1, -r1); c.arc(L - r1, 0, r1, -Math.PI / 2, Math.PI / 2); c.quadraticCurveTo(L * .7, r1, L * .45, r0 * 1.1); c.lineTo(k0, r0); c.closePath();
+  c.fillStyle = g; c.fill(); c.lineWidth = Math.max(1, T * .014); c.strokeStyle = '#1a1622'; c.stroke();
+  c.fillStyle = '#a8682a'; c.beginPath(); c.ellipse(k0, 0, r0 * 1.7, r0 * 1.9, 0, 0, 7); c.fill(); c.stroke();
+  c.restore();
+}
+function drawBatterSpr(c, x, y, H, kk, load, t, flip, col) {
+  if (!sprOK('bback') || !sprOK('bback_nb')) return false;
+  const m = SPRM.bback, w = H * m.w / m.h, sg = flip ? -1 : 1;
+  // body motion: rock back on the load, turn toward the pitcher through the swing
+  const lean = kk <= 0 ? -load * .02 + Math.sin(t * 3.1) * .004 * (1 - load) : kk < .5 ? -.02 + .05 * (kk / .5) : .03 - .01 * ((kk - .5) / .5);
+  const bx = x + sg * lean * H;
+  c.fillStyle = 'rgba(0,0,0,.26)'; c.beginPath(); c.ellipse(x, y, w * .38, Math.max(2, H * .035), 0, 0, 7); c.fill();
+  if (kk <= 0) { sprBlit(c, 'bback', sprTinted('bback', col), bx, y, H, flip); return true; }
+  const hx = bx + sg * (m.hand[0] - m.fx) * w, hy = y + (m.hand[1] - m.fy) * H, tx = bx + sg * (m.tip[0] - m.fx) * w, ty = y + (m.tip[1] - m.fy) * H;
+  const L0 = Math.hypot(tx - hx, ty - hy), th0 = Math.atan2(ty - hy, tx - hx);
+  const [da, lf] = batKey(kk), ang = th0 + sg * da * Math.PI / 180, fade = kk < .9 ? 1 : 1 - (kk - .9) * 4;
+  const behind = kk > .7;
+  // swoosh along the barrel path
+  const trail = () => { c.save(); c.lineCap = 'round'; for (let i = 0; i < 10; i++) { const k2 = Math.max(0, kk - i * .022), [d2, l2] = batKey(k2), a2 = th0 + sg * d2 * Math.PI / 180, [d3, l3] = batKey(Math.max(0, k2 - .022)), a3 = th0 + sg * d3 * Math.PI / 180; c.strokeStyle = `rgba(255,255,255,${(.6 - i * .055) * (kk < .6 ? 1 : Math.max(0, 1 - (kk - .6) * 2.5))})`; c.lineWidth = H * (.05 - i * .004); c.beginPath(); c.moveTo(hx + Math.cos(a2) * L0 * l2 * .95, hy + Math.sin(a2) * L0 * l2 * .95); c.lineTo(hx + Math.cos(a3) * L0 * l3 * .95, hy + Math.sin(a3) * L0 * l3 * .95); c.stroke(); } c.restore(); };
+  if (behind) { trail(); drawBatSpr(c, hx, hy, ang, L0 * lf, fade, L0); }
+  sprBlit(c, 'bback', sprTinted('bback_nb', col), bx, y, H, flip);
+  if (!behind) { trail(); drawBatSpr(c, hx, hy, ang, L0 * lf, fade, L0); }
+  return true;
+}
 const teamOf = id => TEAMS.find(t => t.id === id) || TEAMS[0];
 const kitOf = (team, home) => home ? { c1: '#f6f6f2', c2: team.c1, pants: '#f0f0ea' } : { c1: team.c1, c2: team.c2, pants: '#d8dce4' };
 // pixel-art helper: render at 1/px resolution then scale up crisp
@@ -1916,9 +2002,9 @@ function make2D() {
     const dpr = Math.min(3, window.devicePixelRatio || 1); cssW = r.width; cssH = r.height;
     const dw = Math.round(cssW * dpr), dh = Math.round(cssH * dpr); if (cv.width !== dw || cv.height !== dh) { cv.width = dw; cv.height = dh; }
     const k = Math.max(2, Math.round(dpr * 1.45)), bw = Math.ceil(dw / k), bh = Math.ceil(dh / k);
-    if (bw !== BW || bh !== BH || k !== K) { K = k; BW = bw; BH = bh; buf.width = bg.width = BW; buf.height = bg.height = BH; bgDirty = true; }
+    if (bw !== BW || bh !== BH || k !== K) { K = k; BW = bw; BH = bh; bg.width = BW; bg.height = BH; buf.width = BW * K; buf.height = BH * K; bgDirty = true; }
     const wide = BW > BH * 1.3; // landscape (batter): tighter camera
-    hY = Math.round(BH * (wide ? .25 : .34)); F = BH * (wide ? 1.8 : 1.5); cx = BW / 2;
+    hY = Math.round(BH * (wide ? .29 : .34)); F = BH * (wide ? 1.7 : 1.5); cx = BW / 2;
   }
   const P3 = (x, y, z) => { const d = PC.camZ - z; return [cx + x * F / d, hY + (PC.camY - y) * F / d, F / d]; };
   const ppm0 = () => F / PC.camZ;
@@ -2060,7 +2146,7 @@ function make2D() {
   const BRK = { FB: [-.04, .07, 1.5, 0], SL: [.3, -.17, 2.6, 0], CB: [.13, -.62, 2, .22], CH: [-.17, -.33, 2, 0], FK: [0, -.52, 3.6, 0] };
   const PREL = .62;
   function throwPitch(pt, who) { st.pt = pt; st.phase = 'windup'; st.windT = 0; st.windDur = .95 + R() * .25; st.who = who; st.aiSwingAt = null; st.caught = false; st.foul = 0; st.swing.u = -1; st.hist = []; st.arrived = false; st.aiDecided = false; pitchTag(null); }
-  function relPos() { const side = figs.pitcher && figs.pitcher.hand === 'L' ? -1 : 1; return { x: .42 * side, y: 2.05, z: -17.6 }; }
+  function relPos() { const side = figs.pitcher && figs.pitcher.hand === 'L' ? 1 : -1; return { x: .42 * side, y: 2.05, z: -17.6 }; }
   function ballPath(u) {
     const pt = st.pt, B = BRK[pt.type], side = pt.hand === 'L' ? -1 : 1, bm = pt.bm, f = Math.pow(Math.max(0, u), B[2]), R0 = st.rel;
     const Dx = B[0] * side * bm, Dy = B[1] * bm;
@@ -2187,7 +2273,7 @@ function make2D() {
   function figScaleAt(d) { return (2.25 / 150) * F / d; }
   function drawPitchView(dt) {
     if (bgDirty) buildBG();
-    g.drawImage(bg, 0, 0); drawScoreboard();
+    g.imageSmoothingEnabled = false; g.drawImage(bg, 0, 0, BW, BH); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; drawScoreboard();
     // distant fielders & runner on 2nd
     const others = [];
     if (figs.fielders) for (const f of figs.fielders) { const q = P3(f.pos.x, 0, f.pos.z); if (q[0] > -20 && q[0] < BW + 20) others.push([q, f, st.phase === 'flight' ? 'field' : 'stand']); }
@@ -2197,7 +2283,9 @@ function make2D() {
     if (figs.pitcher) {
       const q = P3(0, .25, -18.4); let arm = 0;
       if (st.phase === 'windup') arm = Math.min(st.windT / st.windDur, 1) * PREL; else if (st.phase === 'flight') arm = Math.min(1, PREL + st.flightT / st.windDur); else if (st.phase === 'done' || st.phase === 'hit') arm = 1;
-      drawFig(figs.pitcher, q[0], q[1], figScaleAt(PC.camZ + 18.4) * 1.25, st.phase === 'none' && !st.pick ? 'stand' : 'pitch', { arm, role: 'pit' });
+      const PF = figs.pitcher, Hp = figScaleAt(PC.camZ + 18.4) * 1.25 * 150 * 1.18;
+      if (PF.me && G.p && lookOf(G.p).aura !== 'u_none' || PF.me && PF.tier >= 2) { g.save(); g.translate(q[0], q[1]); g.scale(Hp / 160, Hp / 160); drawAura(g, PF.look.aura, PF.tier || 0, PF.cap, time, 0); g.restore(); }
+      if (!drawPitcherSpr(g, q[0], q[1], Hp, arm, time, PF.hand === 'L', PF.cap, (PF.num || 0) % 2 ? 'pitg' : 'pit')) drawFig(PF, q[0], q[1], figScaleAt(PC.camZ + 18.4) * 1.25, st.phase === 'none' && !st.pick ? 'stand' : 'pitch', { arm, role: 'pit' });
       if (figs.pitcher.me && G.p && lookOf(G.p).pet !== 'p_none') drawPet(g, q[0] + 22, q[1] + 2, figScaleAt(PC.camZ + 18.4) * 1.1, lookOf(G.p).pet, time);
     }
     // strike zone (only when the player is involved)
@@ -2242,8 +2330,13 @@ function make2D() {
       const ld = st.phase === 'windup' ? clamp((st.windT / st.windDur - .25) / .4, 0, 1) : st.phase === 'flight' ? clamp(1 - (st.u - 1) * 3, 0, 1) : 0;
       const ft = P3(0, 0, -.15), off = Math.min(.82 * ft[2], BW * .3);
       const bx = left ? ft[0] - off : ft[0] + off;
-      drawFig(figs.batter, bx, ft[1], s, 'bat', { facing: 'back', helmet: true, swing: sw, load: ld });
-      if (figs.batter.me && G.p && lookOf(G.p).pet !== 'p_none') drawPet(g, left ? bx + 48 * s : bx - 48 * s, ft[1] + 14, s * .7, lookOf(G.p).pet, time);
+      const BF = figs.batter, wide = BW > BH * 1.3, Hb = Math.min(BH * (wide ? .5 : .4), BW * .58);
+      const BC = .22, kk = sw <= 0 ? 0 : sw < BC ? .5 * Math.pow(sw / BC, 1.6) : .5 + .5 * (1 - Math.pow(1 - Math.min(1, (sw - BC) / (1 - BC)), 2.2));
+      const wB = Hb * SPRM.bback.w / SPRM.bback.h, exL = (left ? SPRM.bback.fx : 1 - SPRM.bback.fx) * wB, exR = (left ? 1 - SPRM.bback.fx : SPRM.bback.fx) * wB;
+      const bxS = clamp(left ? ft[0] - Math.min(.9 * ft[2], BW * .32) : ft[0] + Math.min(.9 * ft[2], BW * .32), exL + 2, BW - exR - 2);
+      if (BF.me && G.p && (lookOf(G.p).aura !== 'u_none' || BF.tier >= 2)) { g.save(); g.translate(bxS, ft[1]); g.scale(Hb / 165, Hb / 165); drawAura(g, BF.look.aura, BF.tier || 0, BF.cap, time, 0); g.restore(); }
+      if (!drawBatterSpr(g, bxS, ft[1], Hb, kk, ld, time, !left, BF.cap)) drawFig(BF, bx, ft[1], s, 'bat', { facing: 'back', helmet: true, swing: sw, load: ld });
+      if (figs.batter.me && G.p && lookOf(G.p).pet !== 'p_none') drawPet(g, left ? bxS - wB * .62 : bxS + wB * .62, ft[1] + 4, Hb / 200, lookOf(G.p).pet, time);
     }
     // contact flash
     if (st.flash > 0) { st.flash -= dt * 2.2; const q = st.flashP, r = (1.4 - st.flash) * 30; const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); gr.addColorStop(0, `rgba(255,250,210,${st.flash})`); gr.addColorStop(1, 'rgba(255,250,210,0)'); g.fillStyle = gr; g.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.fillStyle = `rgba(255,255,255,${st.flash})`; g.fillRect(q[0] + Math.cos(a) * r * .6, q[1] + Math.sin(a) * r * .6, 2, 2); } }
@@ -2290,12 +2383,12 @@ function make2D() {
       if (st.phase === 'pick' && st.pick) stepPick(dt);
       if (st.phase === 'steal' && st.steal) stepSteal(dt);
     }
-    g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
+    g.setTransform(K, 0, 0, K, 0, 0); g.imageSmoothingEnabled = false; g.clearRect(0, 0, BW, BH);
     if (st.shake > 0) { st.shake -= dt; g.translate(Math.round((R() - .5) * 4), Math.round((R() - .5) * 4)); }
     if (st.view === 'field') drawFieldView(dt); else drawPitchView(dt);
     // weather
     if (env.weather === 'rain') { g.strokeStyle = 'rgba(210,225,255,.55)'; g.lineWidth = 1; for (const d of st.rain) { d.y += dt * 1.6 * d.s; if (d.y > 1) { d.y = 0; d.x = R(); } const x = d.x * BW, y = d.y * BH; g.beginPath(); g.moveTo(Math.round(x), Math.round(y)); g.lineTo(Math.round(x - 1), Math.round(y + 5 * d.s)); g.stroke(); } }
-    out.imageSmoothingEnabled = false; out.drawImage(buf, 0, 0, BW * K, BH * K);
+    out.clearRect(0, 0, cv.width, cv.height); out.drawImage(buf, 0, 0);
   }
   // CSS px -> zone meters
   function pickPlate(ev) { const q = locXY(ev, cv); const bx = q.x * BW / q.w, by = q.y * BH / q.h; const p0 = ppm0(); return { x: (bx - cx) / p0, y: PC.camY - (by - hY) / p0 }; }
@@ -2314,7 +2407,7 @@ function make2D() {
 }
 
 // boot
-window.__bb = { S, P, G: () => G, SC, battedResult, simPA, T3: () => T3, checkTier, tierOf, renderHome, show, drawChibi, DEFLOOK, contactEVLA };
+window.__bb = { S, P, G: () => G, SC, battedResult, simPA, T3: () => T3, checkTier, tierOf, renderHome, show, drawChibi, DEFLOOK, contactEVLA, drawPitcherSpr, drawBatterSpr, sprOK };
 renderTitle();
 })();
 </script>
