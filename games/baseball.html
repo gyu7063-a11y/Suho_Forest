@@ -102,6 +102,27 @@
   body.land #app { max-width: none; height: var(--lh, 100dvh); min-height: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
   body.rot #app { padding: 0 env(safe-area-inset-bottom) 0 env(safe-area-inset-top); }
   body.land #sGame { position: relative; padding: 0; height: 100%; }
+  body.land #app { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  body.land #app.game { overflow: hidden; }
+  body.land .scr:not(#sGame) { max-width: 980px; width: 100%; margin: 0 auto; padding: 8px 12px 12px; gap: 8px; }
+  /* home: two columns */
+  body.land #sHome { display: none; } body.land #sHome.on { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto auto; align-content: start; gap: 6px 10px; }
+  body.land #sHome > .top { grid-column: 1 / -1; }
+  body.land #sHome > .pcard { grid-column: 1; grid-row: 2 / 4; padding: 8px 12px; }
+  body.land #sHome > .card:nth-child(3) { grid-column: 1; grid-row: 4 / 6; padding: 8px 12px; }
+  body.land #sHome > #hToday { grid-column: 2; grid-row: 2; padding: 8px 12px; }
+  body.land #sHome > #hPlay { grid-column: 2; grid-row: 3; align-self: start; padding: 10px; }
+  body.land #sHome > .grid2 { grid-column: 2; grid-row: 4 / 6; align-content: start; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  body.land #sHome > .grid2 .btn { padding: 9px 4px; font-size: 14px; grid-column: auto !important; }
+  body.land .pcard canvas { width: 84px; height: 100px; }
+  body.land #sHome .ovr { font-size: 40px; line-height: 1; }
+  body.land #sHome > .card, body.land #sHome > .btn, body.land #sHome > .grid2 { margin: 0; }
+  body.land #hToday { font-size: 14px; } body.land #hStats .stat { margin: 1px 0; }
+  /* shop: preview left, items right */
+  body.land #sShop.on { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto auto auto 1fr; gap: 6px 12px; align-content: start; }
+  body.land #sShop > .top { grid-column: 1 / -1; }
+  body.land #sShop > .shopTop { grid-column: 1; grid-row: 2 / 5; align-self: start; position: sticky; top: 0; }
+  body.land #sShop > #shTry, body.land #sShop > #shCats, body.land #sShop > #shGrid, body.land #sShop > .hint { grid-column: 2; }
   body.land #stage { position: absolute; inset: 0; border: none; border-radius: 0; min-height: 0; }
   body.land .sbar { position: absolute; top: 5px; left: 50%; width: 330px; transform: translateX(-50%) scale(.82); transform-origin: top center; z-index: 5; opacity: .94; }
   body.land .ip { transform: scale(.85); }
@@ -371,7 +392,8 @@ const P = () => S.slots[S.cur];
 // ================== UI HELPERS ==================
 // ---- landscape for batters: rotate the page by CSS if the phone is held in portrait (works with rotation lock) ----
 function applyLand() {
-  const b = document.body, on = $('sGame').classList.contains('on') && !!P() && P().role === 'bat';
+  const cur = document.querySelector('.scr.on'), b = document.body;
+  const on = !!cur && !['sTitle', 'sCreate'].includes(cur.id) && !!P() && P().role === 'bat';
   const rot = on && innerHeight > innerWidth;
   b.classList.toggle('land', on); b.classList.toggle('rot', rot);
   if (rot) { b.style.setProperty('--lw', innerHeight + 'px'); b.style.setProperty('--lh', innerWidth + 'px'); b.style.setProperty('--sw', innerWidth + 'px'); }
@@ -384,7 +406,7 @@ function locXY(ev, el) {
   if (!document.body.classList.contains('rot')) return { x: ev.clientX - r.left, y: ev.clientY - r.top, w: r.width, h: r.height };
   return { x: ev.clientY - r.top, y: r.right - ev.clientX, w: r.height, h: r.width };
 }
-function show(id) { show0(id); applyLand(); if (id === 'sShop') { renderShop(); if (!SH.raf) shopLoop(); } }
+function show(id) { show0(id); applyLand(); $('app').scrollTop = 0; if (id === 'sShop') { renderShop(); if (!SH.raf) shopLoop(); } }
 function show0(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); $('app').classList.toggle('game', id === 'sGame'); window.scrollTo(0, 0); if (id === 'sHome') renderHome(); if (id === 'sTitle') renderTitle(); if (id === 'sTrain') renderTrain(); if (id === 'sGrow') renderGrow(); if (id === 'sRec') renderRec(); }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
 let toastT; function toast(s, ms = 1600) { const t = $('toast'); t.innerHTML = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
