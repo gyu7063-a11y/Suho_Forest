@@ -140,6 +140,12 @@
   .gauge { position: relative; height: 34px; border-radius: 10px; background: linear-gradient(90deg, #ff5a5a 0%, #ffd24a 30%, #5fe08a 44%, #5fe08a 56%, #ffd24a 70%, #ff5a5a 100%); border: 2px solid #ffffff55; }
   .gauge i { position: absolute; top: -4px; bottom: -4px; width: 5px; margin-left: -2px; background: #fff; border-radius: 3px; box-shadow: 0 0 6px #000; }
   .swing { font-size: 24px; padding: 16px; }
+  .thRow .btn { height: 72px; margin: 0; }
+  .thBig { flex: 2; font-size: 22px; padding: 0 10px; }
+  .thPick { flex: .7; font-size: 13px; padding: 6px 4px; }
+  .thGauge { display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+  .thGauge .gauge { width: 100%; height: 26px; }
+  .thGauge b { font-size: 15px; line-height: 1; }
   /* overlay */
   #ov { position: fixed; inset: 0; background: rgba(8,24,60,.72); display: none; align-items: center; justify-content: center; z-index: 30; padding: 16px; }
   #ov.on { display: flex; }
@@ -584,8 +590,16 @@ function drawChibi(c, x, y, s, o) {
   // legs
   let lk = 0, rk = 0; if (pose === 'run') { lk = Math.sin(t * 14) * 9; rk = -lk; }
   if (pose === 'pitch') { const a = o.arm || 0; lk = a > .15 && a < .62 ? -Math.sin((a - .15) / .47 * Math.PI) * 18 : 0; }
+  // batting: k = 0 stance → .5 contact → 1 follow-through
+  const BCONT = .22, bsw = o.swing || 0, bld = o.load || 0;
+  const bk = pose !== 'bat' || bsw <= 0 ? 0 : bsw < BCONT ? .5 * Math.pow(bsw / BCONT, 1.6) : .5 + .5 * (1 - Math.pow(1 - Math.min(1, (bsw - BCONT) / (1 - BCONT)), 2.2));
   const leg = (lx, k) => { rrect(c, lx - 7, -34 + crouch + Math.min(0, k), 14, 28 - crouch + Math.abs(k) * .2, 6, o.pants || '#f2f2f0'); rrect(c, lx - 9, -8 + Math.min(0, k), 18, 8, 4, shoe); if (tier >= 1) { c.fillStyle = trim; c.fillRect(lx - 7, -24 + crouch + Math.min(0, k), 14, 3); } };
-  leg(-10, lk); leg(10, rk);
+  if (pose === 'bat') {
+    const lift = bk > 0 ? Math.max(0, 1 - bk * 6) * bld : bld; // front leg lifts during load, plants on swing
+    leg(-14, bk > .5 ? -(bk - .5) * 8 : 0); leg(14 - lift * 4, -lift * 13);
+    const shift = (bk < .5 ? bk * 2 : 1 - (bk - .5) * .5) * 8 - bld * (bk > 0 ? 0 : 4);
+    c.translate(shift, (bk > 0 && bk < .7 ? Math.sin(bk / .7 * Math.PI) * 3 : 0));
+  } else { leg(-10, lk); leg(10, rk); }
   // torso
   const ty = -70 + crouch + bob;
   rrect(c, -22, ty, 44, 40, 14, jersey);
@@ -601,15 +615,32 @@ function drawChibi(c, x, y, s, o) {
     if (tier >= 2) star(c, 11, ty + 16, 5.5, '#ffd24a'); else { c.fillStyle = trim; c.font = 'bold 12px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; ftxt(String(o.num ?? ''), -10, ty + 18); }
   }
   // arms + equipment
+  let lateBat = null;
   const sx = 21, sy = ty + 8, arm = c2 => c2 ? shadeHex(jersey.length === 7 ? jersey : '#888888', .92) : jersey;
   const skin = o.skin || '#f6d2b0';
   if (pose === 'bat') {
-    const sw = o.swing || 0, e = sw < 0 ? 0 : 1 - Math.pow(1 - Math.min(1, sw), 2);
-    const ang = lerp(-2.35, .95, e), hx = lerp(facing === 'back' ? -12 : 10, facing === 'back' ? 10 : -6, e), hy = ty + lerp(-2, 14, Math.sin(e * Math.PI) * .6 + e * .4);
-    limb2(c, -sx, sy, hx, hy, 10, jersey); limb2(c, sx, sy, hx + 3, hy + 3, 10, jersey);
-    c.save(); c.translate(hx, hy); c.rotate(ang + Math.PI / 2); drawBat(c, 64, L.bat, t); c.restore();
-    oval(c, hx, hy, 6.5, 6.5, skin, true, 2.5);
-    if (e > .15 && e < .85 && !o.small) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 7; c.beginPath(); c.arc(hx, hy, 60, Math.max(-2.35, ang - 1.2) - Math.PI / 2 + Math.PI / 2, ang, false); c.stroke(); }
+    const D2R = Math.PI / 180, sm = v => v * v * (3 - 2 * v);
+    const at = k => {
+      const phi = (200 + 320 * k + (k === 0 ? Math.sin(t * 3.2) * 7 - bld * 14 : 0)) * D2R;
+      const bet = (k < .5 ? lerp(62 + bld * 8, -6, sm(k / .5)) : lerp(-6, 50, sm((k - .5) / .5))) * D2R;
+      const hx0 = -24 - bld * 5, hy0 = ty - 10 - bld * 3;
+      const hx = k < .5 ? lerp(hx0, 9, sm(k / .5)) : lerp(9, -2, sm((k - .5) / .5));
+      const hy = k < .5 ? lerp(hy0, ty + 19, sm(k / .5)) : lerp(ty + 19, ty - 10, sm((k - .5) / .5));
+      const dx = Math.cos(bet) * Math.cos(phi), dy = -Math.sin(bet) - .3 * Math.cos(bet) * Math.sin(phi);
+      return { hx, hy, ang: Math.atan2(dy, dx), len: Math.max(.3, Math.hypot(dx, dy)) };
+    };
+    const B = at(bk), BL = 72;
+    lateBat = () => {
+    if (bk > .04 && bk < .97 && !o.small) { // swing trail along the barrel tip
+      c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 8; c.beginPath();
+      for (let i = 0; i <= 8; i++) { const q = at(Math.max(0, bk - .22 + i * .0275)), r = BL * q.len * .92; const x2 = q.hx + Math.cos(q.ang) * r, y2 = q.hy + Math.sin(q.ang) * r; i ? c.lineTo(x2, y2) : c.moveTo(x2, y2); }
+      c.stroke();
+    }
+    limb2(c, -sx, sy, B.hx, B.hy, 10, jersey); limb2(c, sx, sy, B.hx + 3, B.hy + 3, 10, jersey);
+    c.save(); c.translate(B.hx, B.hy); c.rotate(B.ang + Math.PI / 2); c.scale(1, B.len); drawBat(c, BL, L.bat, t); c.restore();
+    oval(c, B.hx, B.hy, 6.5, 6.5, skin, true, 2.5); oval(c, B.hx + 3, B.hy + 3, 6, 6, skin, true, 2.5);
+    };
+    if (bk > .2 && bk < .72) { lateBat(); lateBat = null; } // low through the zone: behind the head
   } else if (pose === 'pitch') {
     const a = o.arm || 0;
     const gx = a < .5 ? -8 : lerp(-8, -30, Math.min(1, (a - .5) * 3)), gy = ty + (a < .5 ? 12 : 8);
@@ -663,6 +694,7 @@ function drawChibi(c, x, y, s, o) {
   if (!o.coach) drawHeadAcc(c, L.head, t, hel);
   if (tier >= 4 && L.head !== 'a_crown') { c.fillStyle = '#ffd24a'; for (let i = -2; i <= 2; i++) { c.beginPath(); c.ellipse(i * 9, -146 + Math.abs(i) * 4, 4, 7, i * .4, 0, 7); c.fill(); } }
   c.restore();
+  if (lateBat) lateBat(); // bat cocked over the shoulder / follow-through sits in front of the helmet
   if (facing === 'back' && !o.small) drawBack(c, L.back, false, t);
   if (!o.small) drawAura(c, L.aura, tier, trim, t, 1);
   c.restore();
@@ -1340,11 +1372,13 @@ async function finishGame() {
 $('gMenu').onclick = async () => {
   if (!G) return;
   T3.paused = true;
+  const canPull = SC.mode === 'pit' && !!pitResolve && SC.st === 'aim' && !G.auto;
   const i = await overlay(`<h3>⏸ 일시정지</h3><div class="sub">${G.inning}회 · ${G.score.me} : ${G.score.opp}</div>
     <div class="sub" style="margin-top:10px">공 속도</div><div class="chips" style="justify-content:center;margin-top:4px" id="spdChips">${['보통', '빠름', '실전'].map((n, k) => `<button class="chip${((S.opt && S.opt.spd) || 0) === k ? ' on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>`,
-    [['▶ 계속하기', 'go'], ['⏩ 남은 경기 자동 진행', ''], ['🚪 경기 나가기 (기록 안 남음)', 'red']], el => el.querySelectorAll('#spdChips [data-k]').forEach(b => b.onclick = () => { S.opt = S.opt || {}; S.opt.spd = +b.dataset.k; save(); el.querySelectorAll('#spdChips .chip').forEach(c => c.classList.toggle('on', c === b)); }));
+    [['▶ 계속하기', 'go'], ['⏩ 남은 경기 자동 진행', ''], ['🚪 경기 나가기 (기록 안 남음)', 'red'], ...(canPull ? [['🔄 교체 요청 (마운드에서 내려가기)', 'ghost']] : [])], el => el.querySelectorAll('#spdChips [data-k]').forEach(b => b.onclick = () => { S.opt = S.opt || {}; S.opt.spd = +b.dataset.k; save(); el.querySelectorAll('#spdChips .chip').forEach(c => c.classList.toggle('on', c === b)); }));
   T3.paused = false;
   if (i === 1) { G.auto = true; FAST = true; resolvePending(); }
+  if (i === 3) { if (await overlay('<h3>마운드에서 내려갈까요?</h3><div class="sub">남은 이닝은 불펜이 던져요</div>', [['계속 던지기', 'ghost'], ['교체', 'red']]) === 1) { G.pc = Math.max(G.pc, G.stam); autoPA(); } }
   if (i === 2) { if (await overlay('<h3>경기에서 나갈까요?</h3><div class="sub">이 경기 기록은 남지 않고, 날짜도 넘어가지 않아요</div>', [['취소', 'ghost'], ['나가기', 'red']]) === 1) { G.abort = true; resolvePending(true); } }
 };
 function resolvePending(abort) {
@@ -1490,21 +1524,23 @@ function aimPanel() {
   hud(`🧢 ${SC.batter.name} · 컨택 ${Math.round(SC.batter.con)} 파워 ${Math.round(SC.batter.pow)}`, `투구수 ${G.pc} · 체력 ${Math.max(0, Math.round(100 - G.pc / G.stam * 100))}%`);
   const picks = [0, 1, 2].filter(i => G.bases[i] && !(i < 2 && G.bases[i + 1] && i === 0 && false));
   $('panel').innerHTML = `<div class="pbtns">${Object.keys(p.pitches).map(k => `<button class="pt${k === myPitch ? ' on' : ''}" data-pt="${k}">${PITCHES[k].name}<small>${k === 'FB' ? velKmh(p.st.vel) + 'km' : 'Lv' + p.pitches[k]}</small></button>`).join('')}</div>
-    <div class="row"><button class="btn go" id="thBtn" style="flex:2;font-size:20px">⚾ 던지기</button>${picks.length ? picks.map(i => `<button class="btn" data-pick="${i}" style="flex:1;font-size:13px;padding:8px 4px">견제<br>${i + 1}루</button>`).join('') : ''}</div>
-    <div class="row"><div class="pad" id="aimPad">${['↖', '↑', '↗', '←', '●', '→', '↙', '↓', '↘'].map((a, k) => `<button data-c="${k}">${a}</button>`).join('')}</div><button class="btn ghost" id="autoBtn" style="flex:1;font-size:13px">이 타자 자동</button><button class="btn ghost" id="pullBtn" style="flex:1;font-size:13px">교체 요청</button></div>
-    <div class="hint">화면을 눌러 포수 미트 위치(던질 곳)를 정하고 → 던지기 → 게이지를 가운데서 멈추세요${picks.length ? ' · 주자가 크게 리드하면 견제로 잡을 수 있어요' : ''}</div>`;
+    ${throwRow(picks, `<button class="btn go thBig" id="thBtn">⚾ 던지기</button>`)}
+    <div class="hint">화면을 눌러 던질 곳을 정하고 → 던지기 → 같은 자리를 한 번 더 눌러 게이지를 가운데서 멈추세요${picks.length ? ' · 주자가 크게 리드하면 견제로 잡을 수 있어요' : ''}</div>`;
+  SC.picks = picks;
   $('panel').querySelectorAll('[data-pt]').forEach(b => b.onclick = () => { myPitch = b.dataset.pt; aimPanel(); });
   $('panel').querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pickoff(+b.dataset.pick));
   $('thBtn').onclick = gaugePanel;
-  $('aimPad').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const k = +b.dataset.c, cx = k % 3, cy = Math.floor(k / 3); const wx = (ZN.x1 - ZN.x0) / 3, wy = (ZN.y1 - ZN.y0) / 3; const same = SC.padK === k; SC.padK = same ? -1 : k; let x = ZN.x0 + wx * (cx + .5), y = ZN.y1 - wy * (cy + .5); if (same && k !== 4) { x += (cx - 1) * .12; y -= (cy - 1) * .12; } SC.target = { x, y }; T3.setTarget(SC.target); });
-  $('autoBtn').onclick = autoPA;
-  $('pullBtn').onclick = async () => { if (await overlay('<h3>마운드에서 내려갈까요?</h3><div class="sub">남은 이닝은 불펜이 던져요</div>', [['계속 던지기', 'ghost'], ['교체', 'red']]) === 1) { G.pc = Math.max(G.pc, G.stam); autoPA(); } };
   T3.setTarget(SC.target);
   if (G.bases.some(Boolean)) T3.setLead(G.lead);
 }
+// throw button row: the gauge replaces the throw button in exactly the same spot
+function throwRow(picks, main, hidePicks) { return `<div class="row thRow">${main}${picks.map(i => `<button class="btn thPick" data-pick="${i}"${hidePicks ? ' style="visibility:hidden"' : ''}>견제<br>${i + 1}루</button>`).join('')}</div>`; }
 function gaugePanel() {
   SC.st = 'gauge'; SC.gt0 = performance.now(); SC.gsp = 3.4 + (myPitch === 'FB' ? .4 : 0) + G.pc / G.stam * 1.5;
-  $('panel').innerHTML = `<div class="gauge" style="margin:4px 0"><i id="pgN"></i></div><button class="btn go swing" id="stBtn">STOP!</button>`;
+  const p = G.p;
+  $('panel').innerHTML = `<div class="pbtns" style="opacity:.45;pointer-events:none">${Object.keys(p.pitches).map(k => `<button class="pt${k === myPitch ? ' on' : ''}">${PITCHES[k].name}<small>${k === 'FB' ? velKmh(p.st.vel) + 'km' : 'Lv' + p.pitches[k]}</small></button>`).join('')}</div>
+    ${throwRow(SC.picks || [], `<button class="btn go thBig thGauge" id="stBtn"><div class="gauge"><i id="pgN"></i></div><b>STOP!</b></button>`, true)}
+    <div class="hint">화면을 눌러 던질 곳을 정하고 → 던지기 → 같은 자리를 한 번 더 눌러 게이지를 가운데서 멈추세요${SC.picks && SC.picks.length ? ' · 주자가 크게 리드하면 견제로 잡을 수 있어요' : ''}</div>`;
   const tick = () => { if (SC.st !== 'gauge') return; SC.gpos = (Math.sin((performance.now() - SC.gt0) / 1000 * SC.gsp - Math.PI / 2) + 1) / 2; const n = $('pgN'); if (n) n.style.left = (SC.gpos * 100) + '%'; requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   $('stBtn').onpointerdown = e => { e.preventDefault(); throwIt(1 - Math.abs(SC.gpos - .5) * 2); };
@@ -1951,12 +1987,14 @@ function make2D() {
     if (st.mode === 'pit' && SC.target) { const q = P3(SC.target.x, SC.target.y, 0), r = .06 * p0; g.strokeStyle = '#ffd24a'; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.stroke(); g.fillRect(q[0] - r * 1.5, q[1] - .5, r * 3, 1.5); g.fillRect(q[0] - .5, q[1] - r * 1.5, 1.5, r * 3); }
     // batter (fixed, big, from behind)
     if (figs.batter) {
-      const left = figs.batter.hand !== 'L', s = BH * .42 / 150;
-      if (st.swing.u >= 0) st.swing.u = Math.min(1.4, (time - st.swing.t0) / .24);
+      const left = figs.batter.hand !== 'L', s = Math.min(BH * .36, BW * .4) / 150;
+      if (st.swing.u >= 0) st.swing.u = Math.min(1.4, (time - st.swing.t0) / .38);
       const sw = st.swing.u < 0 ? 0 : Math.min(1, st.swing.u);
-      const bx = left ? BW * .2 : BW * .8;
-      drawFig(figs.batter, bx, BH + 4, s, 'bat', { facing: 'back', helmet: true, swing: sw });
-      if (figs.batter.me && G.p && lookOf(G.p).pet !== 'p_none') drawPet(g, left ? bx + 52 * s : bx - 52 * s, BH - 4, s * .9, lookOf(G.p).pet, time);
+      const ld = st.phase === 'windup' ? clamp((st.windT / st.windDur - .25) / .4, 0, 1) : st.phase === 'flight' ? clamp(1 - (st.u - 1) * 3, 0, 1) : 0;
+      const ft = P3(0, 0, -.15), off = Math.min(.82 * ft[2], BW * .3);
+      const bx = left ? ft[0] - off : ft[0] + off;
+      drawFig(figs.batter, bx, ft[1], s, 'bat', { facing: 'back', helmet: true, swing: sw, load: ld });
+      if (figs.batter.me && G.p && lookOf(G.p).pet !== 'p_none') drawPet(g, left ? bx + 48 * s : bx - 48 * s, ft[1] + 14, s * .7, lookOf(G.p).pet, time);
     }
     // contact flash
     if (st.flash > 0) { st.flash -= dt * 2.2; const q = st.flashP, r = (1.4 - st.flash) * 30; const gr = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); gr.addColorStop(0, `rgba(255,250,210,${st.flash})`); gr.addColorStop(1, 'rgba(255,250,210,0)'); g.fillStyle = gr; g.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.fillStyle = `rgba(255,255,255,${st.flash})`; g.fillRect(q[0] + Math.cos(a) * r * .6, q[1] + Math.sin(a) * r * .6, 2, 2); } }
@@ -2026,7 +2064,7 @@ function make2D() {
 }
 
 // boot
-window.__bb = { S, P, G: () => G, SC, battedResult, simPA, T3: () => T3, checkTier, tierOf, renderHome, show };
+window.__bb = { S, P, G: () => G, SC, battedResult, simPA, T3: () => T3, checkTier, tierOf, renderHome, show, drawChibi, DEFLOOK };
 renderTitle();
 })();
 </script>
