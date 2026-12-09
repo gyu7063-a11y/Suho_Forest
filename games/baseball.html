@@ -96,6 +96,29 @@
   .sbBtn { background: #ffffff1a; border: 1px solid #ffffff44; border-radius: 9px; width: 34px; font-size: 15px; padding: 0; }
   #gFast.on { background: #ffd24a66; }
   #stage { position: relative; width: 100%; flex: 1; min-height: 260px; border-radius: 12px; overflow: hidden; background: #000; border: 2px solid #cfe6ff; }
+
+  /* ===== batter: landscape game (rotated by CSS when the phone stays portrait) ===== */
+  body.rot { position: fixed; left: 0; top: 0; width: var(--lw); height: var(--lh); transform-origin: 0 0; transform: translateX(var(--sw)) rotate(90deg); overflow: hidden; }
+  body.land #app { max-width: none; height: var(--lh, 100dvh); min-height: 0; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+  body.rot #app { padding: 0 env(safe-area-inset-bottom) 0 env(safe-area-inset-top); }
+  body.land #sGame { position: relative; padding: 0; height: 100%; }
+  body.land #stage { position: absolute; inset: 0; border: none; border-radius: 0; min-height: 0; }
+  body.land .sbar { position: absolute; top: 5px; left: 50%; width: 330px; transform: translateX(-50%) scale(.82); transform-origin: top center; z-index: 5; opacity: .94; }
+  body.land .ip { transform: scale(.85); }
+  body.land .ip.com { transform-origin: top left; max-width: 28%; } body.land .ip.ply { transform-origin: top right; max-width: 30%; }
+  body.land #log { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); z-index: 5; background: rgba(4,12,30,.5); padding: 2px 12px; border-radius: 10px; font-size: 12px; max-width: 46%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  body.land #log:empty { display: none; }
+  body.land #panel { position: absolute; inset: 0; z-index: 4; min-height: 0; pointer-events: none; }
+  body.land #panel > * { pointer-events: auto; }
+  body.land #pTag { top: 40%; }
+  body.rot #ov .card { max-height: calc(var(--lh) * .9); }
+  .bJoy { position: absolute; left: 3%; bottom: 7%; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #ffffff10 0 55%, #ffffff22 56% 100%); border: 2px solid #ffffff55; touch-action: none; }
+  .bJoy::before, .bJoy::after { content: ''; position: absolute; background: #ffffff30; } .bJoy::before { left: 50%; top: 14%; bottom: 14%; width: 2px; margin-left: -1px; } .bJoy::after { top: 50%; left: 14%; right: 14%; height: 2px; margin-top: -1px; }
+  .bJoy i { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff9, #ffd24a77 60%, #c8901a66); border: 2px solid #ffffffaa; box-shadow: 0 2px 8px #0005; pointer-events: none; }
+  .bJoy.on { border-color: #ffd24aaa; }
+  .bSw { position: absolute; right: 3%; bottom: 7%; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffffff55, #ff8a3a55 55%, #d0502055); border: 3px solid #ffffffaa; font-size: 21px; color: #fff; text-shadow: 0 2px 3px #000a; touch-action: none; box-shadow: 0 3px 10px #0004; padding: 0; line-height: 1.1; }
+  .bSw.on { transform: scale(.92); background: radial-gradient(circle at 40% 35%, #ffffff88, #ff8a3a99 55%, #d05020aa); }
+  @media (max-height: 360px) { .bJoy { width: 124px; height: 124px; } .bJoy i { width: 52px; height: 52px; margin: -26px 0 0 -26px; } .bSw { width: 108px; height: 108px; font-size: 18px; } }
   #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; image-rendering: pixelated; }
   .dia { position: absolute; left: 6px; top: 6px; width: 42px; height: 38px; pointer-events: none; }
   .dia i { position: absolute; width: 13px; height: 13px; transform: rotate(45deg); background: #f4f4f4; border: 2px solid #2a3a5e; box-shadow: 0 1px 0 #0006; }
@@ -334,7 +357,22 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const P = () => S.slots[S.cur];
 
 // ================== UI HELPERS ==================
-function show(id) { show0(id); if (id === 'sShop') { renderShop(); if (!SH.raf) shopLoop(); } }
+// ---- landscape for batters: rotate the page by CSS if the phone is held in portrait (works with rotation lock) ----
+function applyLand() {
+  const b = document.body, on = $('sGame').classList.contains('on') && !!P() && P().role === 'bat';
+  const rot = on && innerHeight > innerWidth;
+  b.classList.toggle('land', on); b.classList.toggle('rot', rot);
+  if (rot) { b.style.setProperty('--lw', innerHeight + 'px'); b.style.setProperty('--lh', innerWidth + 'px'); b.style.setProperty('--sw', innerWidth + 'px'); }
+  else if (on) b.style.setProperty('--lh', innerHeight + 'px');
+}
+addEventListener('resize', () => setTimeout(applyLand, 60)); addEventListener('orientationchange', () => setTimeout(applyLand, 250));
+// pointer position in an element's own (unrotated) coordinates
+function locXY(ev, el) {
+  const r = el.getBoundingClientRect();
+  if (!document.body.classList.contains('rot')) return { x: ev.clientX - r.left, y: ev.clientY - r.top, w: r.width, h: r.height };
+  return { x: ev.clientY - r.top, y: r.right - ev.clientX, w: r.height, h: r.width };
+}
+function show(id) { show0(id); applyLand(); if (id === 'sShop') { renderShop(); if (!SH.raf) shopLoop(); } }
 function show0(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); $('app').classList.toggle('game', id === 'sGame'); window.scrollTo(0, 0); if (id === 'sHome') renderHome(); if (id === 'sTitle') renderTitle(); if (id === 'sTrain') renderTrain(); if (id === 'sGrow') renderGrow(); if (id === 'sRec') renderRec(); }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
 let toastT; function toast(s, ms = 1600) { const t = $('toast'); t.innerHTML = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms); }
@@ -1405,8 +1443,7 @@ function userBat() {
     SC.curR = (15 + p.st.con * .2 + (hasAb(p, 'con') ? 4 : 0)) * KPX * condMul(p) * G.fatigue;
     G.count = G.initCount ? { ...G.initCount } : { b: 0, s: 0 }; renderSB();
     T3.setupAtBat('bat');
-    $('panel').innerHTML = `<button class="btn go swing" id="swBtn">🏏 스윙!</button><div class="hint">화면을 드래그해서 노란 커서를 공이 올 곳에 맞추고 → 공이 홈플레이트에 닿을 때 스윙! (PC: 마우스 이동 · 클릭 또는 Space)</div>`;
-    $('swBtn').onpointerdown = e => { e.preventDefault(); doSwing(); };
+    batControls();
     hud(`⚾ ${G.oppPit.name} · 최고 ${velKmh(G.oppPit.vel)}km`, G.oppPit.ar.map(k => PITCHES[k].name).join(' · '));
     log(`🏏 <b>${p.name}</b> 타석! ${G.inning}회 ${G.outs}아웃${G.bases.some(Boolean) ? ' · 주자 ' + ['1루', '2루', '3루'].filter((_, i) => G.bases[i]).join(', ') : ''}`);
     setTimeout(nextBatPitch, 800);
@@ -1430,6 +1467,21 @@ function nextBatPitch() {
   T3.throwPitch({ type, hand: op.hand, fx, fy, kmh, bm: .6 + op.brk / 100 * .7 }, 'opp');
 }
 function pickPitchType(ar, cnt) { if (cnt.b >= 3 || ar.length === 1) return 'FB'; const w = ar.map(k => k === 'FB' ? (cnt.s === 2 ? 1.4 : 2.2) : 1 + (cnt.s === 2 ? .6 : 0)); let r = R() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < ar.length; i++) if ((r -= w[i]) < 0) return ar[i]; return 'FB'; }
+// left: stick (stick position = cursor position in the zone) · right: swing — usable at the same time
+function batControls() {
+  $('panel').innerHTML = `<div class="bJoy" id="bJoy"><i id="bJoyK"></i></div><button class="bSw" id="swBtn">🏏<br>SWING</button>`;
+  const J = $('bJoy'), K = $('bJoyK'), sw = $('swBtn');
+  const span = () => ({ hx: (ZN.x1 - ZN.x0) / 2 + .17, hy: (ZN.y1 - ZN.y0) / 2 + .17, cx: (ZN.x0 + ZN.x1) / 2, cy: (ZN.y0 + ZN.y1) / 2 });
+  const showK = () => { const z = span(), R = J.offsetWidth / 2 - 14, nx = clamp((SC.cur.x - z.cx) / z.hx, -1, 1), ny = clamp(-(SC.cur.y - z.cy) / z.hy, -1, 1); K.style.transform = `translate(${nx * R}px,${ny * R}px)`; };
+  let jid = null;
+  const jmove = e => { const q = locXY(e, J), R = J.offsetWidth / 2 - 14; let dx = q.x - q.w / 2, dy = q.y - q.h / 2; const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; } const z = span(); moveCur({ x: z.cx + dx / R * z.hx, y: z.cy - dy / R * z.hy }); showK(); };
+  J.onpointerdown = e => { e.preventDefault(); jid = e.pointerId; try { J.setPointerCapture(jid); } catch (_) {} J.classList.add('on'); jmove(e); };
+  J.onpointermove = e => { if (e.pointerId === jid) jmove(e); };
+  J.onpointerup = J.onpointercancel = e => { if (e.pointerId === jid) { jid = null; J.classList.remove('on'); } };
+  sw.onpointerdown = e => { e.preventDefault(); sw.classList.add('on'); doSwing(); };
+  sw.onpointerup = sw.onpointercancel = sw.onpointerleave = () => sw.classList.remove('on');
+  showK(); SC.showK = showK;
+}
 const SWING_LEAD = .085; // seconds from button press to bat meeting the plate
 function doSwing() {
   if (SC.mode !== 'bat' || SC.swingAt != null || SC.judged) return;
@@ -1641,14 +1693,14 @@ cv.addEventListener('pointerdown', ev => {
   ev.preventDefault();
   if (SC.mode === 'bat') {
     if (ev.pointerType === 'mouse') { const h = T3 && T3.pickPlate(ev); if (h) moveCur(h); doSwing(); }
-    else drag = { x: ev.clientX, y: ev.clientY, cx: SC.cur.x, cy: SC.cur.y };
+    else { const q = locXY(ev, cv); drag = { x: q.x, y: q.y, cx: SC.cur.x, cy: SC.cur.y }; }
   }
   if (SC.mode === 'pit' && SC.st === 'aim') { const h = T3.pickPlate(ev); if (h) { SC.target = { x: clamp(h.x, ZN.x0 - .25, ZN.x1 + .25), y: clamp(h.y, ZN.y0 - .25, ZN.y1 + .25) }; T3.setTarget(SC.target); } drag = { aim: true }; }
 });
 cv.addEventListener('pointermove', ev => {
   if (SC.mode === 'bat') {
     if (ev.pointerType === 'mouse') { const h = T3.pickPlate(ev); if (h) moveCur(h); }
-    else if (drag) { const r = cv.getBoundingClientRect(), k = T3.metersPerPx(); moveCur({ x: drag.cx + (ev.clientX - drag.x) * k * 1.15, y: drag.cy - (ev.clientY - drag.y) * k * 1.15 }); }
+    else if (drag && drag.cx != null) { const q = locXY(ev, cv), k = T3.metersPerPx(); moveCur({ x: drag.cx + (q.x - drag.x) * k * 1.15, y: drag.cy - (q.y - drag.y) * k * 1.15 }); if (SC.showK) SC.showK(); }
   }
   if (SC.mode === 'pit' && SC.st === 'aim' && drag && drag.aim) { const h = T3.pickPlate(ev); if (h) { SC.target = { x: clamp(h.x, ZN.x0 - .25, ZN.x1 + .25), y: clamp(h.y, ZN.y0 - .25, ZN.y1 + .25) }; T3.setTarget(SC.target); } }
 });
@@ -1657,7 +1709,7 @@ function moveCur(v) { SC.cur = { x: clamp(v.x, ZN.x0 - .2, ZN.x1 + .2), y: clamp
 document.addEventListener('keydown', e => {
   if (e.key === ' ') { if (!$('sGame').classList.contains('on')) return; e.preventDefault(); if (SC.mode === 'bat') doSwing(); else if (SC.mode === 'pit' && SC.st === 'gauge') throwIt(1 - Math.abs(SC.gpos - .5) * 2); else if (SC.mode === 'pit' && SC.st === 'aim') gaugePanel(); }
 });
-function showGameScreen() { show('sGame'); FAST = false; $('gFast').classList.remove('on'); $('panel').innerHTML = ''; hud('', ''); pitchTag(null); T3 = T3 || make2D(); T3.start(); T3.newGame(); }
+function showGameScreen() { show('sGame'); if (P() && P().role === 'bat') setTimeout(() => toast(document.body.classList.contains('rot') ? '📱 휴대폰을 가로로 돌려주세요 · 왼쪽 스틱으로 조준, 오른쪽 버튼으로 스윙' : '왼쪽 스틱으로 조준 · 오른쪽 버튼으로 스윙', 2600), 300); FAST = false; $('gFast').classList.remove('on'); $('panel').innerHTML = ''; hud('', ''); pitchTag(null); T3 = T3 || make2D(); T3.start(); T3.newGame(); }
 
 // ================== 2D PIXEL STADIUM (portrait) ==================
 let T3 = null;
@@ -1671,12 +1723,13 @@ function make2D() {
   const PC = { camZ: 4.2, camY: 1.6 };
   let hY = 100, F = 400, cx = 100;
   function resize() {
-    const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
+    const r = { width: cv.clientWidth, height: cv.clientHeight }; if (!r.width || !r.height) return;
     const dpr = Math.min(3, window.devicePixelRatio || 1); cssW = r.width; cssH = r.height;
     const dw = Math.round(cssW * dpr), dh = Math.round(cssH * dpr); if (cv.width !== dw || cv.height !== dh) { cv.width = dw; cv.height = dh; }
     const k = Math.max(2, Math.round(dpr * 1.45)), bw = Math.ceil(dw / k), bh = Math.ceil(dh / k);
     if (bw !== BW || bh !== BH || k !== K) { K = k; BW = bw; BH = bh; buf.width = bg.width = BW; buf.height = bg.height = BH; bgDirty = true; }
-    hY = Math.round(BH * .34); F = BH * 1.5; cx = BW / 2;
+    const wide = BW > BH * 1.3; // landscape (batter): tighter camera
+    hY = Math.round(BH * (wide ? .25 : .34)); F = BH * (wide ? 1.8 : 1.5); cx = BW / 2;
   }
   const P3 = (x, y, z) => { const d = PC.camZ - z; return [cx + x * F / d, hY + (PC.camY - y) * F / d, F / d]; };
   const ppm0 = () => F / PC.camZ;
@@ -1987,7 +2040,7 @@ function make2D() {
     if (st.mode === 'pit' && SC.target) { const q = P3(SC.target.x, SC.target.y, 0), r = .06 * p0; g.strokeStyle = '#ffd24a'; g.lineWidth = 2; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.stroke(); g.fillRect(q[0] - r * 1.5, q[1] - .5, r * 3, 1.5); g.fillRect(q[0] - .5, q[1] - r * 1.5, 1.5, r * 3); }
     // batter (fixed, big, from behind)
     if (figs.batter) {
-      const left = figs.batter.hand !== 'L', s = Math.min(BH * .36, BW * .4) / 150;
+      const left = figs.batter.hand !== 'L', s = Math.min(BH * (BW > BH * 1.3 ? .44 : .36), BW * .4) / 150;
       if (st.swing.u >= 0) st.swing.u = Math.min(1.4, (time - st.swing.t0) / .38);
       const sw = st.swing.u < 0 ? 0 : Math.min(1, st.swing.u);
       const ld = st.phase === 'windup' ? clamp((st.windT / st.windDur - .25) / .4, 0, 1) : st.phase === 'flight' ? clamp(1 - (st.u - 1) * 3, 0, 1) : 0;
@@ -2027,6 +2080,7 @@ function make2D() {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now; time += dt;
     resize();
+    { const pv = st.view === 'pitch' ? '' : '.25', pe = $('panel'); if (document.body.classList.contains('land') && pe.style.opacity !== pv) pe.style.opacity = pv; else if (!document.body.classList.contains('land') && pe.style.opacity) pe.style.opacity = ''; }
     if (G && !api.paused) {
       if (st.phase === 'windup') { st.windT += dt; if (st.windT / st.windDur >= PREL) { st.rel = relPos(); st.phase = 'flight'; st.flightT = 0; st.u = 0; st.dur = 18.2 / (st.pt.kmh / 3.6) * SLOWK(); if (SC.label) pitchTag(SC.label); } }
       else if (st.phase === 'flight') {
@@ -2048,8 +2102,8 @@ function make2D() {
     out.imageSmoothingEnabled = false; out.drawImage(buf, 0, 0, BW * K, BH * K);
   }
   // CSS px -> zone meters
-  function pickPlate(ev) { const r = cv.getBoundingClientRect(); const bx = (ev.clientX - r.left) * BW / r.width, by = (ev.clientY - r.top) * BH / r.height; const p0 = ppm0(); return { x: (bx - cx) / p0, y: PC.camY - (by - hY) / p0 }; }
-  function metersPerPx() { return (BW / (cv.getBoundingClientRect().width || 1)) / ppm0(); }
+  function pickPlate(ev) { const q = locXY(ev, cv); const bx = q.x * BW / q.w, by = q.y * BH / q.h; const p0 = ppm0(); return { x: (bx - cx) / p0, y: PC.camY - (by - hY) / p0 }; }
+  function metersPerPx() { return (BW / (cv.clientWidth || 1)) / ppm0(); }
   const api = {
     paused: false,
     start() { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } },
