@@ -1619,7 +1619,7 @@ function userBat() {
     if (G.derby) {} else if (risp && late) ci = cutIn('🔥 승부처 찬스!', `${G.inning}회 · 득점권 주자 · 적시타 치면 ${coinTxt(20)}`, '#ff3a3a');
     else if (risp) ci = cutIn('⚡ 찬스!', `득점권 주자 · 적시타 치면 ${coinTxt(20)}`, '#ff7a2a');
     else if (late && myDiff() < 0) ci = cutIn('💪 추격의 타석', `${G.inning}회 · ${-myDiff()}점 차`, '#2a8af0');
-    if (G.line.h >= 2) { SC.curR *= 1.12; if (!ci) ci = cutIn('🔥 불타는 타격감!', '오늘 멀티히트 · 타격 커서가 커져요', '#ff5a3a'); }
+    if (G.line.h >= 2) { SC.curR *= 1.12; if (!ci) ci = cutIn('🔥 불타는 타격감!', '오늘 멀티히트', '#ff5a3a'); }
     hud(`⚾ ${G.oppPit.name} · 최고 ${velKmh(G.oppPit.vel)}km`, G.oppPit.ar.map(k => PITCHES[k].name).join(' · '));
     log(`🏏 <b>${p.name}</b> 타석! ${G.inning}회 ${G.outs}아웃${G.bases.some(Boolean) ? ' · 주자 ' + ['1루', '2루', '3루'].filter((_, i) => G.bases[i]).join(', ') : ''}`);
     setTimeout(nextBatPitch, ci ? 1700 : 800);
@@ -1891,7 +1891,7 @@ function moveCur(v) { SC.cur = { x: clamp(v.x, ZN.x0 - .2, ZN.x1 + .2), y: clamp
 document.addEventListener('keydown', e => {
   if (e.key === ' ') { if (!$('sGame').classList.contains('on')) return; e.preventDefault(); if (SC.mode === 'bat') doSwing(); else if (SC.mode === 'pit' && SC.st === 'gauge') throwIt(1 - Math.abs(SC.gpos - .5) * 2); else if (SC.mode === 'pit' && SC.st === 'aim') gaugePanel(); }
 });
-function showGameScreen() { show('sGame'); if (P() && P().role === 'bat') setTimeout(() => toast(document.body.classList.contains('rot') ? '📱 휴대폰을 가로로 돌려주세요 · 왼쪽 스틱으로 조준, 오른쪽 버튼으로 스윙' : '왼쪽 스틱으로 조준 · 오른쪽 버튼으로 스윙', 2600), 300); FAST = false; $('gFast').classList.remove('on'); $('panel').innerHTML = ''; hud('', ''); pitchTag(null); T3 = T3 || make2D(); T3.start(); T3.newGame(); }
+function showGameScreen() { show('sGame'); if (P() && P().role === 'bat') { S.opt = S.opt || {}; if (!S.opt.batTip) { S.opt.batTip = 1; save(); setTimeout(() => toast(document.body.classList.contains('rot') ? '📱 휴대폰을 가로로 돌려주세요 · 왼쪽 스틱으로 조준, 오른쪽 버튼으로 스윙' : '왼쪽 스틱으로 조준 · 오른쪽 버튼으로 스윙', 2600), 300); } } FAST = false; $('gFast').classList.remove('on'); $('panel').innerHTML = ''; hud('', ''); pitchTag(null); T3 = T3 || make2D(); T3.start(); T3.newGame(); }
 
 // ================== 2D PIXEL STADIUM (portrait) ==================
 let T3 = null;
