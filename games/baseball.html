@@ -64,6 +64,7 @@
   .pcard canvas { width: 110px; height: 130px; flex: none; }
   .ovr { font-size: 42px; color: var(--acc); line-height: 1; }
   .gr { display: inline-block; min-width: 26px; text-align: center; border-radius: 7px; padding: 1px 5px; font-size: 14px; }
+  .gSSS { background: linear-gradient(135deg, #ff4a8a, #ffd24a, #4ad0ff); font-size: 10px; letter-spacing: -.5px; } .gSS { background: linear-gradient(135deg, #ff7a2a, #ffd24a); color: #3a2200; font-size: 11px; }
   .gS { background: #ff4a8a; } .gA { background: #ff8a2a; } .gB { background: #e8c020; color: #332800; } .gC { background: #4ab86a; } .gD { background: #3a8ad8; } .gE { background: #6a7a8a; }
   .stat { display: grid; grid-template-columns: 64px 30px 1fr 30px; gap: 6px; align-items: center; font-size: 14px; margin: 3px 0; }
   .bar { height: 10px; border-radius: 6px; background: #0d2f70; overflow: hidden; position: relative; }
@@ -307,7 +308,7 @@
     <div class="top"><button class="btn ghost back" data-go="sHome">← 돌아가기</button><div class="sp"></div><h2>📈 성장</h2></div>
     <div class="card"><div class="row"><span>성장 포인트</span><span class="r" style="margin-left:auto;font-size:22px;color:var(--acc)" id="gSP"></span></div><div class="sub">경기에서 활약하면 포인트를 얻어요. 능력치가 높을수록 비싸져요.</div></div>
     <div class="card" id="gList"></div>
-    <div class="card" id="gPitch"></div>
+    <div class="card" id="gSkill"></div><div class="card" id="gPitch"></div>
     <div class="card" id="gAbil"></div>
   </section>
 
@@ -399,9 +400,9 @@ const ABILS = {
   pit: [['vel', 80, '🔥 강속구', '직구 위력 증가'], ['ctl', 80, '🎯 컨트롤 아티스트', '제구 오차 20% 감소'], ['brk', 80, '🌀 마구', '헛스윙 유도 증가'], ['sta', 80, '🔋 철완', '피로가 늦게 쌓임']],
 };
 const hasAb = (p, k) => (p.role === 'bat' ? ABILS.bat : ABILS.pit).some(([s, v]) => s === k && p.st[s] >= v);
-const grade = v => v >= 90 ? 'S' : v >= 80 ? 'A' : v >= 70 ? 'B' : v >= 60 ? 'C' : v >= 50 ? 'D' : 'E';
+const grade = v => v >= 110 ? 'SSS' : v >= 100 ? 'SS' : v >= 90 ? 'S' : v >= 80 ? 'A' : v >= 70 ? 'B' : v >= 60 ? 'C' : v >= 50 ? 'D' : 'E';
 const grSpan = v => `<span class="gr g${grade(v)}">${grade(v)}</span>`;
-const statCol = v => v >= 90 ? '#ff4a8a' : v >= 80 ? '#ff8a2a' : v >= 70 ? '#e8c020' : v >= 60 ? '#4ab86a' : v >= 50 ? '#3a8ad8' : '#6a7a8a';
+const statCol = v => v >= 100 ? '#ffc21a' : v >= 90 ? '#ff4a8a' : v >= 80 ? '#ff8a2a' : v >= 70 ? '#e8c020' : v >= 60 ? '#4ab86a' : v >= 50 ? '#3a8ad8' : '#6a7a8a';
 const ovr = p => p.role === 'bat'
   ? Math.round((p.st.pow * 1.15 + p.st.con * 1.2 + p.st.eye * .8 + p.st.spd * .7 + p.st.def * .6) / 4.45)
   : Math.round((p.st.vel * 1.2 + p.st.ctl * 1.2 + p.st.brk * 1 + p.st.sta * .6) / 4 + Object.keys(p.pitches).length * 1.2 - 1.2);
@@ -1079,7 +1080,7 @@ function renderHome() {
   ensureMeta(p); $('hTier').innerHTML = `<span class="tb" style="color:${TIERC[p.tierMax || 0]}">${['🌱', '⚾', '🔥', '🌟', '👑'][p.tierMax || 0]} ${TIERN[p.role][p.tierMax || 0]}</span> <span style="color:var(--acc);margin-left:4px">${coinTxt(p.coin)}</span>`; $('hCoin').textContent = coinTxt(p.coin);
   $('hEn').style.width = p.energy + '%'; $('hEn').style.background = p.energy > 50 ? '#5fe08a' : p.energy > 25 ? '#ffd24a' : '#ff6a6a'; $('hEnT').textContent = p.energy + ' / 100';
   const list = p.role === 'bat' ? BSTAT : PSTAT;
-  $('hStats').innerHTML = list.map(([k, n]) => `<div class="stat"><span>${n}</span>${grSpan(p.st[k])}<div class="bar"><i style="width:${p.st[k]}%;background:${statCol(p.st[k])}"></i><b style="width:${(p.xp[k] || 0)}%"></b></div><span style="text-align:right">${p.st[k]}</span></div>`).join('') +
+  $('hStats').innerHTML = list.map(([k, n]) => `<div class="stat"><span>${n}</span>${grSpan(p.st[k])}<div class="bar"><i style="width:${Math.min(100, p.st[k])}%;background:${statCol(p.st[k])}"></i><b style="width:${(p.xp[k] || 0)}%"></b></div><span style="text-align:right">${p.st[k]}</span></div>`).join('') +
     (p.role === 'pit' ? `<div class="sub" style="margin-top:6px">최고 구속 ${velKmh(p.st.vel)}km · 구종 ${Object.keys(p.pitches).map(k => `${PITCHES[k].name}${k === 'FB' ? '' : ' Lv' + p.pitches[k]}`).join(' · ')}</div>` : '');
   const ab = (p.role === 'bat' ? ABILS.bat : ABILS.pit).filter(([k, v]) => p.st[k] >= v);
   $('hBadges').innerHTML = ab.map(a => `<span class="badge">${a[2]}</span>`).join('');
@@ -1168,11 +1169,26 @@ function gaugeGame(title) {
 }
 
 // ================== GROW ==================
-const spCost = v => 1 + Math.floor(Math.max(0, v - 40) / 10);
+const spCost = v => v >= 99 ? 10 + Math.floor((v - 99) / 4) * 2 : 1 + Math.floor(Math.max(0, v - 40) / 10);
+const STAT_MAX = 120; // 99 = 일반 한계, 100~120 = 한계 돌파
+const SKILLS = {
+  bat: [['clutch', '⚡ 찬스 해결사', '득점권 타석에서 타격 커서 +{7}%'], ['slow', '🐢 슬로 아이', '상대 공이 {6}% 늦게 도착(체감 속도↓)'], ['barrel', '💥 홈런 본능', '정타 때 타구 속도 +{3}km']],
+  pit: [['crisis', '🧊 위기관리', '득점권 위기에서 제구 오차 -{10}%'], ['finish', '🌀 결정구', '2스트라이크에서 구위 +{6}%'], ['iron', '🔋 강철 어깨', '스태미나(투구 수 한계) +{10}%']],
+};
+const SK_COST = [8, 14, 22];
+const skLv = (p, k) => (p && p.skill && p.skill[k]) || 0;
+const skTxt = (d, lv) => d.replace(/\{(\d+)\}/, (_, n) => +n * Math.max(1, lv));
 function renderGrow() {
   const p = P(); $('gSP').textContent = p.sp;
-  $('gList').innerHTML = '<h3>능력치 올리기</h3>' + (p.role === 'bat' ? BSTAT : PSTAT).map(([k, n]) => `<div class="li"><span style="width:60px">${n}</span>${grSpan(p.st[k])}<span>${p.st[k]}</span><button class="btn r" data-k="${k}" ${p.sp < spCost(p.st[k]) || p.st[k] >= 99 ? 'disabled' : ''}>+1 (${spCost(p.st[k])}P)</button></div>`).join('');
-  $('gList').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k, c = spCost(p.st[k]); if (p.sp < c || p.st[k] >= 99) return; p.sp -= c; p.st[k]++; sfx.ok(); save(); renderGrow(); });
+  const brk = (p.role === 'bat' ? BSTAT : PSTAT).some(([k]) => p.st[k] >= 99);
+  $('gList').innerHTML = '<h3>능력치 올리기</h3>' + (brk ? '<div class="sub" style="margin:-4px 0 6px">🔓 99에 도달한 능력치는 <b style="color:var(--acc);font-weight:400">한계 돌파</b>로 120까지 올릴 수 있어요 (100+ SS · 110+ SSS)</div>' : '') + (p.role === 'bat' ? BSTAT : PSTAT).map(([k, n]) => { const v = p.st[k], c = spCost(v), mx = v >= STAT_MAX; return `<div class="li"><span style="width:60px">${n}</span>${grSpan(v)}<span>${v}</span><button class="btn r${v >= 99 && !mx ? ' go' : ''}" data-k="${k}" ${p.sp < c || mx ? 'disabled' : ''}>${mx ? '최고' : v >= 99 ? `🔓 돌파 (${c}P)` : `+1 (${c}P)`}</button></div>`; }).join('');
+  $('gList').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k, c = spCost(p.st[k]); if (p.sp < c || p.st[k] >= STAT_MAX) return; p.sp -= c; p.st[k]++; sfx.ok(); if (p.st[k] === 100) toast(`🔓 ${statName(k)} 한계 돌파! SS 등급`); if (p.st[k] === 110) toast(`🌈 ${statName(k)} SSS 등급!`); save(); renderGrow(); });
+  // skills (bought with points) + exchange
+  p.skill = p.skill || {};
+  $('gSkill').innerHTML = '<h3>특기 (포인트로 배우기 · 최대 Lv3)</h3>' + SKILLS[p.role].map(([k, n, d]) => { const lv = skLv(p, k), c = SK_COST[lv]; return `<div class="li"><span style="min-width:96px">${n}</span><span class="sub" style="flex:1">${skTxt(d, lv || 1)}${lv ? ` <b style="color:var(--acc);font-weight:400">Lv${lv}</b>` : ''}</span><button class="btn r" data-s="${k}" ${lv >= 3 || p.sp < c ? 'disabled' : ''}>${lv >= 3 ? '최고' : lv ? `Lv↑ (${c}P)` : `배우기 (${c}P)`}</button></div>`; }).join('')
+    + `<div class="li"><span style="min-width:96px">🪙 포인트 교환</span><span class="sub" style="flex:1">성장 포인트 5P → 코인 300</span><button class="btn r" id="gEx" ${p.sp < 5 ? 'disabled' : ''}>교환 (5P)</button></div>`;
+  $('gSkill').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s, lv = skLv(p, k), c = SK_COST[lv]; if (lv >= 3 || p.sp < c) return; p.sp -= c; p.skill[k] = lv + 1; sfx.ok(); toast(`✨ ${SKILLS[p.role].find(x => x[0] === k)[1]} Lv${lv + 1}!`); save(); renderGrow(); });
+  $('gEx').onclick = () => { if (p.sp < 5) return; p.sp -= 5; p.coin = (p.coin || 0) + 300; sfx.ok(); toast(`${coinTxt(300)} 획득!`); save(); renderGrow(); };
   if (p.role === 'pit') {
     $('gPitch').style.display = '';
     $('gPitch').innerHTML = '<h3>구종</h3>' + Object.keys(PITCHES).filter(k => k !== 'FB').map(k => {
@@ -1425,7 +1441,7 @@ const wait = ms => sleep(FAST || (G && G.preFast) ? Math.min(ms, 60) : ms);
 const ABORT = '__abort';
 const roleName = r => ({ SP: '선발', RP: '중계', CL: '마무리' })[r] || '선발';
 const spDay = p => ((p.season.day - 1 + (p.rotOff || 0)) % 4) === 0;
-const pitcherStam = p => (p.prole === 'SP' ? 55 + p.st.sta * .85 : p.prole === 'RP' ? 24 + p.st.sta * .3 : 20 + p.st.sta * .28) * (hasAb(p, 'sta') ? 1.12 : 1);
+const pitcherStam = p => (1 + skLv(p, 'iron') * .1) * (p.prole === 'SP' ? 55 + p.st.sta * .85 : p.prole === 'RP' ? 24 + p.st.sta * .3 : 20 + p.st.sta * .28) * (hasAb(p, 'sta') ? 1.12 : 1);
 
 async function playGame() {
   const p = P();
@@ -1724,6 +1740,7 @@ function userBat() {
     if (G.derby) {} else if (risp && late) ci = cutIn('🔥 승부처 찬스!', `${G.inning}회 · 득점권 주자 · 적시타 치면 ${coinTxt(20)}`, '#ff3a3a');
     else if (risp) ci = cutIn('⚡ 찬스!', `득점권 주자 · 적시타 치면 ${coinTxt(20)}`, '#ff7a2a');
     else if (late && myDiff() < 0) ci = cutIn('💪 추격의 타석', `${G.inning}회 · ${-myDiff()}점 차`, '#2a8af0');
+    if (G.chanceNow && skLv(p, 'clutch')) SC.curR *= 1 + skLv(p, 'clutch') * .07;
     if (G.line.h >= 2) { SC.curR *= 1.12; if (!ci) ci = cutIn('🔥 불타는 타격감!', '오늘 멀티히트', '#ff5a3a'); }
     hud(`⚾ ${G.oppPit.name} · 최고 ${velKmh(G.oppPit.vel)}km`, G.oppPit.ar.map(k => PITCHES[k].name).join(' · '));
     log(`🏏 <b>${p.name}</b> 타석! ${G.inning}회 ${G.outs}아웃${G.bases.some(Boolean) ? ' · 주자 ' + ['1루', '2루', '3루'].filter((_, i) => G.bases[i]).join(', ') : ''}`);
@@ -1745,7 +1762,7 @@ function nextBatPitch() {
   SC.label = R() < eye / 85 || hasAb(p, 'eye') ? `<b>${kmh}</b>km ${PITCHES[type].name}` : `<b>${kmh}</b>km ???`;
   SC.ghost = (hasAb(p, 'eye') || R() < (eye - 35) / 60) ? { x: fx + gauss() * (100 - eye) * .35 * KPX, y: fy + gauss() * (100 - eye) * .35 * KPX } : null;
   SC.swingAt = null; SC.judged = false;
-  T3.throwPitch({ type, hand: op.hand, fx, fy, kmh, bm: .6 + op.brk / 100 * .7 }, 'opp');
+  T3.throwPitch({ type, hand: op.hand, fx, fy, kmh, bm: .6 + op.brk / 100 * .7, tf: 1 + skLv(G.p, 'slow') * .06 }, 'opp');
 }
 function pickPitchType(ar, cnt) { if (cnt.b >= 3 || ar.length === 1) return 'FB'; const w = ar.map(k => k === 'FB' ? (cnt.s === 2 ? 1.4 : 2.2) : 1 + (cnt.s === 2 ? .6 : 0)); let r = R() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < ar.length; i++) if ((r -= w[i]) < 0) return ar[i]; return 'FB'; }
 // left: stick (stick position = cursor position in the zone) · right: swing — usable at the same time
@@ -1785,7 +1802,7 @@ function onPitchArrive() { // called by renderer when ball reaches the plate (u=
 function contactEVLA(p, vy, dn, tErr) {
   const pow = p.st.pow * condMul(p) * ((G && G.fatigue) || 1), tq = 1 - Math.min(1, Math.abs(tErr) / .16);
   const Qe = clamp((1 - dn) * .3 + tq * .7, 0, 1), barrel = Math.abs(tErr) < .035 && dn < .55;
-  const ev = 92 + (pow * .62 + 22) * Qe + gauss() * 5 + (hasAb(p, 'pow') ? 6 : 0) + (barrel ? 7 + pow * .08 : 0) + Math.max(0, pow - 70) * .12;
+  const ev = 92 + (pow * .62 + 22) * Qe + gauss() * 5 + (hasAb(p, 'pow') ? 6 : 0) + (barrel ? 7 + pow * .08 + skLv(p, 'barrel') * 3 : 0) + Math.max(0, pow - 70) * .12;
   const la = 10 + vy * 34 + Math.max(0, pow - 50) * .2 + (barrel ? 4 : 0) + gauss() * 7;
   return { ev, la };
 }
@@ -1892,13 +1909,14 @@ function gaugePanel() {
   $('stBtn').onpointerdown = e => { e.preventDefault(); throwIt(1 - Math.abs(SC.gpos - .5) * 2); };
 }
 function fatigueK() { if (!G) return 1; const r = G.pc / G.stam; return r < .75 ? 1 : 1 - (r - .75) * .9; }
-function pitchPower(p, type) { return type === 'FB' ? p.st.vel * (hasAb(p, 'vel') ? 1.08 : 1) : (p.st.brk * .7 + p.pitches[type] * 7 + 10) * (hasAb(p, 'brk') ? 1.08 : 1); }
+function pitchPower(p, type) { return (G && G.count && G.count.s >= 2 ? 1 + skLv(p, 'finish') * .06 : 1) * pitchPower0(p, type); }
+function pitchPower0(p, type) { return type === 'FB' ? p.st.vel * (hasAb(p, 'vel') ? 1.08 : 1) : (p.st.brk * .7 + p.pitches[type] * 7 + 10) * (hasAb(p, 'brk') ? 1.08 : 1); }
 function throwIt(acc) {
   if (SC.st !== 'gauge') return;
   const p = G.p, fk = fatigueK() * G.fatigue * condMul(p);
   SC.st = 'throw';
   $('panel').innerHTML = `<div class="hint" style="padding:30px 0;font-size:16px">${acc > .9 ? '🎯 완벽한 투구!' : acc > .65 ? '좋아요!' : acc > .35 ? '조금 빗나갈 수도…' : '😱 실투!'}</div>`;
-  const sc = (3 + (100 - p.st.ctl * fk) * .2) * (1.65 - acc * 1.1) * (hasAb(p, 'ctl') ? .8 : 1) * KPX;
+  const sc = (3 + Math.max(0, 100 - p.st.ctl * fk) * .2) * (1.65 - acc * 1.1) * (hasAb(p, 'ctl') ? .8 : 1) * ((G.bases[1] || G.bases[2]) ? 1 - skLv(p, 'crisis') * .1 : 1) * KPX;
   const fx = SC.target.x + gauss() * sc, fy = SC.target.y + gauss() * sc;
   const kmh = Math.round(velKmh(p.st.vel * Math.min(1, fk + .05)) * PITCHES[myPitch].sp * (.95 + acc * .05));
   SC.acc = acc; SC.aiSwing = false; SC.judged = false;
@@ -2390,7 +2408,7 @@ function make2D() {
     resize();
     { const pv = st.view === 'pitch' ? '' : '.25', pe = $('panel'); if (document.body.classList.contains('land') && pe.style.opacity !== pv) pe.style.opacity = pv; else if (!document.body.classList.contains('land') && pe.style.opacity) pe.style.opacity = ''; }
     if (G && !api.paused) {
-      if (st.phase === 'windup') { st.windT += dt; if (st.windT / st.windDur >= PREL) { st.rel = relPos(); st.phase = 'flight'; st.flightT = 0; st.u = 0; st.dur = 18.2 / (st.pt.kmh / 3.6) * SLOWK(); if (SC.label) pitchTag(SC.label); } }
+      if (st.phase === 'windup') { st.windT += dt; if (st.windT / st.windDur >= PREL) { st.rel = relPos(); st.phase = 'flight'; st.flightT = 0; st.u = 0; st.dur = 18.2 / (st.pt.kmh / 3.6) * SLOWK() * (st.pt.tf || 1); if (SC.label) pitchTag(SC.label); } }
       else if (st.phase === 'flight') {
         st.flightT += dt; const u = st.flightT / st.dur; st.u = u;
         if (SC.mode === 'pit' && !st.aiDecided && u >= .5) { st.aiDecided = true; aiSwingDecide(); }
